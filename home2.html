@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LinguaWorld Niche Language Solutions — specialized localization for software, legal, marketing and more in 100+ languages.">
+  <title>Niche Solutions | LinguaWorld – Translation & Localization Services</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>try{document.documentElement.setAttribute("dir",localStorage.getItem("lw-dir")==="rtl"?"rtl":"ltr")}catch(e){}</script>
+  <!-- Bootstrap 5 -->
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link href="assets/vendor/fontawesome/css/all.min.css" rel="stylesheet">
+  <!-- Swiper -->
+  <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/pages.css" rel="stylesheet">
+  <style>
+    /* ── Hero ── */
+    .hero2-section {
+      background:
+        linear-gradient(135deg, rgba(10,22,40,.94) 0%, rgba(15,35,71,.9) 60%, rgba(10,42,42,.92) 100%),
+        url('https://images.unsplash.com/photo-1568992687947-868a62a9f521?w=1600&auto=format&fit=crop') center/cover no-repeat;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 0 80px;
+    }
+    .hero2-section::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(13,148,136,.25) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero2-section::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -80px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(37,99,235,.18) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero2-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(13,148,136,.15);
+      border: 1px solid rgba(13,148,136,.35);
+      color: #14B8A6;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 7px 18px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+    .hero2-headline {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.18;
+      margin-bottom: 20px;
+    }
+    .hero2-headline span {
+      background: linear-gradient(90deg, #14B8A6, #2563EB);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero2-sub {
+      color: rgba(255,255,255,.65);
+      font-size: 1.08rem;
+      line-height: 1.75;
+      max-width: 520px;
+      margin-bottom: 36px;
+    }
+    .hero2-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    /* Localization Score Card */
+    .score-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 20px;
+      padding: 28px;
+      backdrop-filter: blur(12px);
+      position: relative;
+      overflow: hidden;
+    }
+    .score-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(13,148,136,.08), transparent);
+      pointer-events: none;
+    }
+    .score-card-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #14B8A6;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .score-big {
+      font-family: 'Manrope', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .score-sub {
+      font-size: 12px;
+      color: rgba(255,255,255,.45);
+      margin-bottom: 24px;
+    }
+    .lang-pair {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .lang-label {
+      font-size: 12px;
+      color: rgba(255,255,255,.7);
+      width: 110px;
+      flex-shrink: 0;
+    }
+    .lang-bar-wrap {
+      flex: 1;
+      background: rgba(255,255,255,.08);
+      border-radius: 100px;
+      height: 8px;
+      overflow: hidden;
+    }
+    .lang-bar {
+      height: 100%;
+      border-radius: 100px;
+      animation: growBar 1.4s ease forwards;
+      transform-origin: left;
+    }
+    @keyframes growBar {
+      from { width: 0 !important; }
+      to {}
+    }
+    .lang-pct {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      width: 36px;
+      text-align: end;
+      flex-shrink: 0;
+    }
+    .score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(13,148,136,.2);
+      border: 1px solid rgba(13,148,136,.3);
+      color: #14B8A6;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-top: 20px;
+    }
+    .hero-deco-img {
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 20px;
+    }
+    .hero-deco-img img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 16px;
+      opacity: .55;
+    }
+    .hero-deco-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, #0A1628 100%);
+      border-radius: 16px;
+    }
+
+    /* ── Section 2: Specialized Solutions ── */
+    .niche-section { padding: 100px 0; background: #F8FAFC; }
+    .feature-card-tall {
+      background: #fff;
+      border-radius: 20px;
+      padding: 40px 32px 36px;
+      border: 1px solid rgba(10,22,40,.07);
+      height: 100%;
+      transition: transform .3s ease, box-shadow .3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card-tall::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #0D9488, #2563EB);
+      border-radius: 20px 20px 0 0;
+      opacity: 0;
+      transition: opacity .3s ease;
+    }
+    .feature-card-tall:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(10,22,40,.12); }
+    .feature-card-tall:hover::before { opacity: 1; }
+    .feat-icon-xl {
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .feat-title-lg {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #0A1628;
+      margin-bottom: 10px;
+    }
+    .feat-desc {
+      color: #64748b;
+      font-size: .93rem;
+      margin-bottom: 20px;
+      line-height: 1.65;
+    }
+    .feat-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 28px;
+    }
+    .feat-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: #475569;
+      font-size: .88rem;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .feat-bullets li::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      background: #0D9488;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+    .link-teal {
+      color: #0D9488;
+      font-weight: 700;
+      font-size: .9rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap .2s;
+    }
+    .link-teal:hover { gap: 10px; color: #0a7a71; }
+
+    /* ── Section 3: Web Localization ── */
+    .webloc-section { padding: 100px 0; background: #fff; }
+    .webloc-img-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(10,22,40,.12);
+    }
+    .webloc-img-wrap img { width: 100%; height: 480px; object-fit: cover; }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .step-num {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0D9488, #2563EB);
+      color: #fff;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-body h5 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0A1628;
+      margin-bottom: 4px;
+    }
+    .step-body p { color: #64748b; font-size: .88rem; margin: 0; line-height: 1.6; }
+    .highlight-box {
+      background: linear-gradient(135deg, #f0fdfa, #eff6ff);
+      border: 1px solid rgba(13,148,136,.2);
+      border-radius: 16px;
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 36px;
+    }
+    .hl-tag {
+      background: #fff;
+      border: 1px solid rgba(13,148,136,.25);
+      color: #0D9488;
+      font-size: .8rem;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    /* ── Section 4: Software Localization ── */
+    .softloc-section {
+      padding: 100px 0;
+      background: linear-gradient(135deg, #0A1628 0%, #0f2347 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .softloc-section::before {
+      content: '';
+      position: absolute;
+      top: -150px; right: -150px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(13,148,136,.15) 0%, transparent 65%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .pillar-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 18px;
+      padding: 32px 28px;
+      height: 100%;
+      transition: background .3s, border-color .3s, transform .3s;
+    }
+    .pillar-card:hover {
+      background: rgba(13,148,136,.1);
+      border-color: rgba(13,148,136,.3);
+      transform: translateY(-5px);
+    }
+    .pillar-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      display: block;
+      color: #14B8A6;
+    }
+    .pillar-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .pillar-desc { color: rgba(255,255,255,.55); font-size: .88rem; line-height: 1.65; margin: 0; }
+    .tech-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.75);
+      font-size: .82rem;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 12px;
+      transition: background .2s, color .2s;
+    }
+    .tech-badge:hover { background: rgba(13,148,136,.2); color: #14B8A6; }
+    .tech-badge i { font-size: 1.1rem; }
+
+    /* ── Section 5: Marketing Adaptation ── */
+    .mktg-section { padding: 100px 0; background: #F8FAFC; }
+    .mktg-hover-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 28px 26px;
+      border: 1px solid rgba(10,22,40,.07);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+      cursor: default;
+    }
+    .mktg-hover-card:hover {
+      transform: translateX(6px);
+      box-shadow: 0 12px 36px rgba(10,22,40,.1);
+      border-color: rgba(13,148,136,.25);
+    }
+    .mktg-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f0fdfa, #eff6ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .mktg-card-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0A1628;
+      margin-bottom: 4px;
+    }
+    .mktg-card-desc { color: #64748b; font-size: .87rem; line-height: 1.6; margin: 0; }
+    .testimonial-card-mktg {
+      background: #fff;
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 16px 50px rgba(10,22,40,.1);
+      position: relative;
+    }
+    .quote-mark-mktg {
+      font-family: Georgia, serif;
+      font-size: 5rem;
+      color: #14B8A6;
+      line-height: .8;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .quote-text-mktg {
+      color: #334155;
+      font-size: 1rem;
+      line-height: 1.75;
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+    .testi-person {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .testi-avatar-mktg {
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #14B8A6;
+    }
+    .testi-name-mktg {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: .95rem;
+      color: #0A1628;
+      margin: 0;
+    }
+    .testi-role-mktg { color: #64748b; font-size: .82rem; margin: 0; }
+    .stat-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+    .stat-badge-item {
+      background: linear-gradient(135deg, #f0fdfa, #eff6ff);
+      border: 1px solid rgba(13,148,136,.2);
+      border-radius: 12px;
+      padding: 10px 16px;
+      text-align: center;
+    }
+    .stat-badge-num {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #0D9488;
+      display: block;
+      line-height: 1.1;
+    }
+    .stat-badge-lbl { font-size: .72rem; color: #64748b; font-weight: 600; }
+
+    /* ── Section 6: Global CTA ── */
+    .global-cta-section {
+      padding: 100px 0;
+      background: linear-gradient(135deg, #0D9488 0%, #0A1628 55%, #1E3A8A 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .global-cta-section::before {
+      content: '';
+      position: absolute;
+      top: -100px; left: -100px;
+      width: 450px; height: 450px;
+      background: radial-gradient(circle, rgba(255,255,255,.06) 0%, transparent 65%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .global-cta-section::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; right: -80px;
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, rgba(13,148,136,.2) 0%, transparent 65%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .big-stat-row { display: flex; flex-wrap: wrap; gap: 0; justify-content: center; margin-bottom: 56px; }
+    .big-stat-item {
+      flex: 1 1 200px;
+      text-align: center;
+      padding: 20px 10px;
+      position: relative;
+    }
+    .big-stat-item + .big-stat-item::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 20%; bottom: 20%;
+      width: 1px;
+      background: rgba(255,255,255,.15);
+    }
+    .big-stat-num {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      color: #fff;
+      display: block;
+      line-height: 1.1;
+    }
+    .big-stat-lbl { color: rgba(255,255,255,.55); font-size: .88rem; font-weight: 500; margin-top: 4px; display: block; }
+    .partner-logo-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+    .partner-logo-item {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      padding: 14px 28px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.75);
+      letter-spacing: .5px;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .partner-logo-item:hover {
+      background: rgba(13,148,136,.2);
+      border-color: rgba(13,148,136,.4);
+      color: #fff;
+    }
+    .cta-dual {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+    .btn-white-solid {
+      background: #fff;
+      color: #0A1628;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: .95rem;
+      padding: 15px 36px;
+      border-radius: 100px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform .2s, box-shadow .2s;
+      border: 2px solid #fff;
+    }
+    .btn-white-solid:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,.2); color: #0A1628; }
+    .btn-white-outline {
+      background: transparent;
+      color: #fff;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: .95rem;
+      padding: 14px 36px;
+      border-radius: 100px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid rgba(255,255,255,.45);
+      transition: border-color .2s, background .2s;
+    }
+    .btn-white-outline:hover { border-color: #fff; background: rgba(255,255,255,.08); color: #fff; }
+
+    /* Section label */
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(13,148,136,.1);
+      border: 1px solid rgba(13,148,136,.25);
+      color: #0D9488;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+    .section-label.light {
+      background: rgba(255,255,255,.1);
+      border-color: rgba(255,255,255,.2);
+      color: #14B8A6;
+    }
+    .section-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      color: #0A1628;
+      line-height: 1.25;
+    }
+    .section-title.light { color: #fff; }
+    .section-sub { color: #64748b; font-size: 1rem; line-height: 1.7; max-width: 580px; }
+    .section-sub.light { color: rgba(255,255,255,.65); }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     GLOBAL NAVBAR
+============================================================ -->
+<nav class="navbar-custom d-flex align-items-center px-3">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a href="index.html" class="navbar-brand-logo text-decoration-none">
+      <div class="brand-icon">L</div>
+      <span class="brand-name">Lingua<span>World</span></span>
+    </a>
+    <div class="d-none d-lg-flex align-items-center gap-1">
+      <a class="nav-link-custom" href="index.html">Home</a>
+      <a class="nav-link-custom" href="home2.html">Home 2</a>
+      <a class="nav-link-custom" href="about.html">About</a>
+      <a class="nav-link-custom" href="services.html">Service</a>
+      <a class="nav-link-custom" href="blog.html">Blog</a>
+      <a class="nav-link-custom" href="contact.html">Contact</a>
+    </div>
+    <div class="d-none d-lg-flex align-items-center gap-3">
+      <div class="theme-toggle" role="button" title="Toggle Dark Mode"></div>
+      <button type="button" class="rtl-toggle" aria-label="Switch to RTL" title="Switch to RTL"><span class="rtl-label">RTL</span></button>
+      <a href="contact.html" class="btn-teal-custom" style="font-size:13px;padding:10px 24px;">Get a Quote</a>
+    </div>
+    <button class="navbar-toggler-custom d-lg-none" data-bs-toggle="collapse" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-expanded="false" aria-label="Toggle navigation">
+      <i class="fa fa-bars"></i>
+    </button>
+  </div>
+</nav>
+<div class="collapse d-lg-none" id="mobileNav" style="background:var(--navy);padding:16px 24px 24px;position:fixed;top:80px;left:0;right:0;z-index:999;">
+  <a class="nav-link-custom d-block py-2" href="index.html">Home</a>
+  <a class="nav-link-custom d-block py-2" href="home2.html">Home 2</a>
+  <a class="nav-link-custom d-block py-2" href="about.html">About</a>
+  <a class="nav-link-custom d-block py-2" href="services.html">Service</a>
+  <a class="nav-link-custom d-block py-2" href="blog.html">Blog</a>
+  <a class="nav-link-custom d-block py-2" href="contact.html">Contact</a>
+  <button type="button" class="rtl-toggle me-2" aria-label="Switch to RTL" title="Switch to RTL"><span class="rtl-label">RTL</span></button>
+  <a href="contact.html" class="btn-teal-custom mt-3 d-inline-block">Get a Quote</a>
+</div>
+
+<div class="page-content">
+
+  <!-- ══════════════════════════════════════════
+       SECTION 1 — HERO (Split Layout)
+  ══════════════════════════════════════════ -->
+  <section class="hero2-section" aria-label="Hero — Specialized Language Solutions">
+    <div class="container position-relative" style="z-index:2;">
+      <div class="row align-items-center g-5">
+
+        <!-- Left: headline + CTA -->
+        <div class="col-lg-6">
+          <div class="hero2-eyebrow">
+            <i class="fas fa-globe-americas"></i>
+            Niche Language Solutions
+          </div>
+          <h1 class="hero2-headline">
+            Specialized Language Solutions<br>
+            <span>for Every Industry.</span>
+          </h1>
+          <p class="hero2-sub">
+            From software localization to legal transcription — LinguaWorld brings native-speaker precision to your niche domain. We don't just translate; we adapt, contextualize, and deliver fluency that resonates.
+          </p>
+          <div class="hero2-btns">
+            <a href="services.html" class="btn-teal-custom" style="padding:14px 32px;font-size:.95rem;" aria-label="Explore our niche services">
+              <i class="fas fa-rocket me-2"></i>Explore Services
+            </a>
+            <a href="contact.html" class="btn-outline-custom" style="padding:13px 32px;font-size:.95rem;" aria-label="Get a free project quote">
+              <i class="fas fa-comment-dots me-2"></i>Get a Free Quote
+            </a>
+          </div>
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <i class="fas fa-check-circle" style="color:#14B8A6;font-size:.85rem;"></i>
+              <span style="color:rgba(255,255,255,.55);font-size:.82rem;">ISO 17100 Certified</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <i class="fas fa-check-circle" style="color:#14B8A6;font-size:.85rem;"></i>
+              <span style="color:rgba(255,255,255,.55);font-size:.82rem;">100+ Language Pairs</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <i class="fas fa-check-circle" style="color:#14B8A6;font-size:.85rem;"></i>
+              <span style="color:rgba(255,255,255,.55);font-size:.82rem;">24/7 Project Support</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: animated Localization Score card -->
+        <div class="col-lg-6">
+          <div class="hero-deco-img">
+            <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=800&auto=format&fit=crop"
+                 alt="Diverse team collaborating on global projects" loading="eager">
+          </div>
+          <div class="score-card" role="region" aria-label="Localization Quality Score Dashboard">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <div class="score-card-title"><i class="fas fa-chart-bar me-1"></i>Localization Score</div>
+                <div class="score-big">97.4<span style="font-size:1.5rem;color:rgba(255,255,255,.4)">%</span></div>
+                <div class="score-sub">Overall Quality Index · Last 30 days</div>
+              </div>
+              <div style="text-align:end;">
+                <div style="color:#14B8A6;font-size:.75rem;font-weight:700;">↑ +2.1%</div>
+                <div style="color:rgba(255,255,255,.35);font-size:.7rem;">vs last month</div>
+              </div>
+            </div>
+
+            <div class="lang-pair">
+              <div class="lang-label">EN → Japanese</div>
+              <div class="lang-bar-wrap">
+                <div class="lang-bar" style="width:98%;background:linear-gradient(90deg,#0D9488,#14B8A6);"></div>
+              </div>
+              <div class="lang-pct">98%</div>
+            </div>
+            <div class="lang-pair">
+              <div class="lang-label">EN → German</div>
+              <div class="lang-bar-wrap">
+                <div class="lang-bar" style="width:97%;background:linear-gradient(90deg,#2563EB,#3b82f6);"></div>
+              </div>
+              <div class="lang-pct">97%</div>
+            </div>
+            <div class="lang-pair">
+              <div class="lang-label">EN → Arabic</div>
+              <div class="lang-bar-wrap">
+                <div class="lang-bar" style="width:96%;background:linear-gradient(90deg,#0D9488,#2563EB);"></div>
+              </div>
+              <div class="lang-pct">96%</div>
+            </div>
+            <div class="lang-pair">
+              <div class="lang-label">EN → Mandarin</div>
+              <div class="lang-bar-wrap">
+                <div class="lang-bar" style="width:99%;background:linear-gradient(90deg,#14B8A6,#0D9488);"></div>
+              </div>
+              <div class="lang-pct">99%</div>
+            </div>
+            <div class="lang-pair">
+              <div class="lang-label">EN → Spanish</div>
+              <div class="lang-bar-wrap">
+                <div class="lang-bar" style="width:97%;background:linear-gradient(90deg,#3b82f6,#2563EB);"></div>
+              </div>
+              <div class="lang-pct">97%</div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <div class="score-badge"><i class="fas fa-shield-halved"></i> ISO 17100 Compliant</div>
+              <div class="score-badge"><i class="fas fa-users"></i> 1,200+ Native Linguists</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       SECTION 2 — SPECIALIZED LOCALIZATION SOLUTIONS
+  ══════════════════════════════════════════ -->
+  <section class="niche-section" id="niche-services" aria-labelledby="niche-title">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-label d-inline-flex">
+          <i class="fas fa-layer-group"></i> Niche Services
+        </div>
+        <h2 class="section-title" id="niche-title">Beyond Words — Context &amp; Culture</h2>
+        <p class="section-sub mx-auto mt-3">
+          Our domain specialists combine deep linguistic expertise with industry knowledge to deliver translations that don't just communicate — they persuade, comply, and perform.
+        </p>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- Card 1: Software & App -->
+        <div class="col-lg-4 col-md-6 d-flex">
+          <article class="feature-card-tall w-100">
+            <span class="feat-icon-xl"><i class="fas fa-laptop" aria-hidden="true"></i></span>
+            <h3 class="feat-title-lg">Software &amp; App Localization</h3>
+            <p class="feat-desc">
+              We adapt every pixel of your digital product — from UI strings and dialog boxes to system error messages — ensuring seamless user experiences across every locale.
+            </p>
+            <ul class="feat-bullets">
+              <li>UI string extraction, translation memory &amp; glossary management for consistent in-app messaging</li>
+              <li>Full RTL layout support for Arabic, Hebrew, Farsi, and Urdu with mirrored UI verification</li>
+              <li>Unicode &amp; character encoding compliance — no broken glyphs, no display artifacts</li>
+            </ul>
+            <a href="service-details.html" class="link-teal" aria-label="Get started with software localization">
+              Get Started <i class="fas fa-arrow-right"></i>
+            </a>
+          </article>
+        </div>
+
+        <!-- Card 2: Website Adaptation -->
+        <div class="col-lg-4 col-md-6 d-flex">
+          <article class="feature-card-tall w-100">
+            <span class="feat-icon-xl"><i class="fas fa-mobile-screen" aria-hidden="true"></i></span>
+            <h3 class="feat-title-lg">Multilingual Website Adaptation</h3>
+            <p class="feat-desc">
+              Transform your website into a global presence. We handle everything from CMS integration and SEO-friendly URL structures to culturally appropriate imagery and colour choices.
+            </p>
+            <ul class="feat-bullets">
+              <li>Seamless CMS integration with WordPress, Drupal, Contentful, Webflow, and Shopify platforms</li>
+              <li>SEO-friendly URL structures, meta-tag localization, and correct hreflang tag implementation</li>
+              <li>Cultural imagery audit — replacing visuals, symbols, and colour schemes for each target market</li>
+            </ul>
+            <a href="service-details.html" class="link-teal" aria-label="Get started with website adaptation">
+              Get Started <i class="fas fa-arrow-right"></i>
+            </a>
+          </article>
+        </div>
+
+        <!-- Card 3: Legal -->
+        <div class="col-lg-4 col-md-6 d-flex">
+          <article class="feature-card-tall w-100">
+            <span class="feat-icon-xl"><i class="fas fa-clipboard" aria-hidden="true"></i></span>
+            <h3 class="feat-title-lg">Legal Document Localization</h3>
+            <p class="feat-desc">
+              Precision matters when every word carries legal weight. Our certified legal translators are trained attorneys or legal professionals fluent in the jurisdictions they serve.
+            </p>
+            <ul class="feat-bullets">
+              <li>Court documents, affidavits, depositions, and judgments translated with certified accuracy</li>
+              <li>Patent applications, IP filings, and commercial contracts handled by domain-specialist linguists</li>
+              <li>Sworn translation with notarization, apostille coordination, and official certification</li>
+            </ul>
+            <a href="service-details.html" class="link-teal" aria-label="Get started with legal localization">
+              Get Started <i class="fas fa-arrow-right"></i>
+            </a>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       SECTION 3 — MULTILINGUAL WEBSITES
+  ══════════════════════════════════════════ -->
+  <section class="webloc-section" id="web-localization" aria-labelledby="webloc-title">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+
+        <!-- Left: image -->
+        <div class="col-lg-5">
+          <div class="webloc-img-wrap">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&auto=format&fit=crop"
+                 alt="Developer working on multilingual website localization" loading="lazy">
+          </div>
+        </div>
+
+        <!-- Right: content -->
+        <div class="col-lg-7">
+          <div class="section-label d-inline-flex">
+            <i class="fas fa-globe"></i> Web Localization
+          </div>
+          <h2 class="section-title" id="webloc-title">Your Website,<br>Every Language.</h2>
+          <p class="section-sub mt-3 mb-4">
+            A multilingual website isn't just translated text — it's a fully adapted digital experience tuned for local search engines, cultural norms, and audience expectations. Our 3-step process gets you there efficiently and accurately.
+          </p>
+
+          <div class="step-item" role="listitem">
+            <div class="step-num" aria-label="Step 1">1</div>
+            <div class="step-body">
+              <h5><i class="fas fa-search me-2" style="color:#0D9488;"></i>Content Audit &amp; Cultural Analysis</h5>
+              <p>We audit every content element — text, images, icons, colors, forms, and CTAs — against the cultural norms of your target markets. We flag what must change and prioritize for maximum impact.</p>
+            </div>
+          </div>
+
+          <div class="step-item" role="listitem">
+            <div class="step-num" aria-label="Step 2">2</div>
+            <div class="step-body">
+              <h5><i class="fas fa-code me-2" style="color:#0D9488;"></i>Translation &amp; CMS Integration</h5>
+              <p>Native-speaking translators work inside your CMS using translation memory and glossaries. We handle hreflang tags, alternate URL structures, and locale-specific SEO metadata automatically.</p>
+            </div>
+          </div>
+
+          <div class="step-item" role="listitem">
+            <div class="step-num" aria-label="Step 3">3</div>
+            <div class="step-body">
+              <h5><i class="fas fa-vial me-2" style="color:#0D9488;"></i>Testing, QA &amp; Launch</h5>
+              <p>Linguistic and functional QA testing by in-country reviewers. We verify rendering across browsers, RTL layout integrity, character encoding, and localized date/number formats before go-live.</p>
+            </div>
+          </div>
+
+          <div class="highlight-box" role="list" aria-label="Key web localization features">
+            <span class="hl-tag" role="listitem"><i class="fas fa-tag me-1"></i>hreflang Support</span>
+            <span class="hl-tag" role="listitem"><i class="fas fa-search me-1"></i>SEO Optimization</span>
+            <span class="hl-tag" role="listitem"><i class="fas fa-plug me-1"></i>CMS Plugins</span>
+            <span class="hl-tag" role="listitem"><i class="fas fa-bolt me-1"></i>48-Hour Turnaround</span>
+            <span class="hl-tag" role="listitem"><i class="fas fa-shield-halved me-1"></i>QA Guaranteed</span>
+            <span class="hl-tag" role="listitem"><i class="fas fa-language me-1"></i>RTL Ready</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       SECTION 4 — SOFTWARE LOCALIZATION (Dark)
+  ══════════════════════════════════════════ -->
+  <section class="softloc-section" id="software-localization" aria-labelledby="softloc-title">
+    <div class="container position-relative" style="z-index:2;">
+
+      <div class="text-center mb-5">
+        <div class="section-label light d-inline-flex">
+          <i class="fas fa-microchip"></i> Tech Solutions
+        </div>
+        <h2 class="section-title light" id="softloc-title">Localize Your App, Globally.</h2>
+        <p class="section-sub light mx-auto mt-3">
+          Whether you're shipping a SaaS platform, a mobile app, or an enterprise system, our tech-first localization workflow integrates directly with your development pipeline — no friction, no delays.
+        </p>
+      </div>
+
+      <!-- 2x2 Pillar Grid -->
+      <div class="row g-4 mb-5">
+
+        <div class="col-lg-6 col-md-6">
+          <div class="pillar-card h-100">
+            <span class="pillar-icon"><i class="fas fa-wrench"></i></span>
+            <h3 class="pillar-title">String Extraction &amp; Management</h3>
+            <p class="pillar-desc">
+              We support all major localization file formats including XLIFF 1.2 &amp; 2.0, GNU PO/POT, JSON, YAML, Android XML, and iOS Strings. Our TMS handles string deduplication, context screenshots, and version control integration automatically — giving your developers time back.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-6 col-md-6">
+          <div class="pillar-card h-100">
+            <span class="pillar-icon"><i class="fas fa-arrows-left-right"></i></span>
+            <h3 class="pillar-title">RTL &amp; Bidirectional Text</h3>
+            <p class="pillar-desc">
+              Full right-to-left layout support for Arabic, Hebrew, Farsi, and Urdu. We validate UI mirroring, ensure cursor behaviour is correct, and test punctuation and number direction in every localized build — covering edge cases your dev team may not anticipate.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-6 col-md-6">
+          <div class="pillar-card h-100">
+            <span class="pillar-icon"><i class="fas fa-flask"></i></span>
+            <h3 class="pillar-title">Linguistic QA Testing</h3>
+            <p class="pillar-desc">
+              In-context review by native speakers using your actual live build or staging environment. We log linguistic bugs — truncated strings, incorrect grammatical gender, misleading error messages — in Jira or GitHub Issues and verify fixes before each release sprint.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-6 col-md-6">
+          <div class="pillar-card h-100">
+            <span class="pillar-icon"><i class="fas fa-rocket"></i></span>
+            <h3 class="pillar-title">CI/CD Pipeline Integration</h3>
+            <p class="pillar-desc">
+              Our REST API connects directly to your CI/CD pipeline. Push source strings on commit; receive translated files automatically on merge. We integrate with GitHub Actions, GitLab CI, Bitbucket Pipelines, and Jenkins — making every deployment multilingual from day one.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Tech integrations row -->
+      <div class="text-center mb-3">
+        <p style="color:rgba(255,255,255,.4);font-size:.82rem;text-transform:uppercase;letter-spacing:1px;font-weight:600;">Integrates with your stack</p>
+      </div>
+      <div class="d-flex flex-wrap justify-content-center gap-3" role="list" aria-label="Technology integrations">
+        <div class="tech-badge" role="listitem">
+          <i class="fab fa-github"></i> GitHub
+        </div>
+        <div class="tech-badge" role="listitem">
+          <i class="fab fa-figma"></i> Figma
+        </div>
+        <div class="tech-badge" role="listitem">
+          <i class="fab fa-jira" style="font-size:.9rem;"></i>
+          <i class="fas fa-diagram-project" style="font-size:.9rem;"></i> Jira
+        </div>
+        <div class="tech-badge" role="listitem">
+          <i class="fab fa-slack"></i> Slack
+        </div>
+        <div class="tech-badge" role="listitem">
+          <i class="fab fa-gitlab"></i> GitLab
+        </div>
+        <div class="tech-badge" role="listitem">
+          <i class="fas fa-infinity"></i> Jenkins CI
+        </div>
+        <div class="tech-badge" role="listitem">
+          <i class="fab fa-bitbucket"></i> Bitbucket
+        </div>
+        <div class="tech-badge" role="listitem">
+          <i class="fas fa-cloud"></i> REST API
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       SECTION 5 — MARKETING ADAPTATION
+  ══════════════════════════════════════════ -->
+  <section class="mktg-section" id="marketing-adaptation" aria-labelledby="mktg-title">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+
+        <!-- Left: 3 service hover cards -->
+        <div class="col-lg-6">
+          <div class="section-label d-inline-flex">
+            <i class="fas fa-bullhorn"></i> Content &amp; Marketing
+          </div>
+          <h2 class="section-title" id="mktg-title">Campaigns That<br>Resonate Locally.</h2>
+          <p class="section-sub mt-3 mb-4">
+            Marketing is emotion — and emotion is culture-specific. We go beyond word-for-word translation to craft messages that drive action in every language and every market.
+          </p>
+
+          <!-- Card 1: Transcreation -->
+          <article class="mktg-hover-card" aria-label="Transcreation service">
+            <div class="mktg-icon-wrap" aria-hidden="true"><i class="fas fa-bullhorn" aria-hidden="true"></i></div>
+            <div>
+              <h3 class="mktg-card-title">Transcreation</h3>
+              <p class="mktg-card-desc">
+                Not just translation — creative adaptation. We preserve your brand's tone, humour, and emotional triggers while reimagining copy for the cultural context of your audience. Taglines, slogans, advertising copy, and campaign concepts reimagined for every market.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 2: Multilingual SEO -->
+          <article class="mktg-hover-card" aria-label="Multilingual SEO service">
+            <div class="mktg-icon-wrap" aria-hidden="true"><i class="fas fa-chart-bar" aria-hidden="true"></i></div>
+            <div>
+              <h3 class="mktg-card-title">Multilingual SEO</h3>
+              <p class="mktg-card-desc">
+                Native-language keyword research powered by local search behaviour data. We optimize meta tags, page titles, structured data, and content clusters for Google, Baidu, Naver, and regional engines — so you rank where your customers are actually searching.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 3: Video & Multimedia -->
+          <article class="mktg-hover-card" aria-label="Video and Multimedia Localization service">
+            <div class="mktg-icon-wrap" aria-hidden="true"><i class="fas fa-video" aria-hidden="true"></i></div>
+            <div>
+              <h3 class="mktg-card-title">Video &amp; Multimedia Localization</h3>
+              <p class="mktg-card-desc">
+                From explainer videos to global ad campaigns — we handle subtitling (SRT, VTT), voice-over casting with native speakers, lip-sync dubbing, and on-screen text localization. Delivered broadcast-ready in any resolution and format.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Right: testimonial + stats -->
+        <div class="col-lg-6">
+          <div class="testimonial-card-mktg">
+            <span class="quote-mark-mktg" aria-hidden="true">"</span>
+            <p class="quote-text-mktg">
+              LinguaWorld's transcreation team completely transformed our European campaign. They didn't just translate our tagline — they rebuilt it from the ground up for each market. The result? Our German campaign outperformed our English original by 40%. I've never seen anything like it from a language services provider.
+            </p>
+            <div class="testi-person">
+              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&auto=format&fit=crop"
+                   alt="Sarah Mitchell - Global Marketing Director at NovaTech"
+                   class="testi-avatar-mktg"
+                   loading="lazy">
+              <div>
+                <p class="testi-name-mktg">Sarah Mitchell</p>
+                <p class="testi-role-mktg">Global Marketing Director, NovaTech Inc.</p>
+              </div>
+            </div>
+            <!-- Star rating -->
+            <div class="mb-4" aria-label="5 out of 5 stars">
+              <i class="fas fa-star" style="color:#f59e0b;font-size:.9rem;"></i>
+              <i class="fas fa-star" style="color:#f59e0b;font-size:.9rem;"></i>
+              <i class="fas fa-star" style="color:#f59e0b;font-size:.9rem;"></i>
+              <i class="fas fa-star" style="color:#f59e0b;font-size:.9rem;"></i>
+              <i class="fas fa-star" style="color:#f59e0b;font-size:.9rem;"></i>
+              <span style="color:#94a3b8;font-size:.8rem;margin-left:6px;">5.0 / 5.0</span>
+            </div>
+            <!-- Stat badges -->
+            <div class="stat-badges">
+              <div class="stat-badge-item">
+                <span class="stat-badge-num">3×</span>
+                <span class="stat-badge-lbl">Higher CTR</span>
+              </div>
+              <div class="stat-badge-item">
+                <span class="stat-badge-num">+60%</span>
+                <span class="stat-badge-lbl">More Conversions</span>
+              </div>
+              <div class="stat-badge-item">
+                <span class="stat-badge-num">25</span>
+                <span class="stat-badge-lbl">Markets Served</span>
+              </div>
+              <div class="stat-badge-item">
+                <span class="stat-badge-num">18mo</span>
+                <span class="stat-badge-lbl">Partnership</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- secondary mini stats below -->
+          <div class="row g-3 mt-3">
+            <div class="col-6">
+              <div style="background:#fff;border-radius:16px;padding:20px;border:1px solid rgba(10,22,40,.07);text-align:center;">
+                <i class="fas fa-award" style="color:#0D9488;font-size:1.6rem;margin-bottom:8px;display:block;"></i>
+                <div style="font-family:'Manrope',sans-serif;font-weight:800;color:#0A1628;font-size:1.1rem;">Award-Winning</div>
+                <div style="color:#64748b;font-size:.8rem;">ATA & GALA Recognized Agency</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div style="background:#fff;border-radius:16px;padding:20px;border:1px solid rgba(10,22,40,.07);text-align:center;">
+                <i class="fas fa-clock" style="color:#2563EB;font-size:1.6rem;margin-bottom:8px;display:block;"></i>
+                <div style="font-family:'Manrope',sans-serif;font-weight:800;color:#0A1628;font-size:1.1rem;">48h Delivery</div>
+                <div style="color:#64748b;font-size:.8rem;">Express turnaround available</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       SECTION 6 — GLOBAL CTA + PARTNER LOGOS
+  ══════════════════════════════════════════ -->
+  <section class="global-cta-section" id="go-global" aria-labelledby="cta-title">
+    <div class="container position-relative text-center" style="z-index:2;">
+
+      <div class="section-label light d-inline-flex mb-4">
+        <i class="fas fa-earth-americas"></i> Go Global
+      </div>
+      <h2 class="section-title light mb-3" id="cta-title">Your Partner for<br>International Growth.</h2>
+      <p class="section-sub light mx-auto mb-5">
+        Trusted by startups and Fortune 500 companies alike, LinguaWorld delivers the linguistic expertise, technological infrastructure, and human insight to take your brand global — confidently.
+      </p>
+
+      <!-- Big bold stats -->
+      <div class="big-stat-row" role="list" aria-label="LinguaWorld key statistics">
+        <div class="big-stat-item" role="listitem">
+          <span class="big-stat-num">50,000+</span>
+          <span class="big-stat-lbl">Projects Delivered</span>
+        </div>
+        <div class="big-stat-item" role="listitem">
+          <span class="big-stat-num">100+</span>
+          <span class="big-stat-lbl">Language Pairs</span>
+        </div>
+        <div class="big-stat-item" role="listitem">
+          <span class="big-stat-num">180+</span>
+          <span class="big-stat-lbl">Countries Served</span>
+        </div>
+        <div class="big-stat-item" role="listitem">
+          <span class="big-stat-num">15 Yrs</span>
+          <span class="big-stat-lbl">Industry Experience</span>
+        </div>
+      </div>
+
+      <!-- Partner / Client logo row -->
+      <div class="mb-3">
+        <p style="color:rgba(255,255,255,.35);font-size:.78rem;text-transform:uppercase;letter-spacing:1.5px;font-weight:600;">Trusted by global brands</p>
+      </div>
+      <div class="partner-logo-row" role="list" aria-label="Our international clients">
+        <div class="partner-logo-item" role="listitem">NovaTech</div>
+        <div class="partner-logo-item" role="listitem">GlobalMed</div>
+        <div class="partner-logo-item" role="listitem">AsiaRetail</div>
+        <div class="partner-logo-item" role="listitem">LexCorp</div>
+        <div class="partner-logo-item" role="listitem">EduWorld</div>
+        <div class="partner-logo-item" role="listitem">FinBridge</div>
+      </div>
+
+      <!-- Dual CTA -->
+      <div class="cta-dual">
+        <a href="contact.html" class="btn-white-solid" aria-label="Start a new translation or localization project">
+          <i class="fas fa-paper-plane"></i> Start a Project
+        </a>
+        <a href="contact.html" class="btn-white-outline" aria-label="Book a free consultation with our team">
+          <i class="fas fa-calendar-check"></i> Book a Consultation
+        </a>
+      </div>
+
+      <!-- Trust row -->
+      <div class="d-flex flex-wrap justify-content-center gap-4 mt-5" style="opacity:.6;">
+        <div style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.7);font-size:.82rem;">
+          <i class="fas fa-lock" style="color:#14B8A6;"></i> GDPR Compliant
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.7);font-size:.82rem;">
+          <i class="fas fa-certificate" style="color:#14B8A6;"></i> ISO 17100 Certified
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.7);font-size:.82rem;">
+          <i class="fas fa-headset" style="color:#14B8A6;"></i> 24/7 Support
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.7);font-size:.82rem;">
+          <i class="fas fa-rotate-left" style="color:#14B8A6;"></i> Free Revisions
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div><!-- /.page-content -->
+
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer class="footer-custom">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-brand-logo text-decoration-none mb-3 d-inline-flex">
+            <div class="brand-icon">L</div>
+            <span class="brand-name">Lingua<span>World</span></span>
+          </a>
+        </div>
+        <p class="footer-desc">Your trusted partner for professional translation, localization, and linguistic services in 100+ languages across 50+ industries worldwide.</p>
+        <div class="d-flex gap-2 mt-4">
+          <a href="tel:+12125550198" class="btn-teal-custom" style="font-size:13px;padding:10px 20px;"><i class="fa fa-phone me-1"></i> Call Us</a>
+          <a href="contact.html" class="btn-outline-custom" style="font-size:13px;padding:9px 20px;">Get Quote</a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <h6 class="footer-title">Services</h6>
+        <ul class="footer-links">
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Document Translation</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Website Localization</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Interpretation</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Content Adaptation</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Proofreading</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Certified Translation</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <h6 class="footer-title">Company</h6>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fa fa-angle-right"></i> Home</a></li>
+          <li><a href="home2.html"><i class="fa fa-angle-right"></i> Home 2</a></li>
+          <li><a href="about.html"><i class="fa fa-angle-right"></i> About</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Service</a></li>
+          <li><a href="blog.html"><i class="fa fa-angle-right"></i> Blog</a></li>
+          <li><a href="contact.html"><i class="fa fa-angle-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-md-4">
+        <h6 class="footer-title">Get in Touch</h6>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></div>
+          <div class="footer-contact-text"><strong>Head Office</strong>350 Fifth Avenue, Suite 4100, New York, NY 10118</div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-phone" aria-hidden="true"></i></div>
+          <div class="footer-contact-text"><strong>Phone</strong><a href="tel:+12125550198" style="color:rgba(255,255,255,0.6)">+1 (212) 555-0198</a></div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+          <div class="footer-contact-text"><strong>Email</strong><a href="mailto:hello@linguaworld.com" style="color:rgba(255,255,255,0.6)">hello@linguaworld.com</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <p style="color:rgba(255,255,255,0.4);font-size:14px;margin:0;">© 2026 LinguaWorld. All rights reserved. | <a href="#" style="color:var(--teal-light)">Privacy Policy</a> | <a href="#" style="color:var(--teal-light)">Terms</a></p>
+      <div class="footer-social d-flex">
+        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" title="Twitter"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<div class="back-to-top" title="Back to top"><i class="fa fa-arrow-up"></i></div>
+
+<!-- Scripts -->
+<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

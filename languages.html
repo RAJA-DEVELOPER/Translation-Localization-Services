@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore LinguaWorld's full language directory — 100+ supported languages, regional dialects, translation pairs, and certified linguists across 50+ industries.">
+  <title>Language Directory | LinguaWorld – Translation &amp; Localization Services</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>try{document.documentElement.setAttribute("dir",localStorage.getItem("lw-dir")==="rtl"?"rtl":"ltr")}catch(e){}</script>
+  <!-- Bootstrap 5 -->
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link href="assets/vendor/fontawesome/css/all.min.css" rel="stylesheet">
+  <!-- Swiper -->
+  <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/pages.css" rel="stylesheet">
+
+  <style>
+    /* ── Language Card ── */
+    .lang-card {
+      background: var(--white, #ffffff);
+      border: 1px solid rgba(14, 148, 136, 0.12);
+      border-radius: 16px;
+      padding: 22px 18px 18px;
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      cursor: default;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    .lang-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(13,148,136,0.04) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .lang-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(10, 22, 40, 0.12);
+      border-color: var(--teal-light, #14B8A6);
+    }
+    .lang-card:hover::before { opacity: 1; }
+    .lang-flag { font-size: 2.4rem; line-height: 1; margin-bottom: 10px; display: block; }
+    .lang-name { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 15px; color: var(--navy, #0A1628); margin: 0 0 2px; }
+    .lang-native { font-size: 13px; color: var(--teal, #0D9488); font-weight: 600; margin: 0 0 8px; }
+    .lang-speakers { font-size: 11.5px; color: #64748b; margin: 0 0 6px; }
+    .lang-pairs { display: inline-block; background: linear-gradient(135deg, #0D9488, #2563EB); color: #fff; font-size: 10.5px; font-weight: 600; border-radius: 20px; padding: 3px 10px; margin-top: 4px; }
+
+    /* ── Search & Filter Bar ── */
+    .lang-search-wrap {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 40px rgba(10,22,40,0.10);
+      padding: 28px 32px 24px;
+      margin-top: -50px;
+      position: relative;
+      z-index: 10;
+    }
+    .lang-search-input-wrap { position: relative; }
+    .lang-search-input-wrap .search-icon {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 17px;
+      pointer-events: none;
+    }
+    #langSearch {
+      width: 100%;
+      border: 2px solid rgba(14,148,136,0.2);
+      border-radius: 12px;
+      padding: 14px 18px 14px 50px;
+      font-size: 15px;
+      color: #0A1628;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s;
+    }
+    #langSearch:focus { border-color: #14B8A6; box-shadow: 0 0 0 4px rgba(20,184,166,0.1); }
+    #langSearch::placeholder { color: #94a3b8; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 18px; }
+    .filter-btn {
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      border-radius: 24px;
+      padding: 7px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+    }
+    .filter-btn:hover { background: rgba(20,184,166,0.15); color: #0D9488; transform: translateY(-1px); }
+    .filter-btn.active { background: linear-gradient(135deg, #0D9488, #2563EB); color: #fff; box-shadow: 0 4px 14px rgba(13,148,136,0.3); }
+    .result-count { margin-left: auto; font-size: 13px; color: #64748b; font-weight: 600; white-space: nowrap; }
+
+    /* ── Language Grid ── */
+    .lang-col.hidden { display: none !important; }
+
+    /* ── Pairs Table ── */
+    .pairs-section { background: var(--navy, #0A1628); }
+    .pairs-table-wrap { overflow-x: auto; border-radius: 16px; }
+    .pairs-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 680px;
+    }
+    .pairs-table thead th {
+      background: rgba(255,255,255,0.06);
+      color: #94a3b8;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .pairs-table thead th:first-child { border-radius: 12px 0 0 0; }
+    .pairs-table thead th:last-child { border-radius: 0 12px 0 0; }
+    .pairs-table tbody tr {
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: background 0.2s;
+    }
+    .pairs-table tbody tr:hover { background: rgba(255,255,255,0.04); }
+    .pairs-table tbody tr:last-child { border-bottom: none; }
+    .pairs-table tbody td {
+      padding: 14px 20px;
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.75);
+      vertical-align: middle;
+    }
+    .pair-arrow { color: #14B8A6; font-weight: 700; margin: 0 6px; }
+    .pair-lang { font-weight: 600; color: #fff; }
+    .avail-badge {
+      display: inline-block;
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .avail-instant { background: rgba(20,184,166,0.15); color: #14B8A6; }
+    .avail-fast   { background: rgba(37,99,235,0.15);  color: #60a5fa; }
+    .avail-std    { background: rgba(148,163,184,0.12); color: #94a3b8; }
+    .price-from { color: #14B8A6; font-weight: 700; }
+
+    /* ── Regional Variants ── */
+    .variant-card {
+      background: #fff;
+      border: 1px solid rgba(14,148,136,0.1);
+      border-radius: 18px;
+      padding: 28px 24px 24px;
+      height: 100%;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .variant-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(10,22,40,0.1); }
+    .variant-flags { font-size: 1.9rem; margin-bottom: 14px; display: block; }
+    .variant-title { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 18px; color: #0A1628; margin-bottom: 10px; }
+    .variant-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .variant-pill {
+      background: rgba(13,148,136,0.1);
+      color: #0D9488;
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .variant-desc { font-size: 13.5px; color: #64748b; line-height: 1.65; margin: 0; }
+
+    /* ── CTA Section ── */
+    .cta-request-section { background: var(--light-grey, #F8FAFC); }
+    .request-form-wrap {
+      background: #fff;
+      border-radius: 20px;
+      border: 1px solid rgba(14,148,136,0.12);
+      padding: 36px 32px;
+      box-shadow: 0 8px 32px rgba(10,22,40,0.07);
+    }
+    .request-form-wrap .form-label { font-weight: 600; font-size: 13px; color: #0A1628; margin-bottom: 6px; }
+    .request-form-wrap .form-control, .request-form-wrap .form-select {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      color: #0A1628;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .request-form-wrap .form-control:focus, .request-form-wrap .form-select:focus {
+      border-color: #14B8A6;
+      box-shadow: 0 0 0 4px rgba(20,184,166,0.1);
+      outline: none;
+    }
+    .stats-navy-card {
+      background: linear-gradient(145deg, #0A1628 0%, #1E3A8A 100%);
+      border-radius: 20px;
+      padding: 40px 32px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .stats-navy-card::before {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(20,184,166,0.15) 0%, transparent 70%);
+      top: -80px; right: -80px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .stat-block { text-align: center; padding: 20px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .stat-block:last-child { border-bottom: none; }
+    .stat-block .stat-num {
+      font-family: 'Manrope', sans-serif;
+      font-size: 2.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #14B8A6, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+      line-height: 1.1;
+    }
+    .stat-block .stat-label {
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.65);
+      font-weight: 500;
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* ── Dark mode ── */
+    [data-theme="dark"] .lang-card { background: #0f1f38; border-color: rgba(20,184,166,0.15); }
+    [data-theme="dark"] .lang-name { color: #e2e8f0; }
+    [data-theme="dark"] .lang-search-wrap { background: #0f1f38; }
+    [data-theme="dark"] #langSearch { background: #0A1628; color: #e2e8f0; border-color: rgba(20,184,166,0.3); }
+    [data-theme="dark"] #langSearch::placeholder { color: #475569; }
+    [data-theme="dark"] .filter-btn { background: #1a2f52; color: #94a3b8; }
+    [data-theme="dark"] .filter-btn:hover { background: rgba(20,184,166,0.2); color: #14B8A6; }
+    [data-theme="dark"] .variant-card { background: #0f1f38; border-color: rgba(20,184,166,0.15); }
+    [data-theme="dark"] .variant-title { color: #e2e8f0; }
+    [data-theme="dark"] .request-form-wrap { background: #0f1f38; border-color: rgba(20,184,166,0.15); }
+    [data-theme="dark"] .request-form-wrap .form-label { color: #e2e8f0; }
+    [data-theme="dark"] .request-form-wrap .form-control,
+    [data-theme="dark"] .request-form-wrap .form-select { background: #0A1628; border-color: #1a2f52; color: #e2e8f0; }
+    [data-theme="dark"] .cta-request-section { background: #07101e; }
+
+    /* ── No results ── */
+    #noLangResults { display: none; text-align: center; padding: 60px 20px; color: #94a3b8; }
+    #noLangResults i { font-size: 3rem; margin-bottom: 16px; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     GLOBAL NAVBAR
+============================================================ -->
+<nav class="navbar-custom d-flex align-items-center px-3">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a href="index.html" class="navbar-brand-logo text-decoration-none">
+      <div class="brand-icon">L</div>
+      <span class="brand-name">Lingua<span>World</span></span>
+    </a>
+    <div class="d-none d-lg-flex align-items-center gap-1">
+      <a class="nav-link-custom" href="index.html">Home</a>
+      <a class="nav-link-custom" href="home2.html">Home 2</a>
+      <a class="nav-link-custom" href="about.html">About</a>
+      <a class="nav-link-custom" href="services.html">Service</a>
+      <a class="nav-link-custom" href="blog.html">Blog</a>
+      <a class="nav-link-custom" href="contact.html">Contact</a>
+    </div>
+    <div class="d-none d-lg-flex align-items-center gap-3">
+      <div class="theme-toggle" role="button" title="Toggle Dark Mode"></div>
+      <button type="button" class="rtl-toggle" aria-label="Switch to RTL" title="Switch to RTL"><span class="rtl-label">RTL</span></button>
+      <a href="contact.html" class="btn-teal-custom" style="font-size:13px;padding:10px 24px;">Get a Quote</a>
+    </div>
+    <button class="navbar-toggler-custom d-lg-none" data-bs-toggle="collapse" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-expanded="false" aria-label="Toggle navigation">
+      <i class="fa fa-bars"></i>
+    </button>
+  </div>
+</nav>
+<div class="collapse d-lg-none" id="mobileNav" style="background:var(--navy);padding:16px 24px 24px;position:fixed;top:80px;left:0;right:0;z-index:999;">
+  <a class="nav-link-custom d-block py-2" href="index.html">Home</a>
+  <a class="nav-link-custom d-block py-2" href="home2.html">Home 2</a>
+  <a class="nav-link-custom d-block py-2" href="about.html">About</a>
+  <a class="nav-link-custom d-block py-2" href="services.html">Service</a>
+  <a class="nav-link-custom d-block py-2" href="blog.html">Blog</a>
+  <a class="nav-link-custom d-block py-2" href="contact.html">Contact</a>
+  <button type="button" class="rtl-toggle me-2" aria-label="Switch to RTL" title="Switch to RTL"><span class="rtl-label">RTL</span></button>
+  <a href="contact.html" class="btn-teal-custom mt-3 d-inline-block">Get a Quote</a>
+</div>
+
+<div class="page-content">
+
+  <!-- ══════════════════════════════════════════
+       SECTION 1 — PAGE HERO
+  ══════════════════════════════════════════ -->
+  <section class="page-hero" aria-label="Language Directory hero">
+    <div class="container text-center">
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb justify-content-center" style="background:transparent;padding:0;font-size:14px;">
+          <li class="breadcrumb-item"><a href="index.html" style="color:rgba(255,255,255,0.65);text-decoration:none;">Home</a></li>
+          <li class="breadcrumb-item active" style="color:#14B8A6;" aria-current="page">Languages</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title mb-3">Language Directory</h1>
+      <p class="hero-subtitle mx-auto" style="max-width:580px;">
+        Explore our supported languages, regional variations, and translation pairs. From global powerhouses to indigenous languages, we bridge every communication gap.
+      </p>
+      <div class="d-flex justify-content-center gap-4 mt-4" style="flex-wrap:wrap;">
+        <div class="text-center">
+          <span style="font-family:'Manrope',sans-serif;font-size:1.8rem;font-weight:800;color:#14B8A6;display:block;">100+</span>
+          <span style="font-size:12px;color:rgba(255,255,255,0.6);">Languages</span>
+        </div>
+        <div style="width:1px;background:rgba(255,255,255,0.15);"></div>
+        <div class="text-center">
+          <span style="font-family:'Manrope',sans-serif;font-size:1.8rem;font-weight:800;color:#14B8A6;display:block;">500+</span>
+          <span style="font-size:12px;color:rgba(255,255,255,0.6);">Certified Translators</span>
+        </div>
+        <div style="width:1px;background:rgba(255,255,255,0.15);"></div>
+        <div class="text-center">
+          <span style="font-family:'Manrope',sans-serif;font-size:1.8rem;font-weight:800;color:#14B8A6;display:block;">48</span>
+          <span style="font-size:12px;color:rgba(255,255,255,0.6);">Language Families</span>
+        </div>
+        <div style="width:1px;background:rgba(255,255,255,0.15);"></div>
+        <div class="text-center">
+          <span style="font-family:'Manrope',sans-serif;font-size:1.8rem;font-weight:800;color:#14B8A6;display:block;">180+</span>
+          <span style="font-size:12px;color:rgba(255,255,255,0.6);">Countries Served</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       SECTION 2 — SEARCH + FILTER BAR
+  ══════════════════════════════════════════ -->
+  <section aria-label="Search and filter languages" style="padding-bottom:0;background:#F8FAFC;">
+    <div class="container">
+      <div class="lang-search-wrap">
+        <!-- Search Input -->
+        <div class="lang-search-input-wrap">
+          <i class="fas fa-search search-icon" aria-hidden="true"></i>
+          <input
+            type="search"
+            id="langSearch"
+            placeholder="Search language (e.g. French, Arabic, Mandarin...)"
+            aria-label="Search languages"
+            autocomplete="off"
+          >
+        </div>
+        <!-- Filter Bar -->
+        <div class="filter-bar" role="group" aria-label="Filter by language region">
+          <button class="filter-btn active" data-filter="all" aria-pressed="true">All Languages</button>
+          <button class="filter-btn" data-filter="european" aria-pressed="false"><i class="fas fa-globe-americas" aria-hidden="true"></i> European</button>
+          <button class="filter-btn" data-filter="asian" aria-pressed="false"><i class="fas fa-globe-asia" aria-hidden="true"></i> Asian</button>
+          <button class="filter-btn" data-filter="middle-eastern" aria-pressed="false"><i class="fas fa-dove" aria-hidden="true"></i> Middle Eastern</button>
+          <button class="filter-btn" data-filter="african" aria-pressed="false"><i class="fas fa-globe-americas" aria-hidden="true"></i> African</button>
+          <button class="filter-btn" data-filter="americas" aria-pressed="false"><i class="fas fa-globe-americas" aria-hidden="true"></i> Americas</button>
+          <button class="filter-btn" data-filter="pacific" aria-pressed="false"><i class="fas fa-water" aria-hidden="true"></i> Pacific</button>
+          <span class="result-count" id="resultCount" aria-live="polite">Showing <strong>48</strong> languages</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       SECTION 3 — LANGUAGE CARDS GRID
+  ══════════════════════════════════════════ -->
+  <section aria-label="Language cards grid" style="background:#F8FAFC;padding:40px 0 70px;">
+    <div class="container">
+      <div class="row g-3" id="langGrid">
+
+        <!-- ── EUROPEAN ── -->
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="european" data-name="english">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">English</p>
+            <p class="lang-native">English</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>1.5B speakers</p>
+            <span class="lang-pairs">95 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="european" data-name="french">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">French</p>
+            <p class="lang-native">Français</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>274M speakers</p>
+            <span class="lang-pairs">80 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="european" data-name="german">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">German</p>
+            <p class="lang-native">Deutsch</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>130M speakers</p>
+            <span class="lang-pairs">75 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="european" data-name="spanish">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Spanish</p>
+            <p class="lang-native">Español</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>540M speakers</p>
+            <span class="lang-pairs">85 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="european" data-name="italian">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Italian</p>
+            <p class="lang-native">Italiano</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>65M speakers</p>
+            <span class="lang-pairs">60 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="european" data-name="portuguese">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Portuguese</p>
+            <p class="lang-native">Português</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>260M speakers</p>
+            <span class="lang-pairs">70 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="european" data-name="dutch">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Dutch</p>
+            <p class="lang-native">Nederlands</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>24M speakers</p>
+            <span class="lang-pairs">50 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="european" data-name="russian">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Russian</p>
+            <p class="lang-native">Русский</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>258M speakers</p>
+            <span class="lang-pairs">72 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="european" data-name="polish">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Polish</p>
+            <p class="lang-native">Polski</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>45M speakers</p>
+            <span class="lang-pairs">48 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="european" data-name="swedish">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Swedish</p>
+            <p class="lang-native">Svenska</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>11M speakers</p>
+            <span class="lang-pairs">45 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="european" data-name="norwegian">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Norwegian</p>
+            <p class="lang-native">Norsk</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>5M speakers</p>
+            <span class="lang-pairs">40 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="european" data-name="danish">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Danish</p>
+            <p class="lang-native">Dansk</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>6M speakers</p>
+            <span class="lang-pairs">38 translation pairs</span>
+          </div>
+        </div>
+
+        <!-- ── ASIAN ── -->
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="asian" data-name="mandarin chinese">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Mandarin</p>
+            <p class="lang-native">中文</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>1.1B speakers</p>
+            <span class="lang-pairs">90 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="asian" data-name="japanese">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Japanese</p>
+            <p class="lang-native">日本語</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>125M speakers</p>
+            <span class="lang-pairs">68 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="asian" data-name="korean">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Korean</p>
+            <p class="lang-native">한국어</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>77M speakers</p>
+            <span class="lang-pairs">62 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="asian" data-name="hindi">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Hindi</p>
+            <p class="lang-native">हिन्दी</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>600M speakers</p>
+            <span class="lang-pairs">65 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="asian" data-name="tamil">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Tamil</p>
+            <p class="lang-native">தமிழ்</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>80M speakers</p>
+            <span class="lang-pairs">45 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="asian" data-name="indonesian bahasa">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Indonesian</p>
+            <p class="lang-native">Bahasa</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>270M speakers</p>
+            <span class="lang-pairs">55 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="asian" data-name="vietnamese">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Vietnamese</p>
+            <p class="lang-native">Tiếng Việt</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>97M speakers</p>
+            <span class="lang-pairs">50 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="asian" data-name="thai">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Thai</p>
+            <p class="lang-native">ภาษาไทย</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>70M speakers</p>
+            <span class="lang-pairs">48 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="asian" data-name="filipino">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Filipino</p>
+            <p class="lang-native">Filipino</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>110M speakers</p>
+            <span class="lang-pairs">45 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="asian" data-name="malay bahasa melayu">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Malay</p>
+            <p class="lang-native">Bahasa Melayu</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>290M speakers</p>
+            <span class="lang-pairs">48 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="asian" data-name="bengali">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Bengali</p>
+            <p class="lang-native">বাংলা</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>300M speakers</p>
+            <span class="lang-pairs">55 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="asian" data-name="urdu">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Urdu</p>
+            <p class="lang-native">اردو</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>170M speakers</p>
+            <span class="lang-pairs">50 translation pairs</span>
+          </div>
+        </div>
+
+        <!-- ── MIDDLE EASTERN ── -->
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="middle-eastern" data-name="arabic">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Arabic</p>
+            <p class="lang-native">العربية</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>310M speakers</p>
+            <span class="lang-pairs">78 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="middle-eastern" data-name="persian farsi">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Persian / Farsi</p>
+            <p class="lang-native">فارسی</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>110M speakers</p>
+            <span class="lang-pairs">52 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="middle-eastern" data-name="hebrew">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Hebrew</p>
+            <p class="lang-native">עברית</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>10M speakers</p>
+            <span class="lang-pairs">42 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="middle-eastern" data-name="turkish">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Turkish</p>
+            <p class="lang-native">Türkçe</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>88M speakers</p>
+            <span class="lang-pairs">58 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="middle-eastern" data-name="kurdish">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Kurdish</p>
+            <p class="lang-native">Kurdî</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>30M speakers</p>
+            <span class="lang-pairs">35 translation pairs</span>
+          </div>
+        </div>
+
+        <!-- ── AFRICAN ── -->
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="african" data-name="swahili kiswahili">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Swahili</p>
+            <p class="lang-native">Kiswahili</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>200M speakers</p>
+            <span class="lang-pairs">42 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="african" data-name="zulu isizulu">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Zulu</p>
+            <p class="lang-native">isiZulu</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>12M speakers</p>
+            <span class="lang-pairs">30 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="african" data-name="yoruba">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Yoruba</p>
+            <p class="lang-native">Yorùbá</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>50M speakers</p>
+            <span class="lang-pairs">35 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="african" data-name="igbo">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Igbo</p>
+            <p class="lang-native">Igbo</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>44M speakers</p>
+            <span class="lang-pairs">32 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="african" data-name="amharic">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Amharic</p>
+            <p class="lang-native">አማርኛ</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>60M speakers</p>
+            <span class="lang-pairs">35 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="african" data-name="wolof">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Wolof</p>
+            <p class="lang-native">Wolof</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>12M speakers</p>
+            <span class="lang-pairs">28 translation pairs</span>
+          </div>
+        </div>
+
+        <!-- ── AMERICAS ── -->
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="americas" data-name="mexican spanish espanol">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Mexican Spanish</p>
+            <p class="lang-native">Español Mex.</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>130M speakers</p>
+            <span class="lang-pairs">55 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="americas" data-name="brazilian portuguese">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Brazilian Portuguese</p>
+            <p class="lang-native">Port. Brasileiro</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>215M speakers</p>
+            <span class="lang-pairs">60 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="americas" data-name="haitian creole kreyol">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Haitian Creole</p>
+            <p class="lang-native">Kreyòl</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>12M speakers</p>
+            <span class="lang-pairs">28 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="americas" data-name="quechua">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Quechua</p>
+            <p class="lang-native">Quechua</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>10M speakers</p>
+            <span class="lang-pairs">25 translation pairs</span>
+          </div>
+        </div>
+
+        <!-- ── PACIFIC ── -->
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="pacific" data-name="australian english">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Australian English</p>
+            <p class="lang-native">English AU</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>25M speakers</p>
+            <span class="lang-pairs">40 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="pacific" data-name="maori te reo">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Māori</p>
+            <p class="lang-native">Te Reo Māori</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>0.6M speakers</p>
+            <span class="lang-pairs">20 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="pacific" data-name="fijian">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Fijian</p>
+            <p class="lang-native">Fijian</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>0.5M speakers</p>
+            <span class="lang-pairs">18 translation pairs</span>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-3 col-md-4 col-6 lang-col" data-category="pacific" data-name="tok pisin">
+          <div class="lang-card">
+            <span class="lang-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <p class="lang-name">Tok Pisin</p>
+            <p class="lang-native">Tok Pisin</p>
+            <p class="lang-speakers"><i class="fas fa-users me-1" style="color:#14B8A6;font-size:10px;"></i>4M speakers</p>
+            <span class="lang-pairs">22 translation pairs</span>
+          </div>
+        </div>
+
+      </div><!-- /row -->
+
+      <!-- No results message -->
+      <div id="noLangResults">
+        <i class="fas fa-search-minus d-block" aria-hidden="true"></i>
+        <h5 style="font-family:'Manrope',sans-serif;color:#475569;margin-bottom:8px;">No languages found</h5>
+        <p style="font-size:14px;">Try a different search term or clear your filters. You can also <a href="#lang-request" style="color:#0D9488;">request a new language pair</a>.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       SECTION 4 — LANGUAGE PAIRS TABLE
+  ══════════════════════════════════════════ -->
+  <section class="pairs-section py-5" aria-label="Popular translation pairs" id="translation-pairs">
+    <div class="container">
+      <!-- Section Label -->
+      <div class="text-center mb-2">
+        <span class="section-label" style="background:rgba(20,184,166,0.15);color:#14B8A6;">Popular Pairs</span>
+      </div>
+      <h2 class="section-title text-center text-white mb-2">Most Requested Translation Pairs</h2>
+      <p class="text-center mb-5" style="color:rgba(255,255,255,0.55);font-size:15px;max-width:560px;margin-inline:auto;">
+        Our most in-demand language combinations, delivered by native-speaking certified translators with industry expertise.
+      </p>
+
+      <div class="pairs-table-wrap">
+        <table class="pairs-table" aria-label="Translation pairs pricing and availability">
+          <thead>
+            <tr>
+              <th>Source Language</th>
+              <th>Target Language</th>
+              <th>Avg. Delivery</th>
+              <th>Price From</th>
+              <th>Availability</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="pair-lang"><i class="fas fa-globe" aria-hidden="true"></i> English</span></td>
+              <td><span class="pair-arrow">→</span><span class="pair-lang"><i class="fas fa-globe" aria-hidden="true"></i> Arabic</span></td>
+              <td><i class="fas fa-clock me-1" style="color:#14B8A6;font-size:11px;"></i>24 hours</td>
+              <td class="price-from">$0.09 / word</td>
+              <td><span class="avail-badge avail-instant">Instant Start</span></td>
+            </tr>
+            <tr>
+              <td><span class="pair-lang"><i class="fas fa-globe" aria-hidden="true"></i> English</span></td>
+              <td><span class="pair-arrow">→</span><span class="pair-lang"><i class="fas fa-globe" aria-hidden="true"></i> Mandarin</span></td>
+              <td><i class="fas fa-clock me-1" style="color:#14B8A6;font-size:11px;"></i>24–48 hours</td>
+              <td class="price-from">$0.11 / word</td>
+              <td><span class="avail-badge avail-instant">Instant Start</span></td>
+            </tr>
+            <tr>
+              <td><span class="pair-lang"><i class="fas fa-globe" aria-hidden="true"></i> English</span></td>
+              <td><span class="pair-arrow">→</span><span class="pair-lang"><i class="fas fa-globe" aria-hidden="true"></i> French</span></td>
+              <td><i class="fas fa-clock me-1" style="color:#14B8A6;font-size:11px;"></i>12–24 hours</td>
+              <td class="price-from">$0.07 / word</td>
+              <td><span class="avail-badge avail-instant">Instant Start</span></td>
+            </tr>
+            <tr>
+              <td><span class="pair-lang"><i class="fas fa-globe" aria-hidden="true"></i> Spanish</span></td>
+              <td><span class="pair-arrow">→</span><span class="pair-lang"><i class="fas fa-globe" aria-hidden="true"></i> English</span></td>
+              <td><i class="fas fa-clock me-1" style="color:#14B8A6;font-size:11px;"></i>12–24 hours</td>
+              <td class="price-from">$0.07 / word</td>
+              <td><span class="avail-badge avail-instant">Instant Start</span></td>
+            </tr>
+            <tr>
+              <td><span class="pair-lang"><i class="fas fa-globe" aria-hidden="true"></i> French</span></td>
+              <td><span class="pair-arrow">→</span><span class="pair-lang"><i class="fas fa-globe" aria-hidden="true"></i> German</span></td>
+              <td><i class="fas fa-clock me-1" style="color:#14B8A6;font-size:11px;"></i>24–36 hours</td>
+              <td class="price-from">$0.09 / word</td>
+              <td><span class="avail-badge avail-fast">Fast Track</span></td>
+            </tr>
+            <tr>
+              <td><span class="pair-lang"><i class="fas fa-globe" aria-hidden="true"></i> English</span></td>
+              <td><span class="pair-arrow">→</span><span class="pair-lang"><i class="fas fa-globe" aria-hidden="true"></i> Japanese</span></td>
+              <td><i class="fas fa-clock me-1" style="color:#14B8A6;font-size:11px;"></i>48 hours</td>
+              <td class="price-from">$0.13 / word</td>
+              <td><span class="avail-badge avail-instant">Instant Start</span></td>
+            </tr>
+            <tr>
+              <td><span class="pair-lang"><i class="fas fa-globe" aria-hidden="true"></i> English</span></td>
+              <td><span class="pair-arrow">→</span><span class="pair-lang"><i class="fas fa-globe" aria-hidden="true"></i> German</span></td>
+              <td><i class="fas fa-clock me-1" style="color:#14B8A6;font-size:11px;"></i>12–24 hours</td>
+              <td class="price-from">$0.08 / word</td>
+              <td><span class="avail-badge avail-instant">Instant Start</span></td>
+            </tr>
+            <tr>
+              <td><span class="pair-lang"><i class="fas fa-globe" aria-hidden="true"></i> Hindi</span></td>
+              <td><span class="pair-arrow">→</span><span class="pair-lang"><i class="fas fa-globe" aria-hidden="true"></i> English</span></td>
+              <td><i class="fas fa-clock me-1" style="color:#14B8A6;font-size:11px;"></i>24–36 hours</td>
+              <td class="price-from">$0.08 / word</td>
+              <td><span class="avail-badge avail-fast">Fast Track</span></td>
+            </tr>
+            <tr>
+              <td><span class="pair-lang"><i class="fas fa-globe" aria-hidden="true"></i> Portuguese</span></td>
+              <td><span class="pair-arrow">→</span><span class="pair-lang"><i class="fas fa-globe" aria-hidden="true"></i> English</span></td>
+              <td><i class="fas fa-clock me-1" style="color:#14B8A6;font-size:11px;"></i>12–24 hours</td>
+              <td class="price-from">$0.07 / word</td>
+              <td><span class="avail-badge avail-instant">Instant Start</span></td>
+            </tr>
+            <tr>
+              <td><span class="pair-lang"><i class="fas fa-globe" aria-hidden="true"></i> Korean</span></td>
+              <td><span class="pair-arrow">→</span><span class="pair-lang"><i class="fas fa-globe" aria-hidden="true"></i> English</span></td>
+              <td><i class="fas fa-clock me-1" style="color:#14B8A6;font-size:11px;"></i>36–48 hours</td>
+              <td class="price-from">$0.11 / word</td>
+              <td><span class="avail-badge avail-fast">Fast Track</span></td>
+            </tr>
+            <tr>
+              <td><span class="pair-lang"><i class="fas fa-globe" aria-hidden="true"></i> Russian</span></td>
+              <td><span class="pair-arrow">→</span><span class="pair-lang"><i class="fas fa-globe" aria-hidden="true"></i> English</span></td>
+              <td><i class="fas fa-clock me-1" style="color:#14B8A6;font-size:11px;"></i>24–36 hours</td>
+              <td class="price-from">$0.09 / word</td>
+              <td><span class="avail-badge avail-fast">Fast Track</span></td>
+            </tr>
+            <tr>
+              <td><span class="pair-lang"><i class="fas fa-globe" aria-hidden="true"></i> Swahili</span></td>
+              <td><span class="pair-arrow">→</span><span class="pair-lang"><i class="fas fa-globe" aria-hidden="true"></i> English</span></td>
+              <td><i class="fas fa-clock me-1" style="color:#14B8A6;font-size:11px;"></i>48–72 hours</td>
+              <td class="price-from">$0.12 / word</td>
+              <td><span class="avail-badge avail-std">Standard</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="text-center mt-5">
+        <p style="color:rgba(255,255,255,0.5);font-size:13.5px;margin-bottom:16px;">Need a custom quote for large volumes or specialised content?</p>
+        <a href="contact.html" class="btn-teal-custom" style="font-size:14px;padding:12px 32px;">
+          <i class="fas fa-calculator me-2"></i>Request a Custom Quote
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       SECTION 5 — REGIONAL VARIATIONS
+  ══════════════════════════════════════════ -->
+  <section aria-label="Regional language variants and dialects" style="background:#F8FAFC;padding:80px 0;">
+    <div class="container">
+      <!-- Header -->
+      <div class="text-center mb-5">
+        <span class="section-label">Dialects &amp; Variants</span>
+        <h2 class="section-title">We Know the Nuances</h2>
+        <p class="section-desc mx-auto" style="max-width:580px;">
+          Translation is never one-size-fits-all. Our linguists are trained in regional dialects, spelling conventions, idiomatic expressions, and cultural sensitivities unique to each variant.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Spanish Variants -->
+        <div class="col-lg-3 col-md-6">
+          <div class="variant-card">
+            <span class="variant-flags"><i class="fas fa-globe" aria-hidden="true"></i><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <h3 class="variant-title">Spanish Variants</h3>
+            <div class="variant-pills">
+              <span class="variant-pill">Castilian</span>
+              <span class="variant-pill">Latin American</span>
+              <span class="variant-pill">Mexican</span>
+              <span class="variant-pill">Rioplatense</span>
+            </div>
+            <p class="variant-desc">From the lisp of Castilian Spanish to the melodic rhythms of Rioplatense in Argentina and Uruguay — we localise vocabulary, grammar, and tone for each regional audience to maximise resonance and avoid cultural missteps.</p>
+          </div>
+        </div>
+
+        <!-- Chinese Variants -->
+        <div class="col-lg-3 col-md-6">
+          <div class="variant-card">
+            <span class="variant-flags"><i class="fas fa-globe" aria-hidden="true"></i><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <h3 class="variant-title">Chinese Variants</h3>
+            <div class="variant-pills">
+              <span class="variant-pill">Simplified (Mainland)</span>
+              <span class="variant-pill">Traditional (TW/HK)</span>
+              <span class="variant-pill">Cantonese</span>
+            </div>
+            <p class="variant-desc">Simplified Chinese for Mainland China and Traditional Chinese for Taiwan and Hong Kong represent distinct character sets and stylistic norms. Cantonese adds a spoken dimension with its own colloquialisms and media conventions.</p>
+          </div>
+        </div>
+
+        <!-- Portuguese Variants -->
+        <div class="col-lg-3 col-md-6">
+          <div class="variant-card">
+            <span class="variant-flags"><i class="fas fa-globe" aria-hidden="true"></i><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <h3 class="variant-title">Portuguese Variants</h3>
+            <div class="variant-pills">
+              <span class="variant-pill">European (PT)</span>
+              <span class="variant-pill">Brazilian (BR)</span>
+              <span class="variant-pill">African (AO/MZ)</span>
+            </div>
+            <p class="variant-desc">European Portuguese differs significantly from Brazilian Portuguese in pronunciation, vocabulary, and even punctuation conventions. We also serve Angola and Mozambique with African Portuguese expertise, ensuring true local authenticity.</p>
+          </div>
+        </div>
+
+        <!-- Arabic Variants -->
+        <div class="col-lg-3 col-md-6">
+          <div class="variant-card">
+            <span class="variant-flags"><i class="fas fa-globe" aria-hidden="true"></i><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <h3 class="variant-title">Arabic Variants</h3>
+            <div class="variant-pills">
+              <span class="variant-pill">Modern Standard</span>
+              <span class="variant-pill">Egyptian</span>
+              <span class="variant-pill">Gulf</span>
+              <span class="variant-pill">Levantine</span>
+              <span class="variant-pill">Maghrebi</span>
+            </div>
+            <p class="variant-desc">Modern Standard Arabic (MSA) is used for formal communications, while each spoken dialect — Egyptian, Gulf, Levantine, and Maghrebi — requires distinct localisation to feel natural and credible to regional audiences.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Note strip -->
+      <div class="mt-5 p-4 rounded-4" style="background:linear-gradient(135deg,rgba(13,148,136,0.08),rgba(37,99,235,0.06));border:1px solid rgba(13,148,136,0.15);display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;">
+        <div style="color:#0D9488;font-size:1.5rem;flex-shrink:0;margin-top:2px;"><i class="fas fa-lightbulb" aria-hidden="true"></i></div>
+        <div>
+          <strong style="font-family:'Manrope',sans-serif;font-size:15px;color:#0A1628;display:block;margin-bottom:4px;">Not sure which variant you need?</strong>
+          <span style="font-size:14px;color:#64748b;">Our in-house language consultants will analyse your target audience and recommend the right dialect. <a href="contact.html" style="color:#0D9488;font-weight:600;">Talk to a linguist →</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       SECTION 6 — CTA + LANGUAGE REQUEST
+  ══════════════════════════════════════════ -->
+  <section class="cta-request-section py-5" id="lang-request" aria-label="Request a language pair or view statistics">
+    <div class="container py-3">
+      <div class="row g-5 align-items-stretch">
+
+        <!-- Left: Request Form -->
+        <div class="col-lg-7">
+          <div class="request-form-wrap h-100">
+            <span class="section-label d-inline-block mb-3">Language Request</span>
+            <h2 class="section-title mb-2" style="font-size:2rem;">Don't See Your Language?</h2>
+            <p style="color:#64748b;font-size:14.5px;margin-bottom:28px;line-height:1.65;">
+              We're constantly expanding our language roster. Submit a request and our team will assess availability, recruit the right specialist, and get back to you within 48 hours.
+            </p>
+
+            <form action="#" method="POST" novalidate aria-label="Language pair request form">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="reqName">Your Full Name <span style="color:#e53e3e;">*</span></label>
+                  <input type="text" class="form-control" id="reqName" name="name" placeholder="e.g. Sarah Johnson" required aria-required="true">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="reqEmail">Email Address <span style="color:#e53e3e;">*</span></label>
+                  <input type="email" class="form-control" id="reqEmail" name="email" placeholder="e.g. sarah@company.com" required aria-required="true">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="reqSourceLang">Source Language <span style="color:#e53e3e;">*</span></label>
+                  <input type="text" class="form-control" id="reqSourceLang" name="source_lang" placeholder="e.g. English" required aria-required="true">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="reqTargetLang">Target Language <span style="color:#e53e3e;">*</span></label>
+                  <input type="text" class="form-control" id="reqTargetLang" name="target_lang" placeholder="e.g. Tigrinya" required aria-required="true">
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="reqUseCase">Intended Use Case</label>
+                  <select class="form-select" id="reqUseCase" name="use_case" aria-label="Select intended use case">
+                    <option value="" disabled selected>Select a use case…</option>
+                    <option value="legal">Legal / Certified Documents</option>
+                    <option value="medical">Medical / Healthcare</option>
+                    <option value="marketing">Marketing / Content</option>
+                    <option value="technical">Technical / Software</option>
+                    <option value="ecommerce">E-commerce / Retail</option>
+                    <option value="government">Government / Public Sector</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="reqNotes">Additional Notes</label>
+                  <textarea class="form-control" id="reqNotes" name="notes" rows="4" placeholder="Describe your project, expected volume, deadlines, or any dialect/region specifics…" aria-label="Additional notes about your language request"></textarea>
+                </div>
+                <div class="col-12 mt-2">
+                  <button type="submit" class="btn-teal-custom w-100" style="font-size:15px;padding:14px;border:none;cursor:pointer;" aria-label="Submit language pair request">
+                    <i class="fas fa-paper-plane me-2" aria-hidden="true"></i>Submit Language Request
+                  </button>
+                  <p style="font-size:12px;color:#94a3b8;margin-top:10px;text-align:center;">
+                    <i class="fas fa-lock me-1" aria-hidden="true"></i>Your information is secure. We respond within 48 business hours.
+                  </p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right: Stats Card -->
+        <div class="col-lg-5">
+          <div class="stats-navy-card">
+            <div class="mb-4">
+              <span style="font-size:1.5rem;margin-bottom:8px;display:block;"><i class="fas fa-globe" aria-hidden="true"></i></span>
+              <h3 style="font-family:'Manrope',sans-serif;font-size:1.4rem;font-weight:800;color:#fff;margin-bottom:6px;">LinguaWorld by the Numbers</h3>
+              <p style="font-size:13.5px;color:rgba(255,255,255,0.5);line-height:1.6;margin:0;">Trusted by enterprises, NGOs, law firms, and healthcare providers worldwide.</p>
+            </div>
+
+            <div class="stat-block">
+              <span class="stat-num">100+</span>
+              <span class="stat-label"><i class="fas fa-language me-1" aria-hidden="true"></i>Active Languages in Our Network</span>
+            </div>
+            <div class="stat-block">
+              <span class="stat-num">48</span>
+              <span class="stat-label"><i class="fas fa-sitemap me-1" aria-hidden="true"></i>Language Families Covered</span>
+            </div>
+            <div class="stat-block">
+              <span class="stat-num">180+</span>
+              <span class="stat-label"><i class="fas fa-globe me-1" aria-hidden="true"></i>Countries &amp; Territories Served</span>
+            </div>
+            <div class="stat-block">
+              <span class="stat-num">500+</span>
+              <span class="stat-label"><i class="fas fa-certificate me-1" aria-hidden="true"></i>Certified Translators On Staff</span>
+            </div>
+
+            <div class="mt-4 pt-3" style="border-top:1px solid rgba(255,255,255,0.08);">
+              <p style="font-size:13px;color:rgba(255,255,255,0.45);margin-bottom:14px;">ISO 17100 certified processes · 99.6% client satisfaction rate</p>
+              <a href="about.html" class="btn-outline-custom" style="font-size:13px;padding:10px 24px;width:100%;text-align:center;display:block;" aria-label="Learn more about LinguaWorld">
+                <i class="fas fa-arrow-right me-2" aria-hidden="true"></i>Learn More About Us
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-content -->
+
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="footer-custom">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-brand-logo text-decoration-none mb-3 d-inline-flex">
+            <div class="brand-icon">L</div>
+            <span class="brand-name">Lingua<span>World</span></span>
+          </a>
+        </div>
+        <p class="footer-desc">Your trusted partner for professional translation, localization, and linguistic services in 100+ languages across 50+ industries worldwide.</p>
+        <div class="d-flex gap-2 mt-4">
+          <a href="tel:+12125550198" class="btn-teal-custom" style="font-size:13px;padding:10px 20px;"><i class="fa fa-phone me-1"></i> Call Us</a>
+          <a href="contact.html" class="btn-outline-custom" style="font-size:13px;padding:9px 20px;">Get Quote</a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <h6 class="footer-title">Services</h6>
+        <ul class="footer-links">
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Document Translation</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Website Localization</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Interpretation</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Content Adaptation</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Proofreading</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Certified Translation</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <h6 class="footer-title">Company</h6>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fa fa-angle-right"></i> Home</a></li>
+          <li><a href="home2.html"><i class="fa fa-angle-right"></i> Home 2</a></li>
+          <li><a href="about.html"><i class="fa fa-angle-right"></i> About</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Service</a></li>
+          <li><a href="blog.html"><i class="fa fa-angle-right"></i> Blog</a></li>
+          <li><a href="contact.html"><i class="fa fa-angle-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-md-4">
+        <h6 class="footer-title">Get in Touch</h6>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></div>
+          <div class="footer-contact-text"><strong>Head Office</strong>350 Fifth Avenue, Suite 4100, New York, NY 10118</div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-phone" aria-hidden="true"></i></div>
+          <div class="footer-contact-text"><strong>Phone</strong><a href="tel:+12125550198" style="color:rgba(255,255,255,0.6)">+1 (212) 555-0198</a></div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+          <div class="footer-contact-text"><strong>Email</strong><a href="mailto:hello@linguaworld.com" style="color:rgba(255,255,255,0.6)">hello@linguaworld.com</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <p style="color:rgba(255,255,255,0.4);font-size:14px;margin:0;">© 2026 LinguaWorld. All rights reserved. | <a href="#" style="color:var(--teal-light)">Privacy Policy</a> | <a href="#" style="color:var(--teal-light)">Terms</a></p>
+      <div class="footer-social d-flex">
+        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" title="Twitter"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<div class="back-to-top" title="Back to top" aria-label="Back to top"><i class="fa fa-arrow-up"></i></div>
+
+<!-- Scripts -->
+<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+
+<script>
+  /* ── Language Search & Filter Logic ── */
+  (function () {
+    const searchInput  = document.getElementById('langSearch');
+    const filterBtns   = document.querySelectorAll('.filter-btn[data-filter]');
+    const cards        = document.querySelectorAll('.lang-col');
+    const countEl      = document.getElementById('resultCount');
+    const noResults    = document.getElementById('noLangResults');
+
+    let activeFilter = 'all';
+
+    function normalize(str) {
+      return str.toLowerCase().trim();
+    }
+
+    function updateGrid() {
+      const query = normalize(searchInput.value);
+      let visible = 0;
+
+      cards.forEach(function (col) {
+        const name     = normalize(col.dataset.name || '');
+        const category = col.dataset.category || '';
+
+        const matchesFilter   = activeFilter === 'all' || category === activeFilter;
+        const matchesSearch   = !query || name.includes(query);
+        const show = matchesFilter && matchesSearch;
+
+        if (show) {
+          col.classList.remove('hidden');
+          visible++;
+        } else {
+          col.classList.add('hidden');
+        }
+      });
+
+      // Update count
+      countEl.innerHTML = 'Showing <strong>' + visible + '</strong> language' + (visible !== 1 ? 's' : '');
+
+      // No results message
+      noResults.style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    // Filter buttons
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        filterBtns.forEach(function (b) {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+        activeFilter = btn.dataset.filter;
+        updateGrid();
+      });
+    });
+
+    // Search input — debounced
+    var debounceTimer;
+    searchInput.addEventListener('input', function () {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(updateGrid, 200);
+    });
+
+    // Initial state
+    updateGrid();
+  })();
+</script>
+</body>
+</html>

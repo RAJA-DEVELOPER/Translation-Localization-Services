@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn about LinguaWorld — 15 years of linguistic excellence, 500+ certified translators, and a mission to connect cultures across 180+ countries.">
+  <title>About Us | LinguaWorld – Translation & Localization Services</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>try{document.documentElement.setAttribute("dir",localStorage.getItem("lw-dir")==="rtl"?"rtl":"ltr")}catch(e){}</script>
+  <!-- Bootstrap 5 -->
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link href="assets/vendor/fontawesome/css/all.min.css" rel="stylesheet">
+  <!-- Swiper -->
+  <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/pages.css" rel="stylesheet">
+
+  <style>
+    /* ── About-page local overrides ── */
+
+    /* ---- HERO ---- */
+    .page-hero {
+      background:
+        linear-gradient(135deg, rgba(10,22,40,.94) 0%, rgba(15,34,80,.9) 60%, rgba(13,58,110,.92) 100%),
+        url('https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1600&auto=format&fit=crop') center/cover no-repeat;
+      padding: 120px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 30%, rgba(20,184,166,.14), transparent 55%);
+      pointer-events: none;
+    }
+    .page-hero .hero-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.15;
+    }
+    .page-hero .hero-sub {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,.72);
+      max-width: 560px;
+    }
+    .breadcrumb-custom { list-style: none; padding: 0; margin: 0 0 20px; display: flex; gap: 8px; align-items: center; }
+    .breadcrumb-custom li { font-size: 13px; color: rgba(255,255,255,.5); }
+    .breadcrumb-custom li a { color: var(--teal-light, #14B8A6); text-decoration: none; }
+    .breadcrumb-custom li + li::before { content: '›'; margin-right: 8px; color: rgba(255,255,255,.35); }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(13,148,136,.18); border: 1px solid rgba(20,184,166,.3);
+      border-radius: 100px; padding: 6px 18px; font-size: 13px; color: #5eead4;
+      margin-bottom: 24px;
+    }
+    .hero-pill i { font-size: 11px; }
+    .hero-stat-row { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 36px; }
+    .hero-stat { }
+    .hero-stat .num { font-family: 'Manrope', sans-serif; font-size: 2rem; font-weight: 800; color: #fff; }
+    .hero-stat .lbl { font-size: 12px; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .06em; }
+
+    /* ---- OUR STORY ---- */
+    .story-section { padding: 100px 0; background: #fff; }
+    .story-img-wrap { position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 24px 60px rgba(10,22,40,.15); }
+    .story-img-wrap img { width: 100%; height: 480px; object-fit: cover; display: block; }
+    .since-badge {
+      position: absolute; bottom: 24px; left: 24px;
+      background: var(--teal, #0D9488); color: #fff;
+      border-radius: 14px; padding: 14px 22px; text-align: center;
+      box-shadow: 0 8px 24px rgba(13,148,136,.4);
+    }
+    .since-badge .year { font-family: 'Manrope', sans-serif; font-size: 2rem; font-weight: 800; line-height: 1; }
+    .since-badge .label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; opacity: .85; margin-top: 2px; }
+    .story-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(37,99,235,.08); border: 1px solid rgba(37,99,235,.18);
+      border-radius: 100px; padding: 5px 16px; font-size: 12px; font-weight: 600;
+      color: var(--blue, #2563EB); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 16px;
+    }
+    .story-title { font-family: 'Manrope', sans-serif; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; color: var(--navy, #0A1628); line-height: 1.25; margin-bottom: 20px; }
+    .story-text { font-size: 15px; line-height: 1.8; color: #4b5b6e; margin-bottom: 14px; }
+    .milestone-card {
+      display: flex; align-items: flex-start; gap: 16px;
+      border: 1px solid rgba(37,99,235,.12); border-radius: 14px;
+      padding: 18px 20px; background: #f8fafc; margin-bottom: 14px;
+    }
+    .milestone-icon { width: 44px; height: 44px; min-width: 44px; border-radius: 10px; background: linear-gradient(135deg, #2563EB, #0D9488); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; }
+    .milestone-info strong { font-size: 15px; font-weight: 700; color: var(--navy, #0A1628); display: block; }
+    .milestone-info span { font-size: 13px; color: #6b7c93; }
+
+    /* ---- MISSION / VISION / VALUES ---- */
+    .mvv-section { padding: 100px 0; background: #f8fafc; }
+    .section-label-teal {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(13,148,136,.1); border: 1px solid rgba(13,148,136,.25);
+      border-radius: 100px; padding: 5px 16px; font-size: 12px; font-weight: 600;
+      color: var(--teal, #0D9488); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 16px;
+    }
+    .section-title-dark { font-family: 'Manrope', sans-serif; font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 800; color: var(--navy, #0A1628); line-height: 1.2; }
+    .mvv-card {
+      border: 1.5px solid rgba(37,99,235,.12); border-radius: 20px;
+      padding: 40px 32px; background: #fff; height: 100%;
+      transition: box-shadow .3s, transform .3s, border-color .3s;
+    }
+    .mvv-card:hover { box-shadow: 0 20px 50px rgba(10,22,40,.1); transform: translateY(-6px); border-color: rgba(13,148,136,.35); }
+    .mvv-icon-wrap { width: 64px; height: 64px; border-radius: 16px; background: linear-gradient(135deg, #0D9488, #14B8A6); display: flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 24px; }
+    .mvv-card-title { font-family: 'Manrope', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--navy, #0A1628); margin-bottom: 14px; }
+    .mvv-card-text { font-size: 15px; line-height: 1.8; color: #4b5b6e; }
+    .values-list { list-style: none; padding: 0; margin: 0; }
+    .values-list li { display: flex; align-items: center; gap: 10px; font-size: 15px; color: #34495e; padding: 7px 0; border-bottom: 1px solid #eef1f5; }
+    .values-list li:last-child { border-bottom: none; }
+    .values-list li i { color: var(--teal, #0D9488); font-size: 13px; }
+
+    /* ---- TEAM ---- */
+    .team-section { padding: 100px 0; background: var(--navy, #0A1628); }
+    .section-label-light {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+      border-radius: 100px; padding: 5px 16px; font-size: 12px; font-weight: 600;
+      color: rgba(255,255,255,.65); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 16px;
+    }
+    .section-title-light { font-family: 'Manrope', sans-serif; font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 800; color: #fff; line-height: 1.2; }
+    .team-card {
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 20px; padding: 32px 24px 28px; text-align: center;
+      transition: background .3s, transform .3s, border-color .3s; height: 100%;
+    }
+    .team-card:hover { background: rgba(255,255,255,.09); transform: translateY(-6px); border-color: rgba(13,148,136,.4); }
+    .team-photo-wrap { position: relative; display: inline-block; margin-bottom: 20px; }
+    .team-photo { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(13,148,136,.5); display: block; }
+    .team-flag { position: absolute; bottom: 0; right: 0; font-size: 1.3rem; background: var(--navy, #0A1628); border-radius: 50%; padding: 2px; line-height: 1; }
+    .team-name { font-family: 'Manrope', sans-serif; font-size: 1.05rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .team-role { font-size: 13px; font-weight: 600; color: var(--teal-light, #14B8A6); margin-bottom: 10px; }
+    .team-expertise { font-size: 13px; color: rgba(255,255,255,.5); line-height: 1.6; }
+
+    /* ---- CERTIFICATIONS ---- */
+    .cert-section { padding: 100px 0; background: #f8fafc; }
+    .cert-badge-card {
+      display: flex; align-items: center; gap: 18px;
+      border: 1.5px solid rgba(37,99,235,.14); border-radius: 16px;
+      padding: 22px 24px; background: #fff; margin-bottom: 16px;
+      transition: box-shadow .3s, transform .3s, border-color .3s;
+    }
+    .cert-badge-card:hover { box-shadow: 0 12px 32px rgba(10,22,40,.08); transform: translateX(6px); border-color: rgba(13,148,136,.3); }
+    .cert-icon { width: 52px; height: 52px; min-width: 52px; border-radius: 12px; background: linear-gradient(135deg, #1E3A8A, #2563EB); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 20px; }
+    .cert-info strong { font-size: 15px; font-weight: 700; color: var(--navy, #0A1628); display: block; }
+    .cert-info span { font-size: 13px; color: #6b7c93; }
+    .award-item {
+      display: flex; align-items: flex-start; gap: 18px;
+      padding: 20px 0; border-bottom: 1px solid rgba(37,99,235,.1);
+    }
+    .award-item:last-of-type { border-bottom: none; }
+    .award-year { font-family: 'Manrope', sans-serif; font-size: 1rem; font-weight: 800; color: var(--teal, #0D9488); min-width: 48px; }
+    .award-info strong { font-size: 15px; font-weight: 700; color: var(--navy, #0A1628); display: block; }
+    .award-info span { font-size: 13px; color: #6b7c93; }
+    .award-trophy { width: 44px; height: 44px; min-width: 44px; border-radius: 10px; background: linear-gradient(135deg, #f59e0b, #fbbf24); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; }
+    .awards-img { border-radius: 16px; overflow: hidden; margin-top: 24px; }
+    .awards-img img { width: 100%; height: 200px; object-fit: cover; display: block; }
+
+    /* ---- WHY CHOOSE + TESTIMONIAL ---- */
+    .why-section { padding: 100px 0; background: #fff; }
+    .why-title { font-family: 'Manrope', sans-serif; font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 800; color: var(--navy, #0A1628); margin-bottom: 32px; line-height: 1.25; }
+    .check-list { list-style: none; padding: 0; margin: 0 0 32px; }
+    .check-list li { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid #eef1f5; font-size: 15px; color: #34495e; line-height: 1.6; }
+    .check-list li:first-child { border-top: 1px solid #eef1f5; }
+    .check-icon { width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background: linear-gradient(135deg, #0D9488, #14B8A6); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; margin-top: 2px; }
+    .check-list li strong { font-weight: 700; color: var(--navy, #0A1628); }
+    .testimonial-featured {
+      background: linear-gradient(145deg, var(--navy, #0A1628), #0f2250);
+      border-radius: 24px; padding: 44px 36px; height: 100%;
+      border: 1px solid rgba(13,148,136,.2); position: relative; overflow: hidden;
+    }
+    .testimonial-featured::before {
+      content: '"';
+      position: absolute; top: 20px; right: 28px;
+      font-family: 'Manrope', sans-serif; font-size: 10rem; font-weight: 800;
+      color: rgba(13,148,136,.12); line-height: 1; pointer-events: none;
+    }
+    .stars { color: #fbbf24; font-size: 18px; letter-spacing: 2px; margin-bottom: 20px; }
+    .testimonial-text { font-size: 16px; line-height: 1.85; color: rgba(255,255,255,.85); font-style: italic; margin-bottom: 28px; position: relative; z-index: 1; }
+    .testimonial-author { display: flex; align-items: center; gap: 16px; }
+    .author-avatar { width: 56px; height: 56px; border-radius: 50%; border: 2px solid rgba(13,148,136,.5); object-fit: cover; }
+    .author-name { font-family: 'Manrope', sans-serif; font-size: 15px; font-weight: 800; color: #fff; }
+    .author-title { font-size: 12px; color: var(--teal-light, #14B8A6); }
+    .fortune-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(245,158,11,.12); border: 1px solid rgba(245,158,11,.3);
+      border-radius: 100px; padding: 4px 14px; font-size: 11px; font-weight: 600;
+      color: #fbbf24; margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     GLOBAL NAVBAR
+============================================================ -->
+<nav class="navbar-custom d-flex align-items-center px-3">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a href="index.html" class="navbar-brand-logo text-decoration-none">
+      <div class="brand-icon">L</div>
+      <span class="brand-name">Lingua<span>World</span></span>
+    </a>
+    <div class="d-none d-lg-flex align-items-center gap-1">
+      <a class="nav-link-custom" href="index.html">Home</a>
+      <a class="nav-link-custom" href="home2.html">Home 2</a>
+      <a class="nav-link-custom" href="about.html">About</a>
+      <a class="nav-link-custom" href="services.html">Service</a>
+      <a class="nav-link-custom" href="blog.html">Blog</a>
+      <a class="nav-link-custom" href="contact.html">Contact</a>
+    </div>
+    <div class="d-none d-lg-flex align-items-center gap-3">
+      <div class="theme-toggle" role="button" title="Toggle Dark Mode"></div>
+      <button type="button" class="rtl-toggle" aria-label="Switch to RTL" title="Switch to RTL"><span class="rtl-label">RTL</span></button>
+      <a href="contact.html" class="btn-teal-custom" style="font-size:13px;padding:10px 24px;">Get a Quote</a>
+    </div>
+    <button class="navbar-toggler-custom d-lg-none" data-bs-toggle="collapse" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-expanded="false" aria-label="Toggle navigation">
+      <i class="fa fa-bars"></i>
+    </button>
+  </div>
+</nav>
+<div class="collapse d-lg-none" id="mobileNav" style="background:var(--navy);padding:16px 24px 24px;position:fixed;top:80px;left:0;right:0;z-index:999;">
+  <a class="nav-link-custom d-block py-2" href="index.html">Home</a>
+  <a class="nav-link-custom d-block py-2" href="home2.html">Home 2</a>
+  <a class="nav-link-custom d-block py-2" href="about.html">About</a>
+  <a class="nav-link-custom d-block py-2" href="services.html">Service</a>
+  <a class="nav-link-custom d-block py-2" href="blog.html">Blog</a>
+  <a class="nav-link-custom d-block py-2" href="contact.html">Contact</a>
+  <button type="button" class="rtl-toggle me-2" aria-label="Switch to RTL" title="Switch to RTL"><span class="rtl-label">RTL</span></button>
+  <a href="contact.html" class="btn-teal-custom mt-3 d-inline-block">Get a Quote</a>
+</div>
+
+<div class="page-content">
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 1 — PAGE HERO
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="page-hero" aria-label="About Us Hero">
+    <div class="container position-relative">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb-custom">
+          <li><a href="index.html"><i class="fa fa-home me-1"></i>Home</a></li>
+          <li>About Us</li>
+        </ol>
+      </nav>
+
+      <div class="hero-pill">
+        <i class="fa fa-award"></i>
+        Established 2009 &nbsp;·&nbsp; ISO 17100 Certified Agency
+      </div>
+
+      <h1 class="hero-title mb-3">About LinguaWorld</h1>
+      <p class="hero-sub">15 years of linguistic excellence. Trusted by 5,000+ clients worldwide.</p>
+
+      <div class="hero-stat-row">
+        <div class="hero-stat">
+          <div class="num">15+</div>
+          <div class="lbl">Years of Experience</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">5,000+</div>
+          <div class="lbl">Global Clients</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">180+</div>
+          <div class="lbl">Countries Served</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">500+</div>
+          <div class="lbl">Certified Translators</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 2 — OUR STORY
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="story-section" aria-labelledby="story-heading">
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <!-- Left: Image -->
+        <div class="col-lg-6">
+          <div class="story-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&auto=format&fit=crop"
+              alt="Diverse LinguaWorld team collaborating in a meeting room"
+              loading="lazy"
+            >
+            <div class="since-badge">
+              <div class="year">2009</div>
+              <div class="label">Since</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Story content -->
+        <div class="col-lg-6">
+          <div class="story-label">
+            <i class="fa fa-book-open"></i>
+            Our Story
+          </div>
+          <h2 class="story-title" id="story-heading">Founded on a Mission to Connect Cultures</h2>
+
+          <p class="story-text">
+            LinguaWorld was born in 2009 in the heart of New York City, founded by a team of linguists and global business veterans who believed that language should never be a barrier to human progress. What started as a boutique translation firm serving New York's multicultural business community rapidly evolved into one of the most respected localization agencies in the world.
+          </p>
+          <p class="story-text">
+            Over the past 15 years, our reach has expanded to serve organizations across 180+ countries — from startups launching their first global product to Fortune 500 enterprises navigating complex multilingual markets. Our methodology combines human expertise with cutting-edge translation technology, ensuring every deliverable meets the highest standards of linguistic accuracy and cultural nuance.
+          </p>
+          <p class="story-text">
+            Central to our success is our carefully curated network of 500+ certified translators — all native speakers with verified domain expertise spanning legal, medical, technical, financial, and creative sectors. Every linguist undergoes a rigorous vetting process and ongoing quality assessments, so our clients receive nothing short of excellence with every project.
+          </p>
+
+          <!-- Milestones -->
+          <div class="milestone-card">
+            <div class="milestone-icon"><i class="fa fa-globe"></i></div>
+            <div class="milestone-info">
+              <strong>2015 — Global Expansion</strong>
+              <span>Opened regional hubs in London, Singapore, and Dubai, extending 24/7 coverage across all major time zones.</span>
+            </div>
+          </div>
+          <div class="milestone-card">
+            <div class="milestone-icon"><i class="fa fa-certificate"></i></div>
+            <div class="milestone-info">
+              <strong>2019 — ISO 17100 Certification</strong>
+              <span>Achieved ISO 17100 certification, formally recognising our translation quality management processes as world-class.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 3 — MISSION, VISION & VALUES
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="mvv-section" aria-labelledby="mvv-heading">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-label-teal mx-auto" style="width:fit-content;">
+          <i class="fa fa-compass"></i>
+          What Drives Us
+        </div>
+        <h2 class="section-title-dark" id="mvv-heading">Our Mission, Vision &amp; Values</h2>
+        <p class="mt-3" style="color:#6b7c93;font-size:15px;max-width:560px;margin:12px auto 0;">
+          Three pillars that have guided every project, partnership, and decision since the day we opened our doors.
+        </p>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- Mission -->
+        <div class="col-lg-4 col-md-6">
+          <article class="mvv-card">
+            <div class="mvv-icon-wrap" aria-hidden="true"><i class="fas fa-bullseye" aria-hidden="true"></i></div>
+            <h3 class="mvv-card-title">Our Mission</h3>
+            <p class="mvv-card-text">
+              To break down language barriers by providing accurate, culturally aware translation services that empower businesses and individuals to communicate without limits. We treat every word as an opportunity to build bridges between people and ideas.
+            </p>
+          </article>
+        </div>
+
+        <!-- Vision -->
+        <div class="col-lg-4 col-md-6">
+          <article class="mvv-card">
+            <div class="mvv-icon-wrap" aria-hidden="true"><i class="fas fa-eye" aria-hidden="true"></i></div>
+            <h3 class="mvv-card-title">Our Vision</h3>
+            <p class="mvv-card-text">
+              To be the most trusted translation partner for global organizations, known for quality, speed, and cultural intelligence. We envision a world where language is a bridge, not a barrier — and we work every day to make that reality tangible for our clients.
+            </p>
+          </article>
+        </div>
+
+        <!-- Values -->
+        <div class="col-lg-4 col-md-6">
+          <article class="mvv-card">
+            <div class="mvv-icon-wrap" aria-hidden="true"><i class="fas fa-gem" aria-hidden="true"></i></div>
+            <h3 class="mvv-card-title">Our Values</h3>
+            <p class="mvv-card-text" style="margin-bottom:16px;">
+              Five core values guide every decision we make and every relationship we build:
+            </p>
+            <ul class="values-list" aria-label="Core values list">
+              <li><i class="fa fa-check-circle"></i> <span><strong>Accuracy First</strong> — Zero tolerance for error</span></li>
+              <li><i class="fa fa-check-circle"></i> <span><strong>Cultural Sensitivity</strong> — Context beyond words</span></li>
+              <li><i class="fa fa-check-circle"></i> <span><strong>Speed &amp; Reliability</strong> — Deadlines kept, always</span></li>
+              <li><i class="fa fa-check-circle"></i> <span><strong>Client Confidentiality</strong> — Your data, protected</span></li>
+              <li><i class="fa fa-check-circle"></i> <span><strong>Continuous Innovation</strong> — Evolving with the world</span></li>
+            </ul>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 4 — TEAM
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="team-section" aria-labelledby="team-heading">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-label-light mx-auto" style="width:fit-content;">
+          <i class="fa fa-users"></i>
+          Our Experts
+        </div>
+        <h2 class="section-title-light" id="team-heading">Meet the Linguists Behind the Precision</h2>
+        <p class="mt-3" style="color:rgba(255,255,255,.5);font-size:15px;max-width:560px;margin:12px auto 0;">
+          Handpicked from across the globe, our senior team brings unmatched regional authority and domain expertise to every engagement.
+        </p>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- Dr. Elena Voss -->
+        <div class="col-lg-4 col-md-6">
+          <article class="team-card">
+            <div class="team-photo-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop"
+                alt="Dr. Elena Voss – Chief Linguist"
+                class="team-photo"
+                loading="lazy"
+              >
+              <span class="team-flag" aria-label="Germany"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            </div>
+            <div class="team-name">Dr. Elena Voss</div>
+            <div class="team-role">Chief Linguist</div>
+            <p class="team-expertise">PhD in Computational Linguistics, 20+ years in legal &amp; technical translation across DACH region.</p>
+          </article>
+        </div>
+
+        <!-- Marcus Chen -->
+        <div class="col-lg-4 col-md-6">
+          <article class="team-card">
+            <div class="team-photo-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop"
+                alt="Marcus Chen – Head of Asia-Pacific"
+                class="team-photo"
+                loading="lazy"
+              >
+              <span class="team-flag" aria-label="Singapore"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            </div>
+            <div class="team-name">Marcus Chen</div>
+            <div class="team-role">Head of Asia-Pacific</div>
+            <p class="team-expertise">Specialist in Mandarin, Cantonese &amp; Bahasa with 18 years driving APAC localization strategy.</p>
+          </article>
+        </div>
+
+        <!-- Priya Sharma -->
+        <div class="col-lg-4 col-md-6">
+          <article class="team-card">
+            <div class="team-photo-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop"
+                alt="Priya Sharma – Lead South Asia"
+                class="team-photo"
+                loading="lazy"
+              >
+              <span class="team-flag" aria-label="India"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            </div>
+            <div class="team-name">Priya Sharma</div>
+            <div class="team-role">Lead – South Asia</div>
+            <p class="team-expertise">Expert in Hindi, Tamil, Urdu &amp; Bengali; acclaimed for pharmaceutical and healthcare translations.</p>
+          </article>
+        </div>
+
+        <!-- Ahmed Al-Rashid -->
+        <div class="col-lg-4 col-md-6">
+          <article class="team-card">
+            <div class="team-photo-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&auto=format&fit=crop"
+                alt="Ahmed Al-Rashid – Arabic Division"
+                class="team-photo"
+                loading="lazy"
+              >
+              <span class="team-flag" aria-label="Saudi Arabia"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            </div>
+            <div class="team-name">Ahmed Al-Rashid</div>
+            <div class="team-role">Arabic Division Head</div>
+            <p class="team-expertise">MSA, Gulf, and Levantine dialect authority; 15+ years in diplomatic and financial document translation.</p>
+          </article>
+        </div>
+
+        <!-- Sophie Laurent -->
+        <div class="col-lg-4 col-md-6">
+          <article class="team-card">
+            <div class="team-photo-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&auto=format&fit=crop"
+                alt="Sophie Laurent – French & EU Lead"
+                class="team-photo"
+                loading="lazy"
+              >
+              <span class="team-flag" aria-label="France"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            </div>
+            <div class="team-name">Sophie Laurent</div>
+            <div class="team-role">French &amp; EU Lead</div>
+            <p class="team-expertise">Multilingual EU specialist (FR, DE, ES, IT) with deep expertise in regulatory and marketing localization.</p>
+          </article>
+        </div>
+
+        <!-- Kenji Watanabe -->
+        <div class="col-lg-4 col-md-6">
+          <article class="team-card">
+            <div class="team-photo-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&auto=format&fit=crop"
+                alt="Kenji Watanabe – Japan & Korea Lead"
+                class="team-photo"
+                loading="lazy"
+              >
+              <span class="team-flag" aria-label="Japan"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            </div>
+            <div class="team-name">Kenji Watanabe</div>
+            <div class="team-role">Japan &amp; Korea Lead</div>
+            <p class="team-expertise">Certified JST translator and Korean interpreter specialising in technology, gaming, and consumer electronics.</p>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 5 — CERTIFICATIONS & AWARDS
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="cert-section" aria-labelledby="cert-heading">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-label-teal mx-auto" style="width:fit-content;">
+          <i class="fa fa-shield-halved"></i>
+          Quality Marks
+        </div>
+        <h2 class="section-title-dark" id="cert-heading">Recognized for Excellence</h2>
+        <p class="mt-3" style="color:#6b7c93;font-size:15px;max-width:520px;margin:12px auto 0;">
+          Our credentials and accolades reflect a relentless commitment to quality, security, and industry leadership.
+        </p>
+      </div>
+
+      <div class="row g-5 align-items-start">
+
+        <!-- Left: Certification Badges -->
+        <div class="col-lg-6">
+          <h3 style="font-family:'Manrope',sans-serif;font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:20px;">
+            <i class="fa fa-certificate me-2" style="color:var(--teal,#0D9488);"></i>Our Certifications
+          </h3>
+
+          <div class="cert-badge-card">
+            <div class="cert-icon"><i class="fa fa-medal"></i></div>
+            <div class="cert-info">
+              <strong>ISO 17100 Certified</strong>
+              <span>Translation Service Quality — the global benchmark for professional translation processes and deliverables.</span>
+            </div>
+          </div>
+
+          <div class="cert-badge-card">
+            <div class="cert-icon"><i class="fa fa-language"></i></div>
+            <div class="cert-info">
+              <strong>ATA Member</strong>
+              <span>American Translators Association — membership reflecting our commitment to professional standards and ethics in translation.</span>
+            </div>
+          </div>
+
+          <div class="cert-badge-card">
+            <div class="cert-icon"><i class="fa fa-lock"></i></div>
+            <div class="cert-info">
+              <strong>GDPR Compliant</strong>
+              <span>Full EU data privacy protection — your documents, personal data, and business content are handled with complete regulatory compliance.</span>
+            </div>
+          </div>
+
+          <div class="cert-badge-card">
+            <div class="cert-icon"><i class="fa fa-shield"></i></div>
+            <div class="cert-info">
+              <strong>SSL Secured</strong>
+              <span>256-bit encrypted file transfers — every document upload, download, and exchange is protected by enterprise-grade encryption.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Awards + Image -->
+        <div class="col-lg-6">
+          <h3 style="font-family:'Manrope',sans-serif;font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:20px;">
+            <i class="fa fa-trophy me-2" style="color:#f59e0b;"></i>Industry Awards
+          </h3>
+
+          <div class="award-item">
+            <div class="award-trophy"><i class="fa fa-trophy"></i></div>
+            <div class="award-info">
+              <strong>Best Translation Agency 2024</strong>
+              <span>Awarded by the Global Language Awards — recognising outstanding quality, innovation, and client satisfaction in the language services industry.</span>
+            </div>
+          </div>
+
+          <div class="award-item">
+            <div class="award-trophy" style="background:linear-gradient(135deg,#64748b,#94a3b8);"><i class="fa fa-chart-bar"></i></div>
+            <div class="award-info">
+              <strong>Top 10 Localization Companies — Nimdzi 2023</strong>
+              <span>Featured in the Nimdzi 100 — the definitive ranking of the world's leading language service providers by revenue and capability.</span>
+            </div>
+          </div>
+
+          <div class="award-item">
+            <div class="award-trophy" style="background:linear-gradient(135deg,#b45309,#d97706);"><i class="fa fa-star"></i></div>
+            <div class="award-info">
+              <strong>ISO Excellence Award — 2022</strong>
+              <span>Presented by the International Standards Organisation for exemplary adoption of ISO 17100 practices across all service lines.</span>
+            </div>
+          </div>
+
+          <div class="awards-img">
+            <img
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&auto=format&fit=crop"
+              alt="Data analytics and performance dashboard representing quality metrics"
+              loading="lazy"
+            >
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 6 — WHY CHOOSE US + TESTIMONIAL
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="why-section" aria-labelledby="why-heading">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-label-teal mx-auto" style="width:fit-content;">
+          <i class="fa fa-thumbs-up"></i>
+          Why LinguaWorld
+        </div>
+        <h2 class="section-title-dark" id="why-heading">Why 5,000+ Clients Trust Us</h2>
+      </div>
+
+      <div class="row g-5 align-items-stretch">
+
+        <!-- Left: Checklist -->
+        <div class="col-lg-6">
+          <ul class="check-list" aria-label="Reasons to choose LinguaWorld">
+            <li>
+              <div class="check-icon" aria-hidden="true"><i class="fa fa-check"></i></div>
+              <div><strong>Native-speaker translators only</strong><br>Every project is handled by a certified native speaker of the target language — no machine-only output, no shortcuts.</div>
+            </li>
+            <li>
+              <div class="check-icon" aria-hidden="true"><i class="fa fa-check"></i></div>
+              <div><strong>Specialist domain expertise</strong><br>We match your project to translators with verified industry credentials in legal, medical, financial, technical, or creative fields.</div>
+            </li>
+            <li>
+              <div class="check-icon" aria-hidden="true"><i class="fa fa-check"></i></div>
+              <div><strong>Secure file handling</strong><br>256-bit SSL encryption, NDAs for all translators, GDPR-compliant infrastructure, and secure client portals for every file exchange.</div>
+            </li>
+            <li>
+              <div class="check-icon" aria-hidden="true"><i class="fa fa-check"></i></div>
+              <div><strong>24/7 project support</strong><br>Our project management team operates around the clock across three global hubs — New York, London, and Singapore — so you're never left waiting.</div>
+            </li>
+            <li>
+              <div class="check-icon" aria-hidden="true"><i class="fa fa-check"></i></div>
+              <div><strong>100% money-back quality guarantee</strong><br>If your translation doesn't meet the agreed quality standards, we revise it free of charge — or refund you, no questions asked.</div>
+            </li>
+            <li>
+              <div class="check-icon" aria-hidden="true"><i class="fa fa-check"></i></div>
+              <div><strong>Fast turnaround</strong><br>Standard projects delivered within 24 hours; express options available. We've built internal workflows that prioritise speed without compromising accuracy.</div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right: Featured Testimonial -->
+        <div class="col-lg-6 d-flex">
+          <div class="testimonial-featured w-100">
+            <div class="fortune-badge">
+              <i class="fa fa-building"></i>
+              Fortune 500 Client
+            </div>
+            <div class="stars" aria-label="5 star rating"><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i></div>
+            <blockquote class="testimonial-text">
+              "LinguaWorld has been an indispensable partner in our global expansion. When we rolled out our financial platform across 22 markets simultaneously, their team delivered 180,000 words of certified documentation in 14 languages — on time, error-free, and with remarkable cultural precision. No other agency came close to matching their combination of speed, quality, and account management. They are genuinely world-class."
+            </blockquote>
+            <div class="testimonial-author">
+              <img
+                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&auto=format&fit=crop"
+                alt="James Harrington – Chief Operating Officer"
+                class="author-avatar"
+                loading="lazy"
+              >
+              <div>
+                <div class="author-name">James Harrington</div>
+                <div class="author-title">Chief Operating Officer, NovaBridge Financial Group</div>
+              </div>
+            </div>
+            <div class="mt-5">
+              <a href="contact.html" class="btn-teal-custom" style="font-size:14px;padding:13px 30px;" aria-label="Start working with LinguaWorld">
+                <i class="fa fa-arrow-right me-2"></i>Start Working With Us
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-content -->
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer-custom">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-brand-logo text-decoration-none mb-3 d-inline-flex">
+            <div class="brand-icon">L</div>
+            <span class="brand-name">Lingua<span>World</span></span>
+          </a>
+        </div>
+        <p class="footer-desc">Your trusted partner for professional translation, localization, and linguistic services in 100+ languages across 50+ industries worldwide.</p>
+        <div class="d-flex gap-2 mt-4">
+          <a href="tel:+12125550198" class="btn-teal-custom" style="font-size:13px;padding:10px 20px;"><i class="fa fa-phone me-1"></i> Call Us</a>
+          <a href="contact.html" class="btn-outline-custom" style="font-size:13px;padding:9px 20px;">Get Quote</a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <h6 class="footer-title">Services</h6>
+        <ul class="footer-links">
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Document Translation</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Website Localization</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Interpretation</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Content Adaptation</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Proofreading</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Certified Translation</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <h6 class="footer-title">Company</h6>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fa fa-angle-right"></i> Home</a></li>
+          <li><a href="home2.html"><i class="fa fa-angle-right"></i> Home 2</a></li>
+          <li><a href="about.html"><i class="fa fa-angle-right"></i> About</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Service</a></li>
+          <li><a href="blog.html"><i class="fa fa-angle-right"></i> Blog</a></li>
+          <li><a href="contact.html"><i class="fa fa-angle-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-md-4">
+        <h6 class="footer-title">Get in Touch</h6>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></div>
+          <div class="footer-contact-text"><strong>Head Office</strong>350 Fifth Avenue, Suite 4100, New York, NY 10118</div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-phone" aria-hidden="true"></i></div>
+          <div class="footer-contact-text"><strong>Phone</strong><a href="tel:+12125550198" style="color:rgba(255,255,255,0.6)">+1 (212) 555-0198</a></div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+          <div class="footer-contact-text"><strong>Email</strong><a href="mailto:hello@linguaworld.com" style="color:rgba(255,255,255,0.6)">hello@linguaworld.com</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <p style="color:rgba(255,255,255,0.4);font-size:14px;margin:0;">© 2026 LinguaWorld. All rights reserved. | <a href="#" style="color:var(--teal-light)">Privacy Policy</a> | <a href="#" style="color:var(--teal-light)">Terms</a></p>
+      <div class="footer-social d-flex">
+        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" title="Twitter"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<div class="back-to-top" title="Back to top"><i class="fa fa-arrow-up"></i></div>
+
+<!-- Scripts -->
+<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

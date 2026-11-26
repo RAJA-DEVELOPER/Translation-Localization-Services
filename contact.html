@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact LinguaWorld for professional translation and localization services. Get a detailed project quote within 2 business hours. Offices in New York, London, Berlin & Singapore.">
+  <title>Contact & Get a Quote | LinguaWorld – Translation & Localization Services</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>try{document.documentElement.setAttribute("dir",localStorage.getItem("lw-dir")==="rtl"?"rtl":"ltr")}catch(e){}</script>
+  <!-- Bootstrap 5 -->
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link href="assets/vendor/fontawesome/css/all.min.css" rel="stylesheet">
+  <!-- Swiper -->
+  <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/pages.css" rel="stylesheet">
+  <style>
+    /* ── Contact Page Specific Styles ── */
+    .contact-info-card {
+      background: var(--navy);
+      border-radius: 20px;
+      padding: 40px 32px;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-info-card::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(20,184,166,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .contact-info-card::after {
+      content: '';
+      position: absolute;
+      bottom: -40px;
+      left: -40px;
+      width: 160px;
+      height: 160px;
+      background: radial-gradient(circle, rgba(37,99,235,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .contact-info-card .section-title {
+      color: #fff;
+      font-size: 1.5rem;
+      margin-bottom: 28px;
+    }
+    .contact-detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .contact-detail-icon {
+      color: var(--teal-light);
+      font-size: 1.1rem;
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .contact-detail-text {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+    .contact-detail-text strong {
+      color: #fff;
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+      color: var(--teal-light);
+    }
+    .contact-social-links {
+      display: flex;
+      gap: 10px;
+      margin: 28px 0;
+    }
+    .contact-social-links a {
+      width: 38px;
+      height: 38px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.85rem;
+      transition: all 0.25s ease;
+      text-decoration: none;
+    }
+    .contact-social-links a:hover {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .rush-cta-box {
+      background: linear-gradient(135deg, rgba(20,184,166,0.2) 0%, rgba(37,99,235,0.2) 100%);
+      border: 1px solid rgba(20,184,166,0.35);
+      border-radius: 14px;
+      padding: 22px 20px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .rush-cta-box h6 {
+      color: #fff;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .rush-cta-box p {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.8rem;
+      margin-bottom: 14px;
+    }
+    .btn-whatsapp {
+      background: #25D366;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 22px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+    .btn-whatsapp:hover {
+      background: #1da851;
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37,211,102,0.35);
+    }
+    /* Quote Form Card */
+    .quote-form-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 44px 40px;
+      box-shadow: 0 10px 60px rgba(10,22,40,0.1);
+    }
+    .quote-form-card .form-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .quote-form-card .form-subtitle {
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-bottom: 30px;
+    }
+    .form-label-custom {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .form-control-custom {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 11px 15px;
+      font-size: 0.9rem;
+      color: #1e293b;
+      background: #f8fafc;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      width: 100%;
+    }
+    .form-control-custom:focus {
+      outline: none;
+      border-color: var(--royal-blue);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+      background: #fff;
+    }
+    .form-control-custom::placeholder {
+      color: #94a3b8;
+      font-size: 0.875rem;
+    }
+    .file-upload-area {
+      border: 2px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 32px 20px;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+    .file-upload-area:hover, .file-upload-area.drag-over {
+      border-color: var(--teal);
+      background: rgba(13,148,136,0.04);
+    }
+    .file-upload-area input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+    .file-upload-icon {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, var(--royal-blue), var(--teal));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      font-size: 1.3rem;
+      color: #fff;
+    }
+    .file-upload-area h6 {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+    .file-upload-area p {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin: 0;
+    }
+    .file-upload-area .browse-link {
+      color: var(--royal-blue);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .security-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-top: 14px;
+      justify-content: center;
+    }
+    .security-note i {
+      color: var(--teal);
+    }
+    /* Why Contact Us */
+    .benefit-card-contact {
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+    .benefit-card-contact:hover {
+      border-color: var(--teal);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(10,22,40,0.1);
+    }
+    .benefit-icon-wrap {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.1) 0%, rgba(13,148,136,0.1) 100%);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 1.6rem;
+    }
+    .benefit-card-contact h5 {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .benefit-card-contact p {
+      color: #64748b;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+    /* Office Cards */
+    .office-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 32px 24px;
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+    .office-card:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(20,184,166,0.4);
+      transform: translateY(-5px);
+    }
+    .office-flag {
+      font-size: 2rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .office-city {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .office-city span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--teal-light);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+    .office-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      color: rgba(255,255,255,0.65);
+      font-size: 0.85rem;
+    }
+    .office-detail i {
+      color: var(--teal-light);
+      width: 14px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .map-placeholder {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.1);
+      margin-top: 48px;
+    }
+    .map-placeholder iframe {
+      display: block;
+      width: 100%;
+      height: 380px;
+      border: none;
+      filter: grayscale(20%) contrast(1.05);
+    }
+    /* FAQ */
+    .faq-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .faq-item:hover {
+      border-color: var(--teal);
+    }
+    .faq-item .accordion-button {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--navy);
+      background: #fff;
+      border: none;
+      padding: 20px 24px;
+      box-shadow: none !important;
+    }
+    .faq-item .accordion-button:not(.collapsed) {
+      color: var(--royal-blue);
+      background: #f0f7ff;
+    }
+    .faq-item .accordion-button::after {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%231E3A8A'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    }
+    .faq-item .accordion-body {
+      padding: 0 24px 20px;
+      color: #64748b;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      background: #fff;
+    }
+    .faq-item:has(.accordion-button:not(.collapsed)) {
+      border-color: var(--royal-blue);
+    }
+    /* Trust Badges */
+    .trust-badge-card {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 22px 16px;
+      text-align: center;
+      transition: all 0.25s ease;
+      background: #fff;
+      height: 100%;
+    }
+    .trust-badge-card:hover {
+      border-color: var(--teal);
+      box-shadow: 0 8px 30px rgba(13,148,136,0.1);
+      transform: translateY(-3px);
+    }
+    .trust-badge-icon {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .trust-badge-card h6 {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .trust-badge-card p {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin: 0;
+    }
+    /* Testimonial contact */
+    .contact-testimonial-card {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 28px 26px;
+      margin-top: 20px;
+      position: relative;
+      transition: box-shadow 0.25s;
+    }
+    .contact-testimonial-card:hover {
+      box-shadow: 0 12px 40px rgba(10,22,40,0.1);
+      border-color: var(--teal);
+    }
+    .contact-testimonial-card .quote-mark {
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--teal);
+      font-family: Georgia, serif;
+      position: absolute;
+      top: 16px;
+      right: 24px;
+      opacity: 0.3;
+    }
+    .contact-testimonial-card .stars {
+      color: #f59e0b;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+    .contact-testimonial-card p {
+      font-size: 0.9rem;
+      color: #374151;
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+    .testimonial-author-mini {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: auto;
+    }
+    .testimonial-author-mini img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--teal-light);
+    }
+    .testimonial-author-mini .name {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--navy);
+    }
+    .testimonial-author-mini .role {
+      font-size: 0.775rem;
+      color: #94a3b8;
+    }
+    /* Page Hero */
+    .page-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #0f2347 60%, #1a3a6e 100%);
+      padding: 100px 0 70px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=1600&auto=format&fit=crop') center/cover no-repeat;
+      opacity: 0.07;
+    }
+    .page-hero .hero-label {
+      display: inline-block;
+      background: rgba(20,184,166,0.15);
+      border: 1px solid rgba(20,184,166,0.3);
+      color: var(--teal-light);
+      border-radius: 50px;
+      padding: 6px 18px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 20px;
+    }
+    .page-hero h1 {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .page-hero .hero-sub {
+      color: rgba(255,255,255,0.7);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+    .breadcrumb-custom {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      flex-wrap: wrap;
+    }
+    .breadcrumb-custom li {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .breadcrumb-custom li:last-child {
+      color: var(--teal-light);
+    }
+    .breadcrumb-custom li:not(:last-child)::after {
+      content: '/';
+      color: rgba(255,255,255,0.3);
+    }
+    .breadcrumb-custom a {
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .breadcrumb-custom a:hover {
+      color: var(--teal-light);
+    }
+    /* Section helpers */
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+    .dark-section .section-label { color: var(--teal-light); }
+    .section-heading {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      color: var(--navy);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      margin-bottom: 14px;
+    }
+    .dark-section .section-heading { color: #fff; }
+
+    /* Required asterisk */
+    .req { color: #ef4444; }
+
+    /* Form section bg */
+    .form-section-bg {
+      background: var(--light-grey);
+      padding: 90px 0;
+    }
+
+    /* Why section */
+    .why-contact-section {
+      background: #f8fafc;
+      padding: 90px 0;
+    }
+
+    /* Office section */
+    .offices-section {
+      background: var(--navy);
+      padding: 90px 0;
+    }
+
+    /* FAQ section */
+    .faq-contact-section {
+      background: #fff;
+      padding: 90px 0;
+    }
+
+    /* Trust section */
+    .trust-contact-section {
+      background: var(--light-grey);
+      padding: 90px 0;
+    }
+
+    @media (max-width: 991px) {
+      .quote-form-card { padding: 30px 22px; }
+      .contact-info-card { margin-bottom: 30px; }
+    }
+    @media (max-width: 575px) {
+      .quote-form-card { padding: 24px 16px; }
+      .file-upload-area { padding: 24px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     GLOBAL NAVBAR
+============================================================ -->
+<nav class="navbar-custom d-flex align-items-center px-3">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a href="index.html" class="navbar-brand-logo text-decoration-none">
+      <div class="brand-icon">L</div>
+      <span class="brand-name">Lingua<span>World</span></span>
+    </a>
+    <div class="d-none d-lg-flex align-items-center gap-1">
+      <a class="nav-link-custom" href="index.html">Home</a>
+      <a class="nav-link-custom" href="home2.html">Home 2</a>
+      <a class="nav-link-custom" href="about.html">About</a>
+      <a class="nav-link-custom" href="services.html">Service</a>
+      <a class="nav-link-custom" href="blog.html">Blog</a>
+      <a class="nav-link-custom" href="contact.html">Contact</a>
+    </div>
+    <div class="d-none d-lg-flex align-items-center gap-3">
+      <div class="theme-toggle" role="button" title="Toggle Dark Mode"></div>
+      <button type="button" class="rtl-toggle" aria-label="Switch to RTL" title="Switch to RTL"><span class="rtl-label">RTL</span></button>
+      <a href="contact.html" class="btn-teal-custom" style="font-size:13px;padding:10px 24px;">Get a Quote</a>
+    </div>
+    <button class="navbar-toggler-custom d-lg-none" data-bs-toggle="collapse" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-expanded="false" aria-label="Toggle navigation">
+      <i class="fa fa-bars"></i>
+    </button>
+  </div>
+</nav>
+<div class="collapse d-lg-none" id="mobileNav" style="background:var(--navy);padding:16px 24px 24px;position:fixed;top:80px;left:0;right:0;z-index:999;">
+  <a class="nav-link-custom d-block py-2" href="index.html">Home</a>
+  <a class="nav-link-custom d-block py-2" href="home2.html">Home 2</a>
+  <a class="nav-link-custom d-block py-2" href="about.html">About</a>
+  <a class="nav-link-custom d-block py-2" href="services.html">Service</a>
+  <a class="nav-link-custom d-block py-2" href="blog.html">Blog</a>
+  <a class="nav-link-custom d-block py-2" href="contact.html">Contact</a>
+  <button type="button" class="rtl-toggle me-2" aria-label="Switch to RTL" title="Switch to RTL"><span class="rtl-label">RTL</span></button>
+  <a href="contact.html" class="btn-teal-custom mt-3 d-inline-block">Get a Quote</a>
+</div>
+
+<div class="page-content">
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SECTION 1 — PAGE HERO
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <section class="page-hero" aria-label="Contact Us Page Hero">
+    <div class="container position-relative">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <div class="hero-label"><i class="fa fa-envelope me-2"></i>Contact & Quote</div>
+          <h1>Contact &amp; Get a Quote</h1>
+          <p class="hero-sub">Start your project today. Get a detailed quote within 2 business hours — no commitment required.</p>
+          <ul class="breadcrumb-custom">
+            <li><a href="index.html"><i class="fa fa-home me-1"></i>Home</a></li>
+            <li>Contact</li>
+          </ul>
+        </div>
+        <div class="col-lg-5 d-none d-lg-flex justify-content-end gap-4 mt-4 mt-lg-0">
+          <div style="display:flex;flex-direction:column;gap:14px;width:100%;max-width:320px;">
+            <div style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:20px 22px;display:flex;align-items:center;gap:14px;">
+              <div style="width:46px;height:46px;background:linear-gradient(135deg,var(--teal),#0d9488);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;"><i class="fas fa-bolt" aria-hidden="true"></i></div>
+              <div>
+                <div style="color:#fff;font-family:'Manrope',sans-serif;font-weight:700;font-size:0.95rem;">2-Hour Response</div>
+                <div style="color:rgba(255,255,255,0.55);font-size:0.78rem;">Quote delivered fast, every time</div>
+              </div>
+            </div>
+            <div style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:20px 22px;display:flex;align-items:center;gap:14px;">
+              <div style="width:46px;height:46px;background:linear-gradient(135deg,var(--royal-blue),#1e3a8a);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;"><i class="fas fa-lock" aria-hidden="true"></i></div>
+              <div>
+                <div style="color:#fff;font-family:'Manrope',sans-serif;font-weight:700;font-size:0.95rem;">100% Confidential</div>
+                <div style="color:rgba(255,255,255,0.55);font-size:0.78rem;">NDA available upon request</div>
+              </div>
+            </div>
+            <div style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:20px 22px;display:flex;align-items:center;gap:14px;">
+              <div style="width:46px;height:46px;background:linear-gradient(135deg,#f59e0b,#d97706);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;"><i class="fas fa-star" aria-hidden="true"></i></div>
+              <div>
+                <div style="color:#fff;font-family:'Manrope',sans-serif;font-weight:700;font-size:0.95rem;">50,000+ Projects</div>
+                <div style="color:rgba(255,255,255,0.55);font-size:0.78rem;">98% client satisfaction rate</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SECTION 2 — CONTACT INFO + PROJECT QUOTATION FORM
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <section class="form-section-bg" aria-label="Contact Information and Project Quote Form">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+
+        <!-- LEFT: Contact Info Card -->
+        <div class="col-lg-4">
+          <div class="contact-info-card">
+            <h2 class="section-title">Get in Touch</h2>
+
+            <!-- Head Office -->
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></div>
+              <div class="contact-detail-text">
+                <strong>Head Office — New York</strong>
+                350 Fifth Avenue, Suite 4100<br>New York, NY 10118, USA
+              </div>
+            </div>
+
+            <!-- London Office -->
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon"><i class="fas fa-globe-americas" aria-hidden="true"></i></div>
+              <div class="contact-detail-text">
+                <strong>London Office — UK</strong>
+                20 Farringdon Road<br>London, EC1M 3HE, United Kingdom
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon"><i class="fas fa-phone" aria-hidden="true"></i></div>
+              <div class="contact-detail-text">
+                <strong>Phone</strong>
+                <a href="tel:+12125550198" style="color:rgba(255,255,255,0.75);text-decoration:none;">+1 (212) 555-0198</a>
+              </div>
+            </div>
+
+            <!-- Fax -->
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon"><i class="fas fa-inbox" aria-hidden="true"></i></div>
+              <div class="contact-detail-text">
+                <strong>Fax</strong>
+                +1 (212) 555-0199
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+              <div class="contact-detail-text">
+                <strong>Email</strong>
+                <a href="mailto:hello@linguaworld.com" style="color:rgba(255,255,255,0.75);text-decoration:none;">hello@linguaworld.com</a>
+              </div>
+            </div>
+
+            <!-- Hours -->
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon"><i class="fas fa-clock" aria-hidden="true"></i></div>
+              <div class="contact-detail-text">
+                <strong>Business Hours</strong>
+                Mon–Fri 9am–6pm EST<br>
+                <span style="color:var(--teal-light);font-size:0.8rem;">24/7 for Urgent / Rush Projects</span>
+              </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="contact-social-links" aria-label="Social Media Links">
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" aria-label="Twitter / X"><i class="fab fa-x-twitter"></i></a>
+              <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+
+            <!-- Rush CTA Box -->
+            <div class="rush-cta-box">
+              <h6><i class="fa fa-bolt me-1" style="color:#fbbf24;"></i> Emergency / Rush Translation?</h6>
+              <p>Need a certified or urgent translation completed in hours? Our rush team is on standby 24/7.</p>
+              <a href="https://wa.me/12125550198" class="btn-whatsapp" target="_blank" rel="noopener" aria-label="Contact via WhatsApp for rush translation">
+                <i class="fab fa-whatsapp"></i> WhatsApp Us Now
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Quotation Form Card -->
+        <div class="col-lg-8">
+          <div class="quote-form-card">
+            <h2 class="form-title">Project Quotation Request</h2>
+            <p class="form-subtitle">Fill in the details below and our team will prepare a tailored quote within 2 business hours. All fields marked <span class="req">*</span> are required.</p>
+
+            <form data-validate="true" novalidate aria-label="Project Quote Request Form">
+
+              <!-- Row 1: First Name | Last Name -->
+              <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                  <label class="form-label-custom" for="firstName">First Name <span class="req">*</span></label>
+                  <input type="text" id="firstName" name="firstName" class="form-control-custom" placeholder="e.g. Alexandra" required aria-required="true">
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label-custom" for="lastName">Last Name <span class="req">*</span></label>
+                  <input type="text" id="lastName" name="lastName" class="form-control-custom" placeholder="e.g. Martinez" required aria-required="true">
+                </div>
+              </div>
+
+              <!-- Row 2: Email | Phone -->
+              <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                  <label class="form-label-custom" for="emailAddress">Email Address <span class="req">*</span></label>
+                  <input type="email" id="emailAddress" name="email" class="form-control-custom" placeholder="you@company.com" required aria-required="true">
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label-custom" for="phoneNumber">Phone Number</label>
+                  <input type="tel" id="phoneNumber" name="phone" class="form-control-custom" placeholder="+1 (555) 000-0000">
+                </div>
+              </div>
+
+              <!-- Row 3: Company | Website -->
+              <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                  <label class="form-label-custom" for="companyName">Company / Organization</label>
+                  <input type="text" id="companyName" name="company" class="form-control-custom" placeholder="Your company name">
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label-custom" for="websiteUrl">Website URL</label>
+                  <input type="url" id="websiteUrl" name="website" class="form-control-custom" placeholder="https://yourwebsite.com">
+                </div>
+              </div>
+
+              <!-- Row 4: Source Language | Target Language -->
+              <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                  <label class="form-label-custom" for="sourceLang">Source Language <span class="req">*</span></label>
+                  <select id="sourceLang" name="sourceLang" class="form-control-custom" required aria-required="true">
+                    <option value="" disabled selected>Select source language</option>
+                    <option value="en">English</option>
+                    <option value="es">Spanish</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                    <option value="zh">Chinese (Mandarin)</option>
+                    <option value="ja">Japanese</option>
+                    <option value="ko">Korean</option>
+                    <option value="ar">Arabic</option>
+                    <option value="pt">Portuguese</option>
+                    <option value="ru">Russian</option>
+                    <option value="it">Italian</option>
+                    <option value="nl">Dutch</option>
+                    <option value="sv">Swedish</option>
+                    <option value="pl">Polish</option>
+                    <option value="tr">Turkish</option>
+                    <option value="hi">Hindi</option>
+                    <option value="id">Indonesian</option>
+                    <option value="th">Thai</option>
+                    <option value="vi">Vietnamese</option>
+                    <option value="he">Hebrew</option>
+                    <option value="fa">Persian / Farsi</option>
+                    <option value="uk">Ukrainian</option>
+                    <option value="cs">Czech</option>
+                    <option value="da">Danish</option>
+                    <option value="fi">Finnish</option>
+                    <option value="other">Other (specify in details)</option>
+                  </select>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label-custom" for="targetLang">Target Language <span class="req">*</span></label>
+                  <select id="targetLang" name="targetLang" class="form-control-custom" required aria-required="true">
+                    <option value="" disabled selected>Select target language</option>
+                    <option value="en">English</option>
+                    <option value="es">Spanish</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                    <option value="zh">Chinese (Mandarin)</option>
+                    <option value="ja">Japanese</option>
+                    <option value="ko">Korean</option>
+                    <option value="ar">Arabic</option>
+                    <option value="pt">Portuguese</option>
+                    <option value="ru">Russian</option>
+                    <option value="it">Italian</option>
+                    <option value="nl">Dutch</option>
+                    <option value="sv">Swedish</option>
+                    <option value="pl">Polish</option>
+                    <option value="tr">Turkish</option>
+                    <option value="hi">Hindi</option>
+                    <option value="id">Indonesian</option>
+                    <option value="th">Thai</option>
+                    <option value="vi">Vietnamese</option>
+                    <option value="he">Hebrew</option>
+                    <option value="fa">Persian / Farsi</option>
+                    <option value="uk">Ukrainian</option>
+                    <option value="cs">Czech</option>
+                    <option value="da">Danish</option>
+                    <option value="fi">Finnish</option>
+                    <option value="other">Other (specify in details)</option>
+                  </select>
+                  <small style="color:#94a3b8;font-size:0.75rem;margin-top:4px;display:block;"><i class="fa fa-info-circle me-1"></i>For multiple target languages, list them in the project details field.</small>
+                </div>
+              </div>
+
+              <!-- Row 5: Service Type -->
+              <div class="mb-3">
+                <label class="form-label-custom" for="serviceType">Service Type <span class="req">*</span></label>
+                <select id="serviceType" name="serviceType" class="form-control-custom" required aria-required="true">
+                  <option value="" disabled selected>Select the service you need</option>
+                  <option value="document">Document Translation</option>
+                  <option value="website">Website Localization</option>
+                  <option value="interpretation">Interpretation</option>
+                  <option value="content">Content Adaptation</option>
+                  <option value="proofreading">Proofreading &amp; Editing</option>
+                  <option value="certified">Certified Translation</option>
+                  <option value="software">Software Localization</option>
+                  <option value="other">Other (please specify below)</option>
+                </select>
+              </div>
+
+              <!-- Row 6: Deadline | Word Count -->
+              <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                  <label class="form-label-custom" for="projectDeadline">Project Deadline <span class="req">*</span></label>
+                  <input type="date" id="projectDeadline" name="deadline" class="form-control-custom" required aria-required="true">
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label-custom" for="wordCount">Word Count / Volume</label>
+                  <input type="number" id="wordCount" name="wordCount" class="form-control-custom" placeholder="e.g. 5000" min="1" aria-label="Approximate word count or project volume">
+                </div>
+              </div>
+
+              <!-- Row 7: Project Details -->
+              <div class="mb-3">
+                <label class="form-label-custom" for="projectDetails">Project Details <span class="req">*</span></label>
+                <textarea id="projectDetails" name="details" class="form-control-custom" rows="5"
+                  placeholder="Describe your project, specific requirements, context, or any special instructions. Include subject matter, target audience, file formats, style preferences, and any glossary or reference materials." required aria-required="true" style="resize:vertical;"></textarea>
+              </div>
+
+              <!-- Row 8: File Upload -->
+              <div class="mb-4">
+                <label class="form-label-custom d-block mb-2">Attach Files <span style="color:#94a3b8;font-weight:400;text-transform:none;letter-spacing:0;">(optional — up to 10 files)</span></label>
+                <div class="file-upload-area" id="fileDropZone" role="button" tabindex="0" aria-label="File upload area — drag and drop or click to browse">
+                  <input type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.html,.htm,.txt,.po,.xliff,.xlf" aria-label="Choose files to upload" id="fileInput">
+                  <div class="file-upload-icon"><i class="fa fa-cloud-arrow-up"></i></div>
+                  <h6>Drag &amp; drop your files here or <span class="browse-link">click to browse</span></h6>
+                  <p>Supported formats: PDF, DOCX, PPTX, XLSX, HTML, TXT, PO, XLIFF &nbsp;|&nbsp; Max 50MB per file &nbsp;|&nbsp; Up to 10 files</p>
+                </div>
+              </div>
+
+              <!-- Privacy Checkbox -->
+              <div class="mb-4">
+                <div class="form-check" style="display:flex;align-items:flex-start;gap:10px;">
+                  <input class="form-check-input" type="checkbox" id="privacyConsent" name="consent" required aria-required="true" style="width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:var(--royal-blue);">
+                  <label class="form-check-label" for="privacyConsent" style="font-size:0.875rem;color:#374151;line-height:1.5;cursor:pointer;">
+                    I agree to the <a href="#" style="color:var(--royal-blue);">Privacy Policy</a> and <a href="#" style="color:var(--royal-blue);">Terms of Service</a>. I consent to LinguaWorld processing my data to provide a project quote. <span class="req">*</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Submit -->
+              <button type="submit" class="btn-primary-custom w-100" style="padding:16px;font-size:1rem;border-radius:12px;border:none;cursor:pointer;" aria-label="Submit project quote request">
+                <i class="fa fa-paper-plane me-2"></i> Submit Project Request
+              </button>
+
+              <!-- Security Note -->
+              <div class="security-note">
+                <i class="fa fa-lock"></i>
+                <span>Your data is encrypted and protected by SSL. We sign NDAs upon request at no extra charge.</span>
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SECTION 3 — WHY CONTACT US
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <section class="why-contact-section" aria-label="Why Contact LinguaWorld">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-label">Why Choose Us</span>
+        <h2 class="section-heading">Why Contact LinguaWorld?</h2>
+        <p style="color:#64748b;max-width:540px;margin:0 auto;font-size:0.95rem;">We make the process of getting your translation project started as smooth and transparent as possible — from first contact to final delivery.</p>
+      </div>
+      <div class="row g-4">
+
+        <!-- Benefit 1 -->
+        <div class="col-lg-3 col-sm-6">
+          <div class="benefit-card-contact">
+            <div class="benefit-icon-wrap"><i class="fas fa-bolt" aria-hidden="true"></i></div>
+            <h5>2-Hour Response</h5>
+            <p>We respond to every quote request within 2 business hours during regular hours. Urgent inquiries are handled immediately, 24/7.</p>
+          </div>
+        </div>
+
+        <!-- Benefit 2 -->
+        <div class="col-lg-3 col-sm-6">
+          <div class="benefit-card-contact">
+            <div class="benefit-icon-wrap"><i class="fas fa-money-bill" aria-hidden="true"></i></div>
+            <h5>No Hidden Fees</h5>
+            <p>Our quotes are fully transparent with detailed cost breakdowns by language, service, and volume. What you see is what you pay.</p>
+          </div>
+        </div>
+
+        <!-- Benefit 3 -->
+        <div class="col-lg-3 col-sm-6">
+          <div class="benefit-card-contact">
+            <div class="benefit-icon-wrap"><i class="fas fa-lock" aria-hidden="true"></i></div>
+            <h5>Fully Confidential</h5>
+            <p>NDAs available upon request at no extra cost. We are GDPR compliant, ISO-certified, and use end-to-end SSL encryption on all submissions.</p>
+          </div>
+        </div>
+
+        <!-- Benefit 4 -->
+        <div class="col-lg-3 col-sm-6">
+          <div class="benefit-card-contact">
+            <div class="benefit-icon-wrap"><i class="fas fa-star" aria-hidden="true"></i></div>
+            <h5>15-Year Track Record</h5>
+            <p>Over 50,000 projects delivered across 100+ languages and 50+ industries since 2010. 98% client satisfaction rate and counting.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SECTION 4 — GLOBAL OFFICES MAP
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <section class="offices-section dark-section" aria-label="LinguaWorld Global Office Locations">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-label">Our Offices</span>
+        <h2 class="section-heading">LinguaWorld Around the World</h2>
+        <p style="color:rgba(255,255,255,0.6);max-width:540px;margin:0 auto;font-size:0.95rem;">With offices across four continents, LinguaWorld provides round-the-clock support and local expertise wherever your business needs it.</p>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- New York HQ -->
+        <div class="col-lg-3 col-sm-6">
+          <div class="office-card">
+            <span class="office-flag"><i class="fas fa-landmark" aria-hidden="true"></i></span>
+            <div class="office-city">
+              <span>Headquarters</span>
+              New York, USA
+            </div>
+            <div class="office-detail">
+              <i class="fa fa-map-marker-alt"></i>
+              <span>350 Fifth Avenue, Suite 4100, New York, NY 10118</span>
+            </div>
+            <div class="office-detail">
+              <i class="fa fa-phone"></i>
+              <span><a href="tel:+12125550198" style="color:rgba(255,255,255,0.65);text-decoration:none;">+1 (212) 555-0198</a></span>
+            </div>
+            <div class="office-detail">
+              <i class="fa fa-clock"></i>
+              <span>Mon–Fri 9am–6pm EST</span>
+            </div>
+            <div class="office-detail">
+              <i class="fa fa-envelope"></i>
+              <span><a href="mailto:nyc@linguaworld.com" style="color:rgba(255,255,255,0.65);text-decoration:none;">nyc@linguaworld.com</a></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- London -->
+        <div class="col-lg-3 col-sm-6">
+          <div class="office-card">
+            <span class="office-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <div class="office-city">
+              <span>European Office</span>
+              London, UK
+            </div>
+            <div class="office-detail">
+              <i class="fa fa-map-marker-alt"></i>
+              <span>20 Farringdon Road, London, EC1M 3HE, UK</span>
+            </div>
+            <div class="office-detail">
+              <i class="fa fa-phone"></i>
+              <span><a href="tel:+442079460958" style="color:rgba(255,255,255,0.65);text-decoration:none;">+44 20 7946 0958</a></span>
+            </div>
+            <div class="office-detail">
+              <i class="fa fa-clock"></i>
+              <span>Mon–Fri 9am–6pm GMT</span>
+            </div>
+            <div class="office-detail">
+              <i class="fa fa-envelope"></i>
+              <span><a href="mailto:london@linguaworld.com" style="color:rgba(255,255,255,0.65);text-decoration:none;">london@linguaworld.com</a></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Berlin -->
+        <div class="col-lg-3 col-sm-6">
+          <div class="office-card">
+            <span class="office-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <div class="office-city">
+              <span>Central Europe</span>
+              Berlin, Germany
+            </div>
+            <div class="office-detail">
+              <i class="fa fa-map-marker-alt"></i>
+              <span>Friedrichstraße 76, 10117 Berlin, Germany</span>
+            </div>
+            <div class="office-detail">
+              <i class="fa fa-phone"></i>
+              <span><a href="tel:+4930123456789" style="color:rgba(255,255,255,0.65);text-decoration:none;">+49 30 1234 5678</a></span>
+            </div>
+            <div class="office-detail">
+              <i class="fa fa-clock"></i>
+              <span>Mon–Fri 9am–6pm CET</span>
+            </div>
+            <div class="office-detail">
+              <i class="fa fa-envelope"></i>
+              <span><a href="mailto:berlin@linguaworld.com" style="color:rgba(255,255,255,0.65);text-decoration:none;">berlin@linguaworld.com</a></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Singapore -->
+        <div class="col-lg-3 col-sm-6">
+          <div class="office-card">
+            <span class="office-flag"><i class="fas fa-globe" aria-hidden="true"></i></span>
+            <div class="office-city">
+              <span>Asia-Pacific Hub</span>
+              Singapore
+            </div>
+            <div class="office-detail">
+              <i class="fa fa-map-marker-alt"></i>
+              <span>1 Marina Boulevard, #28-00, Singapore 018989</span>
+            </div>
+            <div class="office-detail">
+              <i class="fa fa-phone"></i>
+              <span><a href="tel:+6567890123" style="color:rgba(255,255,255,0.65);text-decoration:none;">+65 6789 0123</a></span>
+            </div>
+            <div class="office-detail">
+              <i class="fa fa-clock"></i>
+              <span>Mon–Fri 9am–6pm SGT</span>
+            </div>
+            <div class="office-detail">
+              <i class="fa fa-envelope"></i>
+              <span><a href="mailto:singapore@linguaworld.com" style="color:rgba(255,255,255,0.65);text-decoration:none;">singapore@linguaworld.com</a></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Embedded Map -->
+      <div class="map-placeholder">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.610744547897!2d-73.98566248459425!3d40.74844397932871!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1699000000000!5m2!1sen!2sus"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="LinguaWorld New York Headquarters Location Map"
+          aria-label="Google Maps embed showing LinguaWorld New York headquarters near Fifth Avenue">
+        </iframe>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SECTION 5 — FAQ QUICK ANSWERS
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <section class="faq-contact-section" aria-label="Frequently Asked Questions">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-4">
+          <span class="section-label">Common Questions</span>
+          <h2 class="section-heading">Quick Answers</h2>
+          <p style="color:#64748b;font-size:0.925rem;line-height:1.75;margin-bottom:28px;">Have a question before getting in touch? Browse our most frequently asked contact and project questions below. Can't find what you need? <a href="mailto:hello@linguaworld.com" style="color:var(--royal-blue);">Email us directly.</a></p>
+          <div style="background:linear-gradient(135deg,var(--navy),#1e3a8a);border-radius:16px;padding:28px 24px;text-align:center;">
+            <div style="font-size:2rem;margin-bottom:12px;"><i class="fas fa-comment-dots" aria-hidden="true"></i></div>
+            <h6 style="font-family:'Manrope',sans-serif;font-weight:700;color:#fff;margin-bottom:8px;">Still have questions?</h6>
+            <p style="color:rgba(255,255,255,0.6);font-size:0.85rem;margin-bottom:16px;">Our multilingual support team is ready to help you.</p>
+            <a href="mailto:hello@linguaworld.com" class="btn-teal-custom" style="font-size:0.85rem;padding:10px 22px;">
+              <i class="fa fa-envelope me-2"></i> Email Us
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <div class="accordion" id="contactFaqAccordion">
+
+            <!-- FAQ 1 -->
+            <div class="faq-item">
+              <h3 class="accordion-header" id="faqHead1">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqBody1" aria-expanded="true" aria-controls="faqBody1">
+                  <i class="fa fa-clock me-3" style="color:var(--teal);width:18px;"></i> How quickly can I get a quote?
+                </button>
+              </h3>
+              <div id="faqBody1" class="accordion-collapse collapse show" aria-labelledby="faqHead1" data-bs-parent="#contactFaqAccordion">
+                <div class="accordion-body">
+                  For standard project requests submitted via our form, we respond with a detailed quote within <strong>2 business hours</strong> during working hours (Mon–Fri, 9am–6pm EST). For urgent or complex projects, we aim to respond within 1 hour. Rush requests submitted outside business hours will be processed at the start of the next business day, or immediately if marked as emergency.
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="faq-item">
+              <h3 class="accordion-header" id="faqHead2">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqBody2" aria-expanded="false" aria-controls="faqBody2">
+                  <i class="fa fa-dollar-sign me-3" style="color:var(--teal);width:18px;"></i> Is there a minimum order size or budget?
+                </button>
+              </h3>
+              <div id="faqBody2" class="accordion-collapse collapse" aria-labelledby="faqHead2" data-bs-parent="#contactFaqAccordion">
+                <div class="accordion-body">
+                  <strong>No minimum order.</strong> We handle projects of all sizes — from a single-page certificate translation to multi-million-word enterprise localization programs. Whether you need one document or an ongoing retainer, we have a service plan to match your volume and budget.
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="faq-item">
+              <h3 class="accordion-header" id="faqHead3">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqBody3" aria-expanded="false" aria-controls="faqBody3">
+                  <i class="fa fa-paperclip me-3" style="color:var(--teal);width:18px;"></i> Can I upload multiple files with my request?
+                </button>
+              </h3>
+              <div id="faqBody3" class="accordion-collapse collapse" aria-labelledby="faqHead3" data-bs-parent="#contactFaqAccordion">
+                <div class="accordion-body">
+                  Yes — you can attach up to <strong>10 files</strong>, with a maximum of <strong>50MB per file</strong>, directly through our quote form. We support PDF, DOCX, PPTX, XLSX, HTML, TXT, PO, and XLIFF formats. For larger file sets or sensitive documents, we can provide a secure FTP or cloud transfer link upon request.
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="faq-item">
+              <h3 class="accordion-header" id="faqHead4">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqBody4" aria-expanded="false" aria-controls="faqBody4">
+                  <i class="fa fa-credit-card me-3" style="color:var(--teal);width:18px;"></i> How do I pay for my project?
+                </button>
+              </h3>
+              <div id="faqBody4" class="accordion-collapse collapse" aria-labelledby="faqHead4" data-bs-parent="#contactFaqAccordion">
+                <div class="accordion-body">
+                  We accept <strong>credit/debit card</strong> (Visa, Mastercard, Amex), <strong>bank wire transfer</strong>, and <strong>PayPal</strong>. For corporate clients, we can arrange invoice-based billing with net-30 or net-60 terms. All transactions are secured via SSL and we provide full VAT-compliant invoices for every project.
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div class="faq-item">
+              <h3 class="accordion-header" id="faqHead5">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqBody5" aria-expanded="false" aria-controls="faqBody5">
+                  <i class="fa fa-rotate-left me-3" style="color:var(--teal);width:18px;"></i> What if I need a revision after delivery?
+                </button>
+              </h3>
+              <div id="faqBody5" class="accordion-collapse collapse" aria-labelledby="faqHead5" data-bs-parent="#contactFaqAccordion">
+                <div class="accordion-body">
+                  We offer a <strong>free revision period of 7 days</strong> from the date of final delivery. Any revisions that fall within the original project scope will be completed at no additional charge. Changes that constitute new or expanded scope (additional content, changed target language, reformatting) will be quoted separately. We want you to be 100% satisfied.
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 6 -->
+            <div class="faq-item">
+              <h3 class="accordion-header" id="faqHead6">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqBody6" aria-expanded="false" aria-controls="faqBody6">
+                  <i class="fa fa-file-signature me-3" style="color:var(--teal);width:18px;"></i> Do you sign Non-Disclosure Agreements (NDAs)?
+                </button>
+              </h3>
+              <div id="faqBody6" class="accordion-collapse collapse" aria-labelledby="faqHead6" data-bs-parent="#contactFaqAccordion">
+                <div class="accordion-body">
+                  Absolutely. We sign NDAs and confidentiality agreements upon request at <strong>no extra charge</strong>. All translators and project managers who work on your documents are also bound by our internal confidentiality policies. We are GDPR compliant and can provide a Data Processing Agreement (DPA) for EU-based clients.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SECTION 6 — TRUST BADGES + TESTIMONIALS
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <section class="trust-contact-section" aria-label="Trust Certifications and Client Testimonials">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+
+        <!-- LEFT: Trust Badges -->
+        <div class="col-lg-6">
+          <span class="section-label">Certifications</span>
+          <h2 class="section-heading">Trusted by Companies<br>Worldwide</h2>
+          <p style="color:#64748b;font-size:0.925rem;line-height:1.75;margin-bottom:32px;">LinguaWorld holds internationally recognised certifications and accreditations, ensuring every project meets the highest quality and compliance standards.</p>
+          <div class="row g-3">
+
+            <!-- ISO 17100 -->
+            <div class="col-sm-4 col-6">
+              <div class="trust-badge-card">
+                <span class="trust-badge-icon"><i class="fas fa-trophy" aria-hidden="true"></i></span>
+                <h6>ISO 17100</h6>
+                <p>Certified translation services standard</p>
+              </div>
+            </div>
+
+            <!-- ATA Member -->
+            <div class="col-sm-4 col-6">
+              <div class="trust-badge-card">
+                <span class="trust-badge-icon"><i class="fas fa-scroll" aria-hidden="true"></i></span>
+                <h6>ATA Member</h6>
+                <p>American Translators Association</p>
+              </div>
+            </div>
+
+            <!-- GDPR Compliant -->
+            <div class="col-sm-4 col-6">
+              <div class="trust-badge-card">
+                <span class="trust-badge-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></span>
+                <h6>GDPR Compliant</h6>
+                <p>EU data protection regulation</p>
+              </div>
+            </div>
+
+            <!-- SSL Secured -->
+            <div class="col-sm-4 col-6">
+              <div class="trust-badge-card">
+                <span class="trust-badge-icon"><i class="fas fa-lock" aria-hidden="true"></i></span>
+                <h6>SSL Secured</h6>
+                <p>256-bit end-to-end encryption</p>
+              </div>
+            </div>
+
+            <!-- BBB A+ -->
+            <div class="col-sm-4 col-6">
+              <div class="trust-badge-card">
+                <span class="trust-badge-icon"><i class="fas fa-medal" aria-hidden="true"></i></span>
+                <h6>BBB A+ Rating</h6>
+                <p>Better Business Bureau accredited</p>
+              </div>
+            </div>
+
+            <!-- Google 5-Star -->
+            <div class="col-sm-4 col-6">
+              <div class="trust-badge-card">
+                <span class="trust-badge-icon"><i class="fas fa-star" aria-hidden="true"></i></span>
+                <h6>5-Star Google</h6>
+                <p>4.9/5 from 1,200+ verified reviews</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- RIGHT: Testimonials -->
+        <div class="col-lg-6">
+          <span class="section-label">Client Stories</span>
+          <h2 class="section-heading">What Clients Say<br>After Contacting Us</h2>
+
+          <!-- Testimonial 1 -->
+          <div class="contact-testimonial-card">
+            <span class="quote-mark">"</span>
+            <div class="stars">
+              <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+            </div>
+            <p>"I sent a quote request at 9pm on a Monday and had a detailed, itemised proposal in my inbox before I arrived at the office Tuesday morning. The pricing was competitive, the team was upfront about the timeline, and the final legal document translation was flawless. LinguaWorld has become our go-to partner for all cross-border contracts."</p>
+            <div class="testimonial-author-mini">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop&q=80" alt="Portrait of Sarah Chen, Legal Counsel at Meridian Capital">
+              <div>
+                <div class="name">Sarah Chen</div>
+                <div class="role">Legal Counsel — Meridian Capital, Hong Kong</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="contact-testimonial-card">
+            <span class="quote-mark">"</span>
+            <div class="stars">
+              <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+            </div>
+            <p>"We needed to localise our entire e-commerce platform into six languages simultaneously for a product launch in Europe and Asia. I expected weeks of back-and-forth, but LinguaWorld responded with a full project plan, cost estimate, and dedicated project manager within 90 minutes of my initial enquiry. The launch went live on schedule and our conversion rates in German and Japanese markets exceeded projections by 34%."</p>
+            <div class="testimonial-author-mini">
+              <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=200&auto=format&fit=crop&q=80" alt="Portrait of Marcus Reinhardt, VP of Digital at GlobeShop GmbH">
+              <div>
+                <div class="name">Marcus Reinhardt</div>
+                <div class="role">VP of Digital — GlobeShop GmbH, Berlin</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div><!-- end .page-content -->
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<footer class="footer-custom">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-brand-logo text-decoration-none mb-3 d-inline-flex">
+            <div class="brand-icon">L</div>
+            <span class="brand-name">Lingua<span>World</span></span>
+          </a>
+        </div>
+        <p class="footer-desc">Your trusted partner for professional translation, localization, and linguistic services in 100+ languages across 50+ industries worldwide.</p>
+        <div class="d-flex gap-2 mt-4">
+          <a href="tel:+12125550198" class="btn-teal-custom" style="font-size:13px;padding:10px 20px;"><i class="fa fa-phone me-1"></i> Call Us</a>
+          <a href="contact.html" class="btn-outline-custom" style="font-size:13px;padding:9px 20px;">Get Quote</a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <h6 class="footer-title">Services</h6>
+        <ul class="footer-links">
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Document Translation</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Website Localization</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Interpretation</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Content Adaptation</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Proofreading</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Certified Translation</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <h6 class="footer-title">Company</h6>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fa fa-angle-right"></i> Home</a></li>
+          <li><a href="home2.html"><i class="fa fa-angle-right"></i> Home 2</a></li>
+          <li><a href="about.html"><i class="fa fa-angle-right"></i> About</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Service</a></li>
+          <li><a href="blog.html"><i class="fa fa-angle-right"></i> Blog</a></li>
+          <li><a href="contact.html"><i class="fa fa-angle-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-md-4">
+        <h6 class="footer-title">Get in Touch</h6>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></div>
+          <div class="footer-contact-text"><strong>Head Office</strong>350 Fifth Avenue, Suite 4100, New York, NY 10118</div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-phone" aria-hidden="true"></i></div>
+          <div class="footer-contact-text"><strong>Phone</strong><a href="tel:+12125550198" style="color:rgba(255,255,255,0.6)">+1 (212) 555-0198</a></div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+          <div class="footer-contact-text"><strong>Email</strong><a href="mailto:hello@linguaworld.com" style="color:rgba(255,255,255,0.6)">hello@linguaworld.com</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <p style="color:rgba(255,255,255,0.4);font-size:14px;margin:0;">© 2026 LinguaWorld. All rights reserved. | <a href="#" style="color:var(--teal-light)">Privacy Policy</a> | <a href="#" style="color:var(--teal-light)">Terms</a></p>
+      <div class="footer-social d-flex">
+        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" title="Twitter"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<div class="back-to-top" title="Back to top"><i class="fa fa-arrow-up"></i></div>
+
+<!-- Scripts -->
+<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  /* ── File Upload Drag & Drop Enhancement ── */
+  (function () {
+    const zone = document.getElementById('fileDropZone');
+    const input = document.getElementById('fileInput');
+    if (!zone || !input) return;
+
+    ['dragenter', 'dragover'].forEach(evt => {
+      zone.addEventListener(evt, e => { e.preventDefault(); zone.classList.add('drag-over'); });
+    });
+    ['dragleave', 'drop'].forEach(evt => {
+      zone.addEventListener(evt, e => { e.preventDefault(); zone.classList.remove('drag-over'); });
+    });
+    zone.addEventListener('drop', e => {
+      const files = e.dataTransfer.files;
+      if (files.length) {
+        // Transfer dropped files to the input for form submission
+        const dt = new DataTransfer();
+        Array.from(files).forEach(f => dt.items.add(f));
+        input.files = dt.files;
+        updateFileLabel(files);
+      }
+    });
+    input.addEventListener('change', () => updateFileLabel(input.files));
+
+    function updateFileLabel(files) {
+      const h6 = zone.querySelector('h6');
+      if (!h6) return;
+      if (files.length === 1) {
+        h6.innerHTML = `<i class="fa fa-file-circle-check me-2" style="color:var(--teal);"></i>${files[0].name}`;
+      } else if (files.length > 1) {
+        h6.innerHTML = `<i class="fa fa-copy me-2" style="color:var(--teal);"></i>${files.length} files selected`;
+      }
+    }
+
+    /* Keyboard activation for the drop zone */
+    zone.addEventListener('keypress', e => { if (e.key === 'Enter' || e.key === ' ') input.click(); });
+  })();
+
+  /* ── Basic client-side form validation feedback ── */
+  (function () {
+    const form = document.querySelector('form[data-validate]');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      if (!form.checkValidity()) {
+        e.preventDefault();
+        e.stopPropagation();
+        form.classList.add('was-validated');
+        const firstInvalid = form.querySelector(':invalid');
+        if (firstInvalid) firstInvalid.focus();
+      } else {
+        e.preventDefault();
+        const btn = form.querySelector('button[type="submit"]');
+        if (btn) {
+          btn.innerHTML = '<i class="fa fa-circle-check me-2"></i> Request Submitted — We\'ll be in touch within 2 hours!';
+          btn.style.background = 'linear-gradient(135deg, #0d9488, #14b8a6)';
+          btn.disabled = true;
+        }
+      }
+    });
+  })();
+</script>
+</body>
+</html>

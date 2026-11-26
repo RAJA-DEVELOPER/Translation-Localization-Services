@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in or create your LinguaWorld Client Portal account to manage translation projects, track deliveries, and access documents securely.">
+  <title>Login / Register | LinguaWorld – Translation & Localization Services</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>try{document.documentElement.setAttribute("dir",localStorage.getItem("lw-dir")==="rtl"?"rtl":"ltr")}catch(e){}</script>
+  <!-- Bootstrap 5 -->
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link href="assets/vendor/fontawesome/css/all.min.css" rel="stylesheet">
+  <!-- Swiper -->
+  <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/pages.css" rel="stylesheet">
+
+  <style>
+    /* ── Auth page base ───────────────────────────────────────── */
+    .auth-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Split Hero ───────────────────────────────────────────── */
+    .auth-split {
+      flex: 1;
+      display: flex;
+      min-height: calc(100vh - 80px);
+    }
+
+    /* LEFT dark panel */
+    .auth-left {
+      background: linear-gradient(rgba(10,22,40,.9), rgba(10,22,40,.92)), url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1600&auto=format&fit=crop') center/cover no-repeat;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px 48px;
+    }
+
+    /* dot-grid pattern overlay */
+    .auth-left::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(37,99,235,0.18) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    /* decorative circles */
+    .auth-left::after {
+      content: "";
+      position: absolute;
+      bottom: -120px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(13,148,136,0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .auth-left-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .auth-left .brand-icon {
+      width: 60px;
+      height: 60px;
+      font-size: 26px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1E3A8A 0%, #0D9488 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-family: 'Manrope', sans-serif;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(13,148,136,0.3);
+    }
+
+    .auth-left .auth-headline {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .auth-left .auth-sub {
+      color: rgba(255,255,255,0.65);
+      font-size: 15px;
+      line-height: 1.65;
+      margin-bottom: 36px;
+    }
+
+    /* feature bullets */
+    .auth-feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .auth-feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255,255,255,0.85);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .auth-feature-list li .feat-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(13,148,136,0.25);
+      border: 1px solid rgba(13,148,136,0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #14B8A6;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    /* floating language pills */
+    .lang-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .lang-pill {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 100px;
+      padding: 7px 16px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.75);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      backdrop-filter: blur(6px);
+      animation: floatPill 4s ease-in-out infinite;
+    }
+
+    .lang-pill:nth-child(2) { animation-delay: 1.3s; }
+    .lang-pill:nth-child(3) { animation-delay: 2.6s; }
+
+    @keyframes floatPill {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-5px); }
+    }
+
+    /* RIGHT white panel */
+    .auth-right {
+      background: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 32px;
+      overflow-y: auto;
+    }
+
+    /* auth card */
+    .auth-card {
+      width: 100%;
+      max-width: 500px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 32px rgba(10,22,40,0.1);
+      padding: 44px 40px;
+      border: 1px solid rgba(10,22,40,0.07);
+    }
+
+    /* ── Tab switcher ─────────────────────────────────────────── */
+    .auth-tab-nav {
+      display: flex;
+      background: #F1F5F9;
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 32px;
+      gap: 2px;
+    }
+
+    .auth-tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #64748B;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .auth-tab-btn.active {
+      background: #fff;
+      color: #0A1628;
+      box-shadow: 0 2px 8px rgba(10,22,40,0.1);
+    }
+
+    .auth-tab-btn:hover:not(.active) {
+      color: #1E3A8A;
+    }
+
+    /* ── Tab panels ───────────────────────────────────────────── */
+    .auth-panel {
+      display: none;
+    }
+
+    .auth-panel.active {
+      display: block;
+    }
+
+    /* form headers */
+    .auth-form-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #0A1628;
+      margin-bottom: 6px;
+    }
+
+    .auth-form-sub {
+      font-size: 14px;
+      color: #64748B;
+      margin-bottom: 28px;
+    }
+
+    /* input group */
+    .auth-input-wrap {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .auth-input-wrap label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    .auth-input-wrap .input-icon-wrap {
+      position: relative;
+    }
+
+    .auth-input-wrap .input-icon-wrap .field-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94A3B8;
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .auth-input-wrap .input-icon-wrap input,
+    .auth-input-wrap .input-icon-wrap select {
+      width: 100%;
+      padding: 12px 14px 12px 40px;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 10px;
+      font-size: 14px;
+      color: #0A1628;
+      background: #FAFAFA;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .auth-input-wrap .input-icon-wrap input:focus,
+    .auth-input-wrap .input-icon-wrap select:focus {
+      border-color: #2563EB;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+      background: #fff;
+    }
+
+    .auth-input-wrap .input-icon-wrap input.is-invalid {
+      border-color: #EF4444;
+    }
+
+    .auth-input-wrap .input-icon-wrap input.is-valid {
+      border-color: #10B981;
+    }
+
+    /* password toggle */
+    .pw-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #94A3B8;
+      padding: 4px;
+      font-size: 14px;
+      transition: color 0.2s;
+      line-height: 1;
+    }
+
+    .pw-toggle:hover { color: #2563EB; }
+
+    /* remember / forgot row */
+    .auth-remember-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .auth-remember-row .form-check {
+      margin: 0;
+    }
+
+    .auth-remember-row .form-check-input:checked {
+      background-color: #2563EB;
+      border-color: #2563EB;
+    }
+
+    .auth-remember-row .form-check-label {
+      font-size: 13px;
+      color: #374151;
+    }
+
+    .auth-forgot-link {
+      font-size: 13px;
+      color: #0D9488;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .auth-forgot-link:hover { color: #0A7A71; text-decoration: underline; }
+
+    /* primary submit */
+    .btn-primary-custom {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-family: 'Inter', sans-serif;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary-custom:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37,99,235,0.35);
+    }
+
+    .btn-primary-custom:active { transform: translateY(0); }
+
+    .btn-primary-custom .btn-spinner {
+      display: none;
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .btn-primary-custom.loading .btn-spinner { display: inline-block; }
+    .btn-primary-custom.loading .btn-text { opacity: 0.7; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* teal submit */
+    .btn-teal-auth {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #0D9488 0%, #14B8A6 100%);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-teal-auth:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(13,148,136,0.35);
+    }
+
+    /* divider */
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0;
+      color: #94A3B8;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #E2E8F0;
+    }
+
+    /* social buttons */
+    .social-btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 8px;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 10px;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .social-btn:hover {
+      border-color: #2563EB;
+      background: #F0F6FF;
+      color: #1E3A8A;
+    }
+
+    .social-btn img {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+    }
+
+    .social-btn .fab {
+      font-size: 16px;
+    }
+
+    .social-btn .fa-linkedin-in { color: #0A66C2; }
+    .social-btn .fa-windows    { color: #00A4EF; }
+
+    /* switch prompt */
+    .auth-switch-prompt {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 13px;
+      color: #64748B;
+    }
+
+    .auth-switch-prompt a {
+      color: #2563EB;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .auth-switch-prompt a:hover { color: #1E3A8A; text-decoration: underline; }
+
+    /* ── Password strength ────────────────────────────────────── */
+    .pw-strength-wrap {
+      margin-top: 8px;
+    }
+
+    .pw-strength-bar-track {
+      height: 4px;
+      background: #E2E8F0;
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .pw-strength-bar {
+      height: 100%;
+      border-radius: 100px;
+      width: 0%;
+      transition: width 0.35s ease, background 0.35s ease;
+    }
+
+    .pw-strength-bar.weak   { background: #EF4444; width: 33%;  }
+    .pw-strength-bar.fair   { background: #F97316; width: 66%;  }
+    .pw-strength-bar.strong { background: #10B981; width: 100%; }
+
+    .pw-strength-label {
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 5px;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .pw-strength-label.weak   { color: #EF4444; }
+    .pw-strength-label.fair   { color: #F97316; }
+    .pw-strength-label.strong { color: #10B981; }
+
+    /* checkbox links */
+    .auth-check-label {
+      font-size: 13px;
+      color: #374151;
+    }
+
+    .auth-check-label a {
+      color: #0D9488;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .auth-check-label a:hover { text-decoration: underline; }
+
+    .form-check-input:checked {
+      background-color: #0D9488;
+      border-color: #0D9488;
+    }
+
+    /* ── Forgot password overlay ──────────────────────────────── */
+    #forgotPasswordOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(10,22,40,0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+    }
+
+    #forgotPasswordOverlay.visible {
+      display: flex;
+    }
+
+    .forgot-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 44px 40px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 20px 60px rgba(10,22,40,0.25);
+      position: relative;
+      animation: slideUpIn 0.3s ease;
+    }
+
+    @keyframes slideUpIn {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .forgot-card-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: #F1F5F9;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #64748B;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .forgot-card-close:hover {
+      background: #EF4444;
+      color: #fff;
+    }
+
+    .forgot-icon-wrap {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(13,148,136,0.12) 0%, rgba(37,99,235,0.12) 100%);
+      border: 2px solid rgba(13,148,136,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: #0D9488;
+      margin: 0 auto 20px;
+    }
+
+    .forgot-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #0A1628;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .forgot-sub {
+      font-size: 13.5px;
+      color: #64748B;
+      text-align: center;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .forgot-card .btn-teal-auth {
+      margin-bottom: 16px;
+    }
+
+    .forgot-back-link {
+      display: block;
+      text-align: center;
+      font-size: 13px;
+      color: #2563EB;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .forgot-back-link:hover { color: #1E3A8A; text-decoration: underline; }
+
+    /* success state for reset */
+    .forgot-success {
+      display: none;
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .forgot-success.visible { display: block; }
+
+    .forgot-success .success-icon {
+      font-size: 48px;
+      color: #10B981;
+      margin-bottom: 12px;
+    }
+
+    .forgot-success p {
+      font-size: 14px;
+      color: #64748B;
+    }
+
+    /* ── Trust / Security strip ───────────────────────────────── */
+    .trust-strip {
+      background: #fff;
+      border-top: 1px solid #E2E8F0;
+      padding: 20px 0;
+    }
+
+    .trust-strip-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 28px;
+      border-right: 1px solid #E2E8F0;
+      color: #374151;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .trust-item:last-child { border-right: none; }
+
+    .trust-item .trust-emoji {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .trust-item .trust-text strong {
+      display: block;
+      font-size: 13px;
+      color: #0A1628;
+      font-weight: 700;
+    }
+
+    .trust-item .trust-text span {
+      font-size: 11px;
+      color: #94A3B8;
+      font-weight: 400;
+    }
+
+    /* ── Responsive tweaks ────────────────────────────────────── */
+    @media (max-width: 991px) {
+      .auth-left {
+        display: none;
+      }
+
+      .auth-right {
+        padding: 40px 20px;
+        min-height: calc(100vh - 80px);
+      }
+
+      .auth-card {
+        padding: 36px 24px;
+      }
+
+      .trust-item {
+        border-right: none;
+        border-bottom: 1px solid #E2E8F0;
+        width: 48%;
+        justify-content: center;
+      }
+
+      .trust-item:nth-child(even) { border-right: none; }
+      .trust-item:last-child,
+      .trust-item:nth-last-child(2):nth-child(odd) { border-bottom: none; }
+    }
+
+    @media (max-width: 480px) {
+      .auth-card {
+        padding: 28px 18px;
+      }
+
+      .forgot-card {
+        margin: 20px;
+        padding: 36px 24px;
+      }
+
+      .social-btn-row {
+        flex-direction: column;
+      }
+
+      .trust-item {
+        width: 100%;
+      }
+    }
+
+    /* dark mode overrides */
+    [data-theme="dark"] .auth-right {
+      background: #0F1E35;
+    }
+
+    [data-theme="dark"] .auth-card {
+      background: #0A1628;
+      border-color: rgba(255,255,255,0.08);
+      box-shadow: 0 4px 32px rgba(0,0,0,0.4);
+    }
+
+    [data-theme="dark"] .auth-form-title { color: #F1F5F9; }
+    [data-theme="dark"] .auth-form-sub   { color: #94A3B8; }
+
+    [data-theme="dark"] .auth-tab-nav { background: rgba(255,255,255,0.06); }
+    [data-theme="dark"] .auth-tab-btn        { color: #94A3B8; }
+    [data-theme="dark"] .auth-tab-btn.active { background: rgba(255,255,255,0.1); color: #F1F5F9; }
+
+    [data-theme="dark"] .auth-input-wrap label { color: #CBD5E1; }
+
+    [data-theme="dark"] .auth-input-wrap .input-icon-wrap input,
+    [data-theme="dark"] .auth-input-wrap .input-icon-wrap select {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.1);
+      color: #F1F5F9;
+    }
+
+    [data-theme="dark"] .auth-input-wrap .input-icon-wrap input:focus,
+    [data-theme="dark"] .auth-input-wrap .input-icon-wrap select:focus {
+      background: rgba(255,255,255,0.08);
+      border-color: #2563EB;
+    }
+
+    [data-theme="dark"] .auth-remember-row .form-check-label { color: #94A3B8; }
+
+    [data-theme="dark"] .social-btn {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.1);
+      color: #CBD5E1;
+    }
+
+    [data-theme="dark"] .social-btn:hover {
+      background: rgba(37,99,235,0.15);
+      border-color: #2563EB;
+      color: #fff;
+    }
+
+    [data-theme="dark"] .auth-switch-prompt { color: #64748B; }
+
+    [data-theme="dark"] .auth-check-label { color: #94A3B8; }
+
+    [data-theme="dark"] .trust-strip {
+      background: #0A1628;
+      border-color: rgba(255,255,255,0.07);
+    }
+
+    [data-theme="dark"] .trust-item {
+      border-color: rgba(255,255,255,0.07);
+      color: #CBD5E1;
+    }
+
+    [data-theme="dark"] .trust-item .trust-text strong { color: #F1F5F9; }
+
+    [data-theme="dark"] .forgot-card {
+      background: #0A1628;
+    }
+
+    [data-theme="dark"] .forgot-title { color: #F1F5F9; }
+    [data-theme="dark"] .forgot-sub   { color: #94A3B8; }
+    [data-theme="dark"] .forgot-card-close {
+      background: rgba(255,255,255,0.06);
+      color: #94A3B8;
+    }
+
+    [data-theme="dark"] .auth-input-wrap .input-icon-wrap input::placeholder { color: #64748B; }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     GLOBAL NAVBAR
+============================================================ -->
+<nav class="navbar-custom d-flex align-items-center px-3">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a href="index.html" class="navbar-brand-logo text-decoration-none">
+      <div class="brand-icon">L</div>
+      <span class="brand-name">Lingua<span>World</span></span>
+    </a>
+    <div class="d-none d-lg-flex align-items-center gap-1">
+      <a class="nav-link-custom" href="index.html">Home</a>
+      <a class="nav-link-custom" href="home2.html">Home 2</a>
+      <a class="nav-link-custom" href="about.html">About</a>
+      <a class="nav-link-custom" href="services.html">Service</a>
+      <a class="nav-link-custom" href="blog.html">Blog</a>
+      <a class="nav-link-custom" href="contact.html">Contact</a>
+    </div>
+    <div class="d-none d-lg-flex align-items-center gap-3">
+      <div class="theme-toggle" role="button" title="Toggle Dark Mode"></div>
+      <button type="button" class="rtl-toggle" aria-label="Switch to RTL" title="Switch to RTL"><span class="rtl-label">RTL</span></button>
+      <a href="contact.html" class="btn-teal-custom" style="font-size:13px;padding:10px 24px;">Get a Quote</a>
+    </div>
+    <button class="navbar-toggler-custom d-lg-none" data-bs-toggle="collapse" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-expanded="false" aria-label="Toggle navigation">
+      <i class="fa fa-bars"></i>
+    </button>
+  </div>
+</nav>
+<div class="collapse d-lg-none" id="mobileNav" style="background:var(--navy);padding:16px 24px 24px;position:fixed;top:80px;left:0;right:0;z-index:999;">
+  <a class="nav-link-custom d-block py-2" href="index.html">Home</a>
+  <a class="nav-link-custom d-block py-2" href="home2.html">Home 2</a>
+  <a class="nav-link-custom d-block py-2" href="about.html">About</a>
+  <a class="nav-link-custom d-block py-2" href="services.html">Service</a>
+  <a class="nav-link-custom d-block py-2" href="blog.html">Blog</a>
+  <a class="nav-link-custom d-block py-2" href="contact.html">Contact</a>
+  <button type="button" class="rtl-toggle me-2" aria-label="Switch to RTL" title="Switch to RTL"><span class="rtl-label">RTL</span></button>
+  <a href="contact.html" class="btn-teal-custom mt-3 d-inline-block">Get a Quote</a>
+</div>
+
+<div class="page-content">
+
+  <!-- ════════════════════════════════════════════════════════════
+       SECTION 1 — AUTH HERO SPLIT + SECTION 2 (LOGIN FORM)
+                 + SECTION 3 (REGISTER FORM) combined visually
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="auth-split" aria-label="Client portal authentication">
+    <div class="row g-0 w-100 m-0">
+
+      <!-- ── LEFT PANEL ───────────────────────────────────────── -->
+      <div class="col-lg-5 auth-left" aria-hidden="true">
+        <div class="auth-left-inner">
+
+          <!-- Brand -->
+          <a href="index.html" class="navbar-brand-logo text-decoration-none mb-4 d-inline-flex" style="pointer-events:auto;">
+            <div class="brand-icon" style="width:60px;height:60px;font-size:26px;border-radius:14px;">L</div>
+            <span class="brand-name ms-3" style="font-size:1.5rem;">Lingua<span>World</span></span>
+          </a>
+
+          <h1 class="auth-headline">Welcome to<br>LinguaWorld Client Portal</h1>
+
+          <p class="auth-sub">
+            Manage your translation projects, track delivery, and access your documents — all in one secure, centralized place.
+          </p>
+
+          <!-- Feature bullets -->
+          <ul class="auth-feature-list">
+            <li>
+              <span class="feat-icon"><i class="fas fa-check"></i></span>
+              <span>Secure project management &amp; file storage</span>
+            </li>
+            <li>
+              <span class="feat-icon"><i class="fas fa-check"></i></span>
+              <span>Real-time delivery tracking &amp; status updates</span>
+            </li>
+            <li>
+              <span class="feat-icon"><i class="fas fa-check"></i></span>
+              <span>Invoice management &amp; certified document access</span>
+            </li>
+          </ul>
+
+          <!-- Floating language pills -->
+          <div class="lang-pills">
+            <div class="lang-pill"><i class="fas fa-globe" aria-hidden="true"></i> 100+ Languages</div>
+            <div class="lang-pill"><i class="fas fa-lock" aria-hidden="true"></i> Encrypted Portal</div>
+            <div class="lang-pill"><i class="fas fa-check" aria-hidden="true"></i> ISO 17100 Certified</div>
+          </div>
+
+          <!-- Decorative stat ring -->
+          <div class="mt-5 pt-2 d-flex align-items-center gap-4" style="border-top:1px solid rgba(255,255,255,0.1);">
+            <div style="text-align:center;">
+              <div style="font-family:'Manrope',sans-serif;font-size:1.6rem;font-weight:800;color:#14B8A6;">5,000+</div>
+              <div style="font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.08em;margin-top:2px;">Active Clients</div>
+            </div>
+            <div style="width:1px;height:40px;background:rgba(255,255,255,0.12);"></div>
+            <div style="text-align:center;">
+              <div style="font-family:'Manrope',sans-serif;font-size:1.6rem;font-weight:800;color:#14B8A6;">99.8%</div>
+              <div style="font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.08em;margin-top:2px;">Uptime SLA</div>
+            </div>
+            <div style="width:1px;height:40px;background:rgba(255,255,255,0.12);"></div>
+            <div style="text-align:center;">
+              <div style="font-family:'Manrope',sans-serif;font-size:1.6rem;font-weight:800;color:#14B8A6;">24/7</div>
+              <div style="font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.08em;margin-top:2px;">Support Access</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── RIGHT PANEL ──────────────────────────────────────── -->
+      <div class="col-lg-7 auth-right">
+        <div class="auth-card">
+
+          <!-- ── Tab switcher ───────────────────────────────────── -->
+          <div class="auth-tab-nav" role="tablist" aria-label="Authentication options">
+            <button class="auth-tab-btn active"
+                    id="tab-signin"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="panel-signin"
+                    data-tab-target="signin">
+              <i class="fas fa-sign-in-alt me-1"></i> Sign In
+            </button>
+            <button class="auth-tab-btn"
+                    id="tab-register"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel-register"
+                    data-tab-target="register">
+              <i class="fas fa-user-plus me-1"></i> Create Account
+            </button>
+          </div>
+
+          <!-- ══════════════════════════════════════════
+               SECTION 2 — LOGIN FORM
+          ══════════════════════════════════════════ -->
+          <div id="panel-signin"
+               class="auth-panel active"
+               role="tabpanel"
+               aria-labelledby="tab-signin"
+               data-tab-panel="signin">
+
+            <h2 class="auth-form-title">Sign in to Your Account</h2>
+            <p class="auth-form-sub">Enter your credentials to access the client portal</p>
+
+            <form id="loginForm" data-validate="true" novalidate>
+
+              <!-- Email -->
+              <div class="auth-input-wrap">
+                <label for="loginEmail">Email Address <span style="color:#EF4444">*</span></label>
+                <div class="input-icon-wrap">
+                  <i class="fas fa-envelope field-icon"></i>
+                  <input type="email"
+                         id="loginEmail"
+                         name="email"
+                         placeholder="you@company.com"
+                         autocomplete="email"
+                         aria-label="Email address"
+                         aria-required="true"
+                         required>
+                </div>
+              </div>
+
+              <!-- Password -->
+              <div class="auth-input-wrap">
+                <label for="loginPassword">Password <span style="color:#EF4444">*</span></label>
+                <div class="input-icon-wrap">
+                  <i class="fas fa-lock field-icon"></i>
+                  <input type="password"
+                         id="loginPassword"
+                         name="password"
+                         placeholder="Your password"
+                         autocomplete="current-password"
+                         aria-label="Password"
+                         aria-required="true"
+                         required>
+                  <button type="button"
+                          class="pw-toggle"
+                          aria-label="Toggle password visibility"
+                          onclick="togglePassword('loginPassword', this)">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Remember / Forgot -->
+              <div class="auth-remember-row">
+                <div class="form-check">
+                  <input class="form-check-input"
+                         type="checkbox"
+                         id="rememberMe"
+                         name="remember"
+                         aria-label="Remember me">
+                  <label class="form-check-label" for="rememberMe">Remember me</label>
+                </div>
+                <a href="#"
+                   class="auth-forgot-link"
+                   id="forgotPasswordTrigger"
+                   aria-label="Forgot password - open reset form">
+                  Forgot password?
+                </a>
+              </div>
+
+              <!-- Submit -->
+              <button type="submit"
+                      class="btn-primary-custom"
+                      id="loginSubmitBtn"
+                      aria-label="Sign in to your account">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-text">Sign In</span>
+              </button>
+
+              <!-- Divider -->
+              <div class="auth-divider">or continue with</div>
+
+              <!-- Social logins -->
+              <div class="social-btn-row">
+                <button type="button" class="social-btn" aria-label="Sign in with Google">
+                  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                  </svg>
+                  Google
+                </button>
+                <button type="button" class="social-btn" aria-label="Sign in with LinkedIn">
+                  <i class="fab fa-linkedin-in"></i> LinkedIn
+                </button>
+                <button type="button" class="social-btn" aria-label="Sign in with Microsoft">
+                  <i class="fab fa-windows"></i> Microsoft
+                </button>
+              </div>
+
+            </form>
+
+            <div class="auth-switch-prompt">
+              Don't have an account?
+              <a href="#" onclick="switchAuthTab('register'); return false;" aria-label="Switch to registration form">
+                Create one →
+              </a>
+            </div>
+
+          </div>
+          <!-- /panel-signin -->
+
+          <!-- ══════════════════════════════════════════
+               SECTION 3 — REGISTER FORM
+          ══════════════════════════════════════════ -->
+          <div id="panel-register"
+               class="auth-panel"
+               role="tabpanel"
+               aria-labelledby="tab-register"
+               data-tab-panel="register">
+
+            <h2 class="auth-form-title">Create Your Client Account</h2>
+            <p class="auth-form-sub">Join 5,000+ clients using LinguaWorld's secure portal</p>
+
+            <form id="registerForm" data-validate="true" novalidate>
+
+              <!-- First / Last Name row -->
+              <div class="row g-3 mb-0">
+                <div class="col-6">
+                  <div class="auth-input-wrap" style="margin-bottom:0;">
+                    <label for="regFirstName">First Name <span style="color:#EF4444">*</span></label>
+                    <div class="input-icon-wrap">
+                      <i class="fas fa-user field-icon"></i>
+                      <input type="text"
+                             id="regFirstName"
+                             name="firstName"
+                             placeholder="Jane"
+                             autocomplete="given-name"
+                             aria-label="First name"
+                             aria-required="true"
+                             required>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="auth-input-wrap" style="margin-bottom:0;">
+                    <label for="regLastName">Last Name <span style="color:#EF4444">*</span></label>
+                    <div class="input-icon-wrap">
+                      <i class="fas fa-user field-icon"></i>
+                      <input type="text"
+                             id="regLastName"
+                             name="lastName"
+                             placeholder="Smith"
+                             autocomplete="family-name"
+                             aria-label="Last name"
+                             aria-required="true"
+                             required>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="auth-input-wrap mt-3">
+                <label for="regEmail">Email Address <span style="color:#EF4444">*</span></label>
+                <div class="input-icon-wrap">
+                  <i class="fas fa-envelope field-icon"></i>
+                  <input type="email"
+                         id="regEmail"
+                         name="email"
+                         placeholder="you@company.com"
+                         autocomplete="email"
+                         aria-label="Email address"
+                         aria-required="true"
+                         required>
+                </div>
+              </div>
+
+              <!-- Company -->
+              <div class="auth-input-wrap">
+                <label for="regCompany">Company / Organization</label>
+                <div class="input-icon-wrap">
+                  <i class="fas fa-building field-icon"></i>
+                  <input type="text"
+                         id="regCompany"
+                         name="company"
+                         placeholder="Acme Corporation"
+                         autocomplete="organization"
+                         aria-label="Company or organization name">
+                </div>
+              </div>
+
+              <!-- Phone -->
+              <div class="auth-input-wrap">
+                <label for="regPhone">Phone Number</label>
+                <div class="input-icon-wrap">
+                  <i class="fas fa-phone field-icon"></i>
+                  <input type="tel"
+                         id="regPhone"
+                         name="phone"
+                         placeholder="+1 (212) 555-0100"
+                         autocomplete="tel"
+                         aria-label="Phone number">
+                </div>
+              </div>
+
+              <!-- Country -->
+              <div class="auth-input-wrap">
+                <label for="regCountry">Country</label>
+                <div class="input-icon-wrap">
+                  <i class="fas fa-globe field-icon"></i>
+                  <select id="regCountry"
+                          name="country"
+                          aria-label="Country of residence or business">
+                    <option value="" disabled selected>Select your country</option>
+                    <option value="US">United States</option>
+                    <option value="GB">United Kingdom</option>
+                    <option value="CA">Canada</option>
+                    <option value="AU">Australia</option>
+                    <option value="DE">Germany</option>
+                    <option value="FR">France</option>
+                    <option value="ES">Spain</option>
+                    <option value="IT">Italy</option>
+                    <option value="NL">Netherlands</option>
+                    <option value="SE">Sweden</option>
+                    <option value="NO">Norway</option>
+                    <option value="DK">Denmark</option>
+                    <option value="CH">Switzerland</option>
+                    <option value="JP">Japan</option>
+                    <option value="KR">South Korea</option>
+                    <option value="CN">China</option>
+                    <option value="IN">India</option>
+                    <option value="BR">Brazil</option>
+                    <option value="MX">Mexico</option>
+                    <option value="AE">United Arab Emirates</option>
+                    <option value="SG">Singapore</option>
+                    <option value="ZA">South Africa</option>
+                    <option value="NG">Nigeria</option>
+                    <option value="AR">Argentina</option>
+                    <option value="PL">Poland</option>
+                    <option value="OTHER">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Password with strength -->
+              <div class="auth-input-wrap">
+                <label for="regPassword">Password <span style="color:#EF4444">*</span></label>
+                <div class="input-icon-wrap">
+                  <i class="fas fa-lock field-icon"></i>
+                  <input type="password"
+                         id="regPassword"
+                         name="password"
+                         placeholder="Create a strong password"
+                         autocomplete="new-password"
+                         aria-label="Password"
+                         aria-describedby="pwStrengthLabel"
+                         aria-required="true"
+                         required
+                         oninput="checkPasswordStrength(this.value)">
+                  <button type="button"
+                          class="pw-toggle"
+                          aria-label="Toggle password visibility"
+                          onclick="togglePassword('regPassword', this)">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                </div>
+                <!-- Strength indicator -->
+                <div class="pw-strength-wrap">
+                  <div class="pw-strength-bar-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Password strength indicator">
+                    <div class="pw-strength-bar" id="pwStrengthBar"></div>
+                  </div>
+                  <div class="pw-strength-label" id="pwStrengthLabel" aria-live="polite"></div>
+                </div>
+              </div>
+
+              <!-- Confirm Password -->
+              <div class="auth-input-wrap">
+                <label for="regConfirmPassword">Confirm Password <span style="color:#EF4444">*</span></label>
+                <div class="input-icon-wrap">
+                  <i class="fas fa-lock field-icon"></i>
+                  <input type="password"
+                         id="regConfirmPassword"
+                         name="confirmPassword"
+                         placeholder="Repeat your password"
+                         autocomplete="new-password"
+                         aria-label="Confirm password"
+                         aria-required="true"
+                         required>
+                  <button type="button"
+                          class="pw-toggle"
+                          aria-label="Toggle confirm password visibility"
+                          onclick="togglePassword('regConfirmPassword', this)">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Checkboxes -->
+              <div class="form-check mb-3">
+                <input class="form-check-input"
+                       type="checkbox"
+                       id="agreeTerms"
+                       name="agreeTerms"
+                       aria-label="Agree to Terms of Service and Privacy Policy"
+                       required>
+                <label class="form-check-label auth-check-label" for="agreeTerms">
+                  I agree to the <a href="#" aria-label="Read Terms of Service">Terms of Service</a> and <a href="#" aria-label="Read Privacy Policy">Privacy Policy</a>
+                </label>
+              </div>
+
+              <div class="form-check mb-24">
+                <input class="form-check-input"
+                       type="checkbox"
+                       id="subscribeNews"
+                       name="subscribeNews"
+                       aria-label="Subscribe to project updates and newsletters">
+                <label class="form-check-label auth-check-label" for="subscribeNews">
+                  Subscribe to project updates and newsletters
+                </label>
+              </div>
+
+              <div style="margin-bottom:20px;"></div>
+
+              <!-- Submit -->
+              <button type="submit"
+                      class="btn-teal-auth"
+                      aria-label="Create your LinguaWorld client account">
+                <i class="fas fa-user-check me-2"></i> Create Account
+              </button>
+
+              <!-- Divider -->
+              <div class="auth-divider">or sign up with</div>
+
+              <!-- Social logins -->
+              <div class="social-btn-row">
+                <button type="button" class="social-btn" aria-label="Register with Google">
+                  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                  </svg>
+                  Google
+                </button>
+                <button type="button" class="social-btn" aria-label="Register with LinkedIn">
+                  <i class="fab fa-linkedin-in"></i> LinkedIn
+                </button>
+                <button type="button" class="social-btn" aria-label="Register with Microsoft">
+                  <i class="fab fa-windows"></i> Microsoft
+                </button>
+              </div>
+
+            </form>
+
+            <div class="auth-switch-prompt">
+              Already have an account?
+              <a href="#" onclick="switchAuthTab('signin'); return false;" aria-label="Switch to sign in form">
+                Sign in →
+              </a>
+            </div>
+
+          </div>
+          <!-- /panel-register -->
+
+        </div>
+        <!-- /auth-card -->
+      </div>
+      <!-- /auth-right -->
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       SECTION 4 — FORGOT PASSWORD OVERLAY
+       (positioned fixed, triggered by "Forgot password?" link)
+  ════════════════════════════════════════════════════════════════ -->
+  <div id="forgotPasswordOverlay"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="forgotTitle"
+       aria-describedby="forgotDesc">
+
+    <div class="forgot-card">
+
+      <!-- Close button -->
+      <button class="forgot-card-close"
+              onclick="closeForgotPassword()"
+              aria-label="Close reset password dialog">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <!-- Success state (hidden by default) -->
+      <div class="forgot-success" id="forgotSuccess" aria-live="polite">
+        <div class="success-icon"><i class="fas fa-check" aria-hidden="true"></i></div>
+        <h3 style="font-family:'Manrope',sans-serif;font-weight:800;color:#0A1628;margin-bottom:8px;">Check Your Inbox</h3>
+        <p>We've sent a password reset link to your email address. The link expires in 15 minutes.</p>
+        <a href="#" class="forgot-back-link mt-3 d-inline-block" onclick="closeForgotPassword(); return false;">
+          ← Back to Sign In
+        </a>
+      </div>
+
+      <!-- Form state -->
+      <div id="forgotForm">
+        <div class="forgot-icon-wrap" aria-hidden="true">
+          <i class="fas fa-key"></i>
+        </div>
+
+        <h2 class="forgot-title" id="forgotTitle">Reset Your Password</h2>
+        <p class="forgot-sub" id="forgotDesc">
+          Enter the email address associated with your account and we'll send you a secure reset link.
+        </p>
+
+        <form id="forgotPasswordForm" novalidate onsubmit="handleForgotSubmit(event)">
+          <div class="auth-input-wrap">
+            <label for="forgotEmail">Email Address <span style="color:#EF4444">*</span></label>
+            <div class="input-icon-wrap">
+              <i class="fas fa-envelope field-icon"></i>
+              <input type="email"
+                     id="forgotEmail"
+                     name="email"
+                     placeholder="you@company.com"
+                     autocomplete="email"
+                     aria-label="Email address for password reset"
+                     aria-required="true"
+                     required>
+            </div>
+          </div>
+
+          <button type="submit"
+                  class="btn-teal-auth"
+                  id="forgotSubmitBtn"
+                  aria-label="Send password reset link">
+            <i class="fas fa-paper-plane me-2"></i> Send Reset Link
+          </button>
+        </form>
+
+        <a href="#"
+           class="forgot-back-link mt-4"
+           onclick="closeForgotPassword(); return false;"
+           aria-label="Cancel and go back to sign in">
+          ← Back to Sign In
+        </a>
+      </div>
+
+    </div>
+  </div>
+  <!-- /forgotPasswordOverlay -->
+
+  <!-- ════════════════════════════════════════════════════════════
+       SECTION 5 — SECURITY & TRUST STRIP
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="trust-strip" aria-label="Security and compliance information">
+    <div class="container">
+      <div class="trust-strip-inner">
+
+        <div class="trust-item">
+          <span class="trust-emoji" aria-hidden="true"><i class="fas fa-lock" aria-hidden="true"></i></span>
+          <div class="trust-text">
+            <strong>256-bit SSL Encryption</strong>
+            <span>Bank-grade data security</span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <span class="trust-emoji" aria-hidden="true"><i class="fas fa-shield-halved" aria-hidden="true"></i></span>
+          <div class="trust-text">
+            <strong>GDPR Compliant</strong>
+            <span>Your data rights protected</span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <span class="trust-emoji" aria-hidden="true"><i class="fas fa-eye" aria-hidden="true"></i></span>
+          <div class="trust-text">
+            <strong>No Shared Data</strong>
+            <span>Strict confidentiality policy</span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <span class="trust-emoji" aria-hidden="true"><i class="fas fa-lock" aria-hidden="true"></i></span>
+          <div class="trust-text">
+            <strong>Two-Factor Available</strong>
+            <span>Extra layer of protection</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div>
+<!-- /page-content -->
+
+<!-- ════════════════════════════════════════════════════════════
+     SECTION 6 — FOOTER
+════════════════════════════════════════════════════════════ -->
+<footer class="footer-custom">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-brand-logo text-decoration-none mb-3 d-inline-flex">
+            <div class="brand-icon">L</div>
+            <span class="brand-name">Lingua<span>World</span></span>
+          </a>
+        </div>
+        <p class="footer-desc">Your trusted partner for professional translation, localization, and linguistic services in 100+ languages across 50+ industries worldwide.</p>
+        <div class="d-flex gap-2 mt-4">
+          <a href="tel:+12125550198" class="btn-teal-custom" style="font-size:13px;padding:10px 20px;"><i class="fa fa-phone me-1"></i> Call Us</a>
+          <a href="contact.html" class="btn-outline-custom" style="font-size:13px;padding:9px 20px;">Get Quote</a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <h6 class="footer-title">Services</h6>
+        <ul class="footer-links">
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Document Translation</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Website Localization</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Interpretation</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Content Adaptation</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Proofreading</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Certified Translation</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <h6 class="footer-title">Company</h6>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fa fa-angle-right"></i> Home</a></li>
+          <li><a href="home2.html"><i class="fa fa-angle-right"></i> Home 2</a></li>
+          <li><a href="about.html"><i class="fa fa-angle-right"></i> About</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Service</a></li>
+          <li><a href="blog.html"><i class="fa fa-angle-right"></i> Blog</a></li>
+          <li><a href="contact.html"><i class="fa fa-angle-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-md-4">
+        <h6 class="footer-title">Get in Touch</h6>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></div>
+          <div class="footer-contact-text"><strong>Head Office</strong>350 Fifth Avenue, Suite 4100, New York, NY 10118</div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-phone" aria-hidden="true"></i></div>
+          <div class="footer-contact-text"><strong>Phone</strong><a href="tel:+12125550198" style="color:rgba(255,255,255,0.6)">+1 (212) 555-0198</a></div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+          <div class="footer-contact-text"><strong>Email</strong><a href="mailto:hello@linguaworld.com" style="color:rgba(255,255,255,0.6)">hello@linguaworld.com</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <p style="color:rgba(255,255,255,0.4);font-size:14px;margin:0;">© 2026 LinguaWorld. All rights reserved. | <a href="#" style="color:var(--teal-light)">Privacy Policy</a> | <a href="#" style="color:var(--teal-light)">Terms</a></p>
+      <div class="footer-social d-flex">
+        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" title="Twitter"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<div class="back-to-top" title="Back to top"><i class="fa fa-arrow-up"></i></div>
+
+<!-- Scripts -->
+<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+
+<script>
+  /* ═══════════════════════════════════════════════════════════════
+     AUTH PAGE SCRIPTS
+  ═══════════════════════════════════════════════════════════════ */
+
+  // ── Tab switching ─────────────────────────────────────────────
+  function switchAuthTab(tabTarget) {
+    const buttons = document.querySelectorAll('.auth-tab-btn');
+    const panels  = document.querySelectorAll('.auth-panel');
+
+    buttons.forEach(btn => {
+      const isActive = btn.getAttribute('data-tab-target') === tabTarget;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+
+    panels.forEach(panel => {
+      const isActive = panel.getAttribute('data-tab-panel') === tabTarget;
+      panel.classList.toggle('active', isActive);
+    });
+
+    // Scroll auth card into view on mobile
+    const card = document.querySelector('.auth-card');
+    if (card) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  // Wire up tab buttons
+  document.querySelectorAll('.auth-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      switchAuthTab(btn.getAttribute('data-tab-target'));
+    });
+  });
+
+  // ── Password visibility toggle ────────────────────────────────
+  function togglePassword(inputId, btn) {
+    const input = document.getElementById(inputId);
+    const icon  = btn.querySelector('i');
+    if (!input) return;
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.classList.replace('fa-eye', 'fa-eye-slash');
+      btn.setAttribute('aria-label', 'Hide password');
+    } else {
+      input.type = 'password';
+      icon.classList.replace('fa-eye-slash', 'fa-eye');
+      btn.setAttribute('aria-label', 'Show password');
+    }
+  }
+
+  // ── Password strength meter ───────────────────────────────────
+  function checkPasswordStrength(value) {
+    const bar   = document.getElementById('pwStrengthBar');
+    const label = document.getElementById('pwStrengthLabel');
+    if (!bar || !label) return;
+
+    if (!value) {
+      bar.className   = 'pw-strength-bar';
+      label.className = 'pw-strength-label';
+      label.textContent = '';
+      return;
+    }
+
+    let score = 0;
+    if (value.length >= 8)                      score++;
+    if (value.length >= 12)                     score++;
+    if (/[A-Z]/.test(value))                    score++;
+    if (/[0-9]/.test(value))                    score++;
+    if (/[^A-Za-z0-9]/.test(value))             score++;
+
+    let strength, cssClass;
+    if (score <= 2) {
+      strength = 'Weak';
+      cssClass = 'weak';
+    } else if (score <= 3) {
+      strength = 'Fair';
+      cssClass = 'fair';
+    } else {
+      strength = 'Strong';
+      cssClass = 'strong';
+    }
+
+    bar.className   = `pw-strength-bar ${cssClass}`;
+    label.className = `pw-strength-label ${cssClass}`;
+    label.textContent = strength;
+
+    // Update aria
+    const track = bar.closest('[role="progressbar"]');
+    if (track) {
+      const widths = { weak: 33, fair: 66, strong: 100 };
+      track.setAttribute('aria-valuenow', widths[cssClass]);
+      track.setAttribute('aria-valuetext', strength);
+    }
+  }
+
+  // ── Forgot Password Overlay ───────────────────────────────────
+  const overlay    = document.getElementById('forgotPasswordOverlay');
+  const forgotForm = document.getElementById('forgotForm');
+  const forgotSucc = document.getElementById('forgotSuccess');
+
+  function openForgotPassword() {
+    if (!overlay) return;
+    // Reset to form state
+    forgotForm.style.display = 'block';
+    forgotSucc.classList.remove('visible');
+    overlay.classList.add('visible');
+    overlay.style.display = 'flex';
+    document.getElementById('forgotEmail').value = '';
+    document.getElementById('forgotEmail').focus();
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeForgotPassword() {
+    if (!overlay) return;
+    overlay.classList.remove('visible');
+    overlay.style.display = 'none';
+    document.body.style.overflow = '';
+    // Return focus to trigger
+    const trigger = document.getElementById('forgotPasswordTrigger');
+    if (trigger) trigger.focus();
+  }
+
+  function handleForgotSubmit(e) {
+    e.preventDefault();
+    const emailInput = document.getElementById('forgotEmail');
+    const submitBtn  = document.getElementById('forgotSubmitBtn');
+
+    // Basic client-side validation
+    if (!emailInput.value || !/\S+@\S+\.\S+/.test(emailInput.value)) {
+      emailInput.style.borderColor = '#EF4444';
+      emailInput.focus();
+      return;
+    }
+
+    emailInput.style.borderColor = '';
+
+    // Simulate sending (loading state)
+    submitBtn.disabled    = true;
+    submitBtn.innerHTML   = '<i class="fas fa-spinner fa-spin me-2"></i> Sending…';
+
+    setTimeout(() => {
+      // Show success state
+      forgotForm.style.display = 'none';
+      forgotSucc.classList.add('visible');
+      submitBtn.disabled  = false;
+      submitBtn.innerHTML = '<i class="fas fa-paper-plane me-2"></i> Send Reset Link';
+    }, 1800);
+  }
+
+  // Trigger open
+  const fpTrigger = document.getElementById('forgotPasswordTrigger');
+  if (fpTrigger) {
+    fpTrigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      openForgotPassword();
+    });
+  }
+
+  // Close on backdrop click
+  if (overlay) {
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeForgotPassword();
+    });
+  }
+
+  // Close on Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay && overlay.classList.contains('visible')) {
+      closeForgotPassword();
+    }
+  });
+
+  // ── Login form submit simulation ──────────────────────────────
+  const loginForm = document.getElementById('loginForm');
+  if (loginForm) {
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn      = document.getElementById('loginSubmitBtn');
+      const emailVal = document.getElementById('loginEmail').value;
+      const passVal  = document.getElementById('loginPassword').value;
+
+      if (!emailVal || !passVal) {
+        if (!emailVal) document.getElementById('loginEmail').style.borderColor = '#EF4444';
+        if (!passVal)  document.getElementById('loginPassword').style.borderColor = '#EF4444';
+        return;
+      }
+
+      btn.classList.add('loading');
+      btn.disabled = true;
+
+      setTimeout(() => {
+        btn.classList.remove('loading');
+        btn.disabled = false;
+        btn.querySelector('.btn-text').textContent = '<i class="fas fa-check" aria-hidden="true"></i> Signed In';
+        setTimeout(() => {
+          btn.querySelector('.btn-text').textContent = 'Sign In';
+        }, 2000);
+      }, 2000);
+    });
+  }
+
+  // ── Register form submit simulation ───────────────────────────
+  const registerForm = document.getElementById('registerForm');
+  if (registerForm) {
+    registerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const agreeCheck = document.getElementById('agreeTerms');
+      if (!agreeCheck.checked) {
+        agreeCheck.closest('.form-check').style.outline = '2px solid #EF4444';
+        agreeCheck.closest('.form-check').style.borderRadius = '4px';
+        agreeCheck.focus();
+        return;
+      }
+
+      const btn = registerForm.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Creating Account…';
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-check-circle me-2"></i> Account Created!';
+        btn.style.background = 'linear-gradient(135deg, #10B981 0%, #059669 100%)';
+        setTimeout(() => {
+          btn.innerHTML = '<i class="fas fa-user-check me-2"></i> Create Account';
+          btn.style.background = '';
+        }, 3000);
+      }, 2200);
+    });
+  }
+
+  // ── Clear red borders on input ────────────────────────────────
+  document.querySelectorAll('input, select').forEach(el => {
+    el.addEventListener('input', () => {
+      el.style.borderColor = '';
+    });
+    el.addEventListener('change', () => {
+      el.style.borderColor = '';
+    });
+  });
+</script>
+
+</body>
+</html>

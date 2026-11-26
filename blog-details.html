@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Complete Guide to Website Localization in 2026 — covering hreflang, URL structure, cultural adaptation, RTL support, and measuring success. By Elena Voss, Chief Linguist at LinguaWorld.">
+  <title>The Complete Guide to Website Localization in 2026 | LinguaWorld – Translation &amp; Localization Services</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>try{document.documentElement.setAttribute("dir",localStorage.getItem("lw-dir")==="rtl"?"rtl":"ltr")}catch(e){}</script>
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/fontawesome/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/pages.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ============================================================
+     GLOBAL NAVBAR
+============================================================ -->
+<nav class="navbar-custom d-flex align-items-center px-3">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a href="index.html" class="navbar-brand-logo text-decoration-none">
+      <div class="brand-icon">L</div>
+      <span class="brand-name">Lingua<span>World</span></span>
+    </a>
+    <div class="d-none d-lg-flex align-items-center gap-1">
+      <a class="nav-link-custom" href="index.html">Home</a>
+      <a class="nav-link-custom" href="home2.html">Home 2</a>
+      <a class="nav-link-custom" href="about.html">About</a>
+      <a class="nav-link-custom" href="services.html">Service</a>
+      <a class="nav-link-custom" href="blog.html">Blog</a>
+      <a class="nav-link-custom" href="contact.html">Contact</a>
+    </div>
+    <div class="d-none d-lg-flex align-items-center gap-3">
+      <div class="theme-toggle" role="button" title="Toggle Dark Mode"></div>
+      <button type="button" class="rtl-toggle" aria-label="Switch to RTL" title="Switch to RTL"><span class="rtl-label">RTL</span></button>
+      <a href="contact.html" class="btn-teal-custom" style="font-size:13px;padding:10px 24px;">Get a Quote</a>
+    </div>
+    <button class="navbar-toggler-custom d-lg-none" data-bs-toggle="collapse" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-expanded="false" aria-label="Toggle navigation">
+      <i class="fa fa-bars"></i>
+    </button>
+  </div>
+</nav>
+<div class="collapse d-lg-none" id="mobileNav" style="background:var(--navy);padding:16px 24px 24px;position:fixed;top:80px;left:0;right:0;z-index:999;">
+  <a class="nav-link-custom d-block py-2" href="index.html">Home</a>
+  <a class="nav-link-custom d-block py-2" href="home2.html">Home 2</a>
+  <a class="nav-link-custom d-block py-2" href="about.html">About</a>
+  <a class="nav-link-custom d-block py-2" href="services.html">Service</a>
+  <a class="nav-link-custom d-block py-2" href="blog.html">Blog</a>
+  <a class="nav-link-custom d-block py-2" href="contact.html">Contact</a>
+  <button type="button" class="rtl-toggle me-2" aria-label="Switch to RTL" title="Switch to RTL"><span class="rtl-label">RTL</span></button>
+  <a href="contact.html" class="btn-teal-custom mt-3 d-inline-block">Get a Quote</a>
+</div>
+
+<div class="page-content">
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SECTION 1 — PAGE HERO
+  ═══════════════════════════════════════════════════════════════ -->
+  <section class="page-hero" aria-label="Blog article hero">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb-custom" style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;list-style:none;padding:0;margin:0;">
+          <li><a href="index.html" style="color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.875rem;transition:color 0.2s;">Home</a></li>
+          <li style="color:rgba(255,255,255,0.4);font-size:0.875rem;"><i class="fa fa-angle-right"></i></li>
+          <li><a href="blog.html" style="color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.875rem;transition:color 0.2s;">Blog</a></li>
+          <li style="color:rgba(255,255,255,0.4);font-size:0.875rem;"><i class="fa fa-angle-right"></i></li>
+          <li style="color:#14B8A6;font-size:0.875rem;font-weight:600;">Website Localization</li>
+        </ol>
+      </nav>
+
+      <!-- Article Meta Badge -->
+      <div class="d-flex align-items-center gap-2 mb-3 flex-wrap">
+        <span style="display:inline-flex;align-items:center;gap:0.4rem;background:rgba(13,148,136,0.2);border:1px solid rgba(13,148,136,0.4);color:#14B8A6;font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;padding:4px 12px;border-radius:20px;">
+          <i class="fa fa-globe"></i> Website Localization
+        </span>
+        <span style="color:rgba(255,255,255,0.5);font-size:0.8rem;"><i class="fa fa-clock me-1"></i>12 min read</span>
+      </div>
+
+      <!-- Title -->
+      <h1 style="font-family:'Manrope',sans-serif;font-size:clamp(1.75rem,4vw,2.75rem);font-weight:900;color:#fff;line-height:1.2;max-width:800px;margin-bottom:1.5rem;">
+        The Complete Guide to Website Localization in 2026
+      </h1>
+
+      <!-- Meta Row -->
+      <div class="d-flex align-items-center gap-4 flex-wrap">
+        <div class="d-flex align-items-center gap-2">
+          <span
+            role="img"
+            aria-label="Elena Voss"
+            style="width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#2563EB,#14B8A6);color:#fff;font-size:0.8rem;font-weight:800;border:2px solid #14B8A6;flex-shrink:0;">EV</span>
+          <div>
+            <div style="font-size:0.875rem;font-weight:700;color:#fff;">Elena Voss</div>
+            <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);">Chief Linguist</div>
+          </div>
+        </div>
+        <div style="color:rgba(255,255,255,0.5);font-size:0.875rem;display:flex;align-items:center;gap:0.4rem;">
+          <i class="fa fa-calendar-alt"></i> November 20, 2026
+        </div>
+        <div style="color:rgba(255,255,255,0.5);font-size:0.875rem;display:flex;align-items:center;gap:0.4rem;">
+          <i class="fa fa-folder-open"></i> Website Localization
+        </div>
+        <div style="color:rgba(255,255,255,0.5);font-size:0.875rem;display:flex;align-items:center;gap:0.4rem;">
+          <i class="fa fa-comments"></i> 3 Comments
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SECTION 2 — ARTICLE CONTENT + SIDEBAR
+  ═══════════════════════════════════════════════════════════════ -->
+  <section class="section-padding" aria-label="Blog article content">
+    <div class="container">
+      <div class="row g-5">
+
+        <!-- ── MAIN ARTICLE (col-lg-8) ── -->
+        <div class="col-lg-8">
+
+          <!-- Hero Image -->
+          <img
+            src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&auto=format&fit=crop"
+            alt="Website localization process showing multiple language interfaces"
+            class="article-hero-img">
+
+          <!-- Author Bar -->
+          <div class="author-bar">
+            <div class="author-bar-left">
+              <span
+                role="img"
+                aria-label="Elena Voss"
+                class="author-bar-avatar"
+                style="width:48px;height:48px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#2563EB,#14B8A6);color:#fff;font-size:0.85rem;font-weight:800;flex-shrink:0;">EV</span>
+              <div>
+                <div class="author-bar-name">Elena Voss</div>
+                <div class="author-bar-title">Chief Linguist at LinguaWorld</div>
+              </div>
+            </div>
+            <div class="share-btns">
+              <span style="font-size:0.8rem;font-weight:600;color:#64748b;align-self:center;">Share:</span>
+              <a href="#" class="share-btn linkedin" aria-label="Share on LinkedIn"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+              <a href="#" class="share-btn twitter" aria-label="Share on Twitter"><i class="fab fa-x-twitter"></i> Twitter</a>
+              <a href="#" class="share-btn facebook" aria-label="Share on Facebook"><i class="fab fa-facebook-f"></i></a>
+            </div>
+          </div>
+
+          <!-- Article Body -->
+          <article class="article-body" id="article-top">
+
+            <h2 id="what-is-localization">What Is Website Localization?</h2>
+            <p>
+              Website localization is the comprehensive process of adapting your digital presence so that it resonates authentically with users in a specific target market. Unlike basic translation — which simply converts words from one language to another — localization goes several layers deeper. It encompasses the adaptation of cultural references, imagery, layout conventions, date and number formats, currency displays, payment preferences, legal disclaimers, and even the emotional tone of your copy. In 2026, as more than 5.4 billion people access the internet globally, website localization has become a strategic imperative rather than a optional upgrade.
+            </p>
+            <p>
+              Consider this: approximately 72% of online consumers say they are more likely to buy a product or service when the information is presented in their native language, according to research by Common Sense Advisory. Even more compelling, 56% of consumers rank the ability to obtain information in their own language as more important than price when making a purchasing decision. These numbers underscore why brands that treat localization as an afterthought are leaving significant revenue on the table.
+            </p>
+
+            <div class="article-blockquote">
+              <p>"Localization is not about translating text — it is about translating experience."</p>
+              <cite>— Elena Voss, Chief Linguist, LinguaWorld</cite>
+            </div>
+
+            <h2 id="why-it-matters">Why Website Localization Matters More Than Ever in 2026</h2>
+            <p>
+              The global digital economy has matured dramatically. E-commerce giants, SaaS platforms, and content publishers that once focused solely on English-speaking markets now face fierce competition from local players who inherently understand their audience's culture, habits, and expectations. Meanwhile, emerging markets in Southeast Asia, Latin America, and Sub-Saharan Africa have seen explosive internet adoption, creating vast new audiences hungry for locally relevant content.
+            </p>
+            <p>
+              In 2026 specifically, three macro-trends have elevated localization to board-level priority. First, multilingual AI assistants and voice search have become dominant discovery channels — meaning your content must be semantically optimized in multiple languages, not just translated. Second, regulatory environments in regions like the EU, Brazil, and India now mandate that certain user-facing content be presented in local languages for legal compliance. Third, competition for global talent has intensified, and companies expanding internationally need localized career portals, HR documentation, and onboarding materials in addition to their customer-facing content.
+            </p>
+
+            <div class="article-highlight">
+              <h4><i class="fa fa-chart-line me-2"></i>The Business Case for Localization in Numbers</h4>
+              <ul>
+                <li>Companies investing in localization grow revenue 1.5× faster than those that don't (CSA Research, 2025)</li>
+                <li>Localized websites see an average 47% increase in time-on-site from non-English speakers</li>
+                <li>Return on investment for localization projects averages 25:1 — $25 earned for every $1 spent</li>
+                <li>Multilingual customer support reduces churn by up to 30% in international markets</li>
+              </ul>
+            </div>
+
+            <h2 id="localization-steps">Step-by-Step: How to Localize Your Website in 2026</h2>
+            <p>
+              Effective website localization follows a disciplined, repeatable process. Rushing through any of the following steps often results in culturally tone-deaf content, broken user interfaces, or search engines failing to index your international pages correctly. Here is the proven LinguaWorld methodology:
+            </p>
+
+            <ul class="step-list">
+              <li>
+                <div class="step-num">1</div>
+                <div class="step-content">
+                  <strong>Internationalization (i18n) First</strong>
+                  <span>Before you localize, you must internationalize your codebase. This means externalizing all user-facing strings, ensuring your CMS and database support Unicode (UTF-8), and building flexible layouts that accommodate text expansion — German, for example, can be 30–40% longer than English.</span>
+                </div>
+              </li>
+              <li>
+                <div class="step-num">2</div>
+                <div class="step-content">
+                  <strong>Implement hreflang Tags Correctly</strong>
+                  <span>The hreflang attribute tells search engines which language and regional version of a page to serve to users. A correct implementation in your &lt;head&gt; section or sitemap prevents duplicate content penalties and ensures the right version appears in local search results. Use ISO 639-1 language codes paired with ISO 3166-1 country codes (e.g., <code>en-US</code>, <code>fr-FR</code>, <code>pt-BR</code>).</span>
+                </div>
+              </li>
+              <li>
+                <div class="step-num">3</div>
+                <div class="step-content">
+                  <strong>Choose the Right URL Structure</strong>
+                  <span>There are three main options: country-code top-level domains (ccTLDs) like <code>linguaworld.de</code>, subdirectories like <code>linguaworld.com/de/</code>, or subdomains like <code>de.linguaworld.com</code>. Subdirectories are generally recommended for most businesses as they consolidate domain authority while keeping international content clearly segmented and easy for Google to crawl.</span>
+                </div>
+              </li>
+              <li>
+                <div class="step-num">4</div>
+                <div class="step-content">
+                  <strong>Cultural Adaptation of Content &amp; Imagery</strong>
+                  <span>Language is only part of the equation. Colors carry different symbolic meanings across cultures (white signals mourning in some Asian cultures), gestures in imagery can be offensive in certain regions, and humor rarely travels well across linguistic boundaries. Every piece of content — from hero images to microcopy on buttons — must be reviewed through a cultural lens by a native-speaking localization expert.</span>
+                </div>
+              </li>
+              <li>
+                <div class="step-num">5</div>
+                <div class="step-content">
+                  <strong>RTL Language Support</strong>
+                  <span>Arabic, Hebrew, Persian, and Urdu are read right-to-left, which means your entire page layout must mirror horizontally for these locales. This affects navigation menus, text alignment, icon placement, form field ordering, and even the direction of progress indicators. Use CSS logical properties (<code>margin-inline-start</code> instead of <code>margin-left</code>) to build RTL-ready layouts from the start.</span>
+                </div>
+              </li>
+              <li>
+                <div class="step-num">6</div>
+                <div class="step-content">
+                  <strong>Localize Local SEO Elements</strong>
+                  <span>Keyword research must be performed independently in each target language. Direct keyword translation rarely matches actual search behavior. Partner with in-country SEO specialists to identify high-volume local queries, adapt meta titles and descriptions, build region-specific backlinks, and optimize Google Business Profiles for local discovery.</span>
+                </div>
+              </li>
+            </ul>
+
+            <h2 id="common-mistakes">Key Mistakes to Avoid</h2>
+            <p>
+              Even experienced global brands stumble when localizing their websites. The following pitfalls are among the most damaging — and the most preventable:
+            </p>
+            <ul>
+              <li><strong>Machine translation without human review:</strong> Neural machine translation (NMT) has improved dramatically, but it still fails at idiomatic expressions, technical jargon, and culturally nuanced phrasing. Always employ a qualified post-editor to review machine-translated content before publication.</li>
+              <li><strong>Forgetting locale-specific formats:</strong> Date formats (MM/DD/YYYY vs. DD/MM/YYYY), number separators (1,000.00 vs. 1.000,00), telephone number structures, and address formats vary enormously by country and must be adapted throughout your interface.</li>
+              <li><strong>Ignoring legal and regulatory compliance:</strong> Privacy policies, cookie consent mechanisms, terms of service, and product disclaimers often carry legal requirements specific to each jurisdiction. The EU's GDPR, Brazil's LGPD, and California's CCPA all impose different obligations on digital businesses.</li>
+              <li><strong>Skipping user testing with native speakers:</strong> Automated QA tools catch technical errors but miss cultural missteps. Before launching any localized version, conduct usability testing with actual target-market users to identify awkward phrasing, confusing navigation labels, or imagery that fails to connect.</li>
+              <li><strong>Treating localization as a one-time project:</strong> Your website evolves continuously. Without a robust content governance process that routes new content through translation and localization workflows before publication, localized versions quickly fall out of sync with the source site.</li>
+            </ul>
+
+            <h2 id="tools-and-tech">Tools &amp; Technologies for Modern Website Localization</h2>
+            <p>
+              The localization technology stack has matured significantly, and choosing the right combination of tools can dramatically reduce time-to-market and cost per word. Here is an overview of the key categories:
+            </p>
+            <h3>Translation Management Systems (TMS)</h3>
+            <p>
+              Platforms such as Phrase (formerly Memsource), Lokalise, and Smartling act as the operational hub of your localization program. They manage translation memories — databases of previously translated segments that can be reused automatically — glossaries to enforce consistent terminology, and workflow automation that routes content to the right human or machine translator. A good TMS integrates directly with your CMS (WordPress, Contentful, Drupal) and code repositories (GitHub, GitLab) via APIs, enabling continuous localization without manual file handoffs.
+            </p>
+            <h3>Machine Translation &amp; AI-Augmented Workflows</h3>
+            <p>
+              Generative AI has transformed localization in 2026. Modern large language models fine-tuned on domain-specific data can produce first drafts of remarkable quality for high-volume, lower-stakes content such as product descriptions, FAQ pages, and support articles. Human linguists then focus their expertise on high-visibility, brand-critical content — marketing copy, campaign taglines, and UI microcopy — where precision, voice, and cultural resonance are paramount. This hybrid approach can reduce per-word costs by 40–60% while maintaining quality standards.
+            </p>
+            <h3>Localization Testing Tools</h3>
+            <p>
+              Pseudo-localization tools help developers catch text truncation, encoding errors, and layout breakage before translation even begins by substituting realistic-looking placeholder characters. Tools like Applanga and Smartling's In-Context Editor allow linguists to translate directly within the live interface, dramatically reducing context-related translation errors. Browser extensions like GTranslate's visual editor provide a final visual sanity check before launch.
+            </p>
+
+            <h2 id="measuring-success">Measuring Localization Success</h2>
+            <p>
+              Localization investment must be justified with clear, measurable outcomes. The following key performance indicators (KPIs) provide a comprehensive view of your localized website's performance:
+            </p>
+            <ul>
+              <li><strong>Organic search traffic by locale:</strong> Track impressions, clicks, and rankings for target-language keywords in Google Search Console, segmented by country. Growing organic traffic from new markets is the clearest indicator that your multilingual SEO strategy is working.</li>
+              <li><strong>Conversion rate by locale:</strong> Compare the conversion rates of localized pages against your source-language benchmark. A properly localized page should match or exceed the source site's conversion rate within three to six months.</li>
+              <li><strong>Bounce rate and time-on-site by language:</strong> High bounce rates from non-English visitors often signal content quality issues — either poor translation quality or a cultural mismatch between user expectations and page content.</li>
+              <li><strong>Customer support ticket volume by language:</strong> An increase in support tickets in a given language may indicate confusing localized content or missing information in that version of the site.</li>
+              <li><strong>Revenue by region:</strong> Ultimately, localization is a revenue-generating activity. Track attributed revenue from each localized market quarter-over-quarter to calculate ROI and prioritize future language investments.</li>
+            </ul>
+
+            <p>
+              Website localization is not a checkbox — it is a continuous, strategic discipline that sits at the intersection of linguistics, technology, design, and culture. Organizations that invest in building robust localization programs — with the right tools, the right talent, and the right processes — consistently outperform competitors in international markets. The question is no longer whether to localize, but how quickly and how well.
+            </p>
+
+          </article>
+
+          <!-- Tags after article -->
+          <div class="mt-4 pt-3" style="border-top:1px solid #e2e8f0;">
+            <span style="font-size:0.875rem;font-weight:700;color:#374151;margin-right:0.75rem;"><i class="fa fa-tags me-1" style="color:#0D9488;"></i>Tags:</span>
+            <div class="tags-cloud d-inline-flex flex-wrap gap-2 mt-2">
+              <a href="#" class="tag-pill">Website Localization</a>
+              <a href="#" class="tag-pill">hreflang</a>
+              <a href="#" class="tag-pill">SEO</a>
+              <a href="#" class="tag-pill">Cultural Adaptation</a>
+              <a href="#" class="tag-pill">RTL</a>
+              <a href="#" class="tag-pill">Global Marketing</a>
+              <a href="#" class="tag-pill">Multilingual</a>
+            </div>
+          </div>
+
+        </div><!-- /col-lg-8 -->
+
+        <!-- ── SIDEBAR (col-lg-4) ── -->
+        <aside class="col-lg-4" aria-label="Article sidebar">
+
+          <!-- Author Card -->
+          <div class="sidebar-widget">
+            <div class="sidebar-widget-title">About the Author</div>
+            <span
+              role="img"
+              aria-label="Elena Voss"
+              class="sidebar-author-photo"
+              style="width:88px;height:88px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#2563EB,#14B8A6);color:#fff;font-size:1.4rem;font-weight:800;margin-bottom:12px;">EV</span>
+            <div class="sidebar-author-name">Elena Voss</div>
+            <div class="sidebar-author-role">Chief Linguist &amp; Head of Localization Strategy</div>
+            <p class="sidebar-author-bio">
+              With over 14 years of experience in multilingual content strategy and localization engineering, Elena leads LinguaWorld's global linguistic team across 40+ language pairs. She holds an MA in Applied Linguistics from the University of Edinburgh and regularly speaks at LocWorld and GALA conferences.
+            </p>
+            <div class="sidebar-social">
+              <a href="#" aria-label="Elena Voss on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" aria-label="Elena Voss on Twitter"><i class="fab fa-x-twitter"></i></a>
+              <a href="#" aria-label="Elena Voss on ResearchGate"><i class="fab fa-researchgate"></i></a>
+              <a href="mailto:elena@linguaworld.com" aria-label="Email Elena Voss"><i class="fa fa-envelope"></i></a>
+            </div>
+          </div>
+
+          <!-- Table of Contents -->
+          <div class="sidebar-widget">
+            <div class="sidebar-widget-title">Table of Contents</div>
+            <ul class="toc-list">
+              <li><a href="#what-is-localization">What Is Website Localization?</a></li>
+              <li><a href="#why-it-matters">Why It Matters in 2026</a></li>
+              <li><a href="#localization-steps">Step-by-Step Localization Guide</a></li>
+              <li><a href="#common-mistakes">Key Mistakes to Avoid</a></li>
+              <li><a href="#tools-and-tech">Tools &amp; Technologies</a></li>
+              <li><a href="#measuring-success">Measuring Success</a></li>
+            </ul>
+          </div>
+
+          <!-- Recent Posts -->
+          <div class="sidebar-widget">
+            <div class="sidebar-widget-title">Recent Posts</div>
+
+            <div class="recent-post-item">
+              <img
+                src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=200&auto=format&fit=crop"
+                alt="Machine Translation vs Human Translation"
+                class="recent-post-thumb">
+              <div>
+                <a href="blog-details.html" class="recent-post-title">Machine Translation vs Human Translation: Which Is Right for Your Business?</a>
+                <div class="recent-post-date"><i class="fa fa-calendar-alt me-1"></i>November 15, 2026</div>
+              </div>
+            </div>
+
+            <div class="recent-post-item">
+              <img
+                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=200&auto=format&fit=crop"
+                alt="Multilingual SEO Strategy"
+                class="recent-post-thumb">
+              <div>
+                <a href="blog-details.html" class="recent-post-title">Building a Winning Multilingual SEO Strategy in 2026</a>
+                <div class="recent-post-date"><i class="fa fa-calendar-alt me-1"></i>November 8, 2026</div>
+              </div>
+            </div>
+
+            <div class="recent-post-item">
+              <img
+                src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=200&auto=format&fit=crop"
+                alt="The Cultural Code: Transcreation"
+                class="recent-post-thumb">
+              <div>
+                <a href="blog-details.html" class="recent-post-title">The Cultural Code: What Is Transcreation and When Do You Need It?</a>
+                <div class="recent-post-date"><i class="fa fa-calendar-alt me-1"></i>October 29, 2026</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Categories -->
+          <div class="sidebar-widget">
+            <div class="sidebar-widget-title">Categories</div>
+            <ul class="cat-list">
+              <li><a href="blog.html"><i class="fa fa-angle-right me-2" style="color:#0D9488;"></i>Website Localization</a><span class="cat-count">14</span></li>
+              <li><a href="blog.html"><i class="fa fa-angle-right me-2" style="color:#0D9488;"></i>Translation Tips</a><span class="cat-count">22</span></li>
+              <li><a href="blog.html"><i class="fa fa-angle-right me-2" style="color:#0D9488;"></i>Multilingual SEO</a><span class="cat-count">9</span></li>
+              <li><a href="blog.html"><i class="fa fa-angle-right me-2" style="color:#0D9488;"></i>Cultural Insights</a><span class="cat-count">17</span></li>
+              <li><a href="blog.html"><i class="fa fa-angle-right me-2" style="color:#0D9488;"></i>Tech &amp; Tools</a><span class="cat-count">11</span></li>
+              <li><a href="blog.html"><i class="fa fa-angle-right me-2" style="color:#0D9488;"></i>Industry News</a><span class="cat-count">8</span></li>
+            </ul>
+          </div>
+
+          <!-- Tags Cloud -->
+          <div class="sidebar-widget">
+            <div class="sidebar-widget-title">Popular Tags</div>
+            <div class="tags-cloud">
+              <a href="#" class="tag-pill">Localization</a>
+              <a href="#" class="tag-pill">hreflang</a>
+              <a href="#" class="tag-pill">RTL</a>
+              <a href="#" class="tag-pill">SEO</a>
+              <a href="#" class="tag-pill">Translation</a>
+              <a href="#" class="tag-pill">AI</a>
+              <a href="#" class="tag-pill">Cultural Adaptation</a>
+              <a href="#" class="tag-pill">GDPR</a>
+              <a href="#" class="tag-pill">Transcreation</a>
+              <a href="#" class="tag-pill">Global Marketing</a>
+              <a href="#" class="tag-pill">Multilingual</a>
+              <a href="#" class="tag-pill">CMS</a>
+            </div>
+          </div>
+
+          <!-- Newsletter Signup -->
+          <div class="sidebar-widget" style="background:linear-gradient(135deg,#0A1628,#1E3A8A);border-color:transparent;">
+            <div class="sidebar-widget-title" style="color:#14B8A6;border-color:#14B8A6;">Newsletter</div>
+            <p style="font-size:0.875rem;color:rgba(255,255,255,0.75);margin-bottom:1rem;line-height:1.6;">
+              Get expert localization insights, industry news, and practical tips delivered to your inbox every two weeks.
+            </p>
+            <form class="newsletter-widget" aria-label="Newsletter signup">
+              <input type="email" placeholder="Your email address" aria-label="Email address" required>
+              <button type="submit" class="btn-subscribe">
+                <i class="fa fa-paper-plane me-2"></i>Subscribe — It's Free
+              </button>
+              <p style="color:rgba(255,255,255,0.4) !important;">No spam. Unsubscribe anytime.</p>
+            </form>
+          </div>
+
+        </aside><!-- /sidebar -->
+
+      </div><!-- /row -->
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SECTION 3 — RELATED POSTS
+  ═══════════════════════════════════════════════════════════════ -->
+  <section class="section-padding" style="background:#f8fafc;" aria-label="Related blog articles">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-label">Related Reading</span>
+        <h2 class="section-title">You Might Also Like</h2>
+        <p class="section-desc" style="max-width:520px;margin:0 auto;">Explore more expert insights on translation, localization strategy, and global content marketing.</p>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- Related Card 1 -->
+        <div class="col-lg-4 col-md-6">
+          <article class="related-card">
+            <img
+              src="https://images.unsplash.com/photo-1555421689-491a97ff2040?w=600&auto=format&fit=crop"
+              alt="Machine Translation vs Human Translation"
+              class="related-card-img">
+            <div class="related-card-body">
+              <span class="related-card-cat"><i class="fa fa-tag me-1"></i>Translation Tips</span>
+              <a href="blog-details.html" class="related-card-title">Machine Translation vs Human Translation: Which Is Right for Your Business?</a>
+              <div class="d-flex align-items-center justify-content-between">
+                <div class="related-card-meta">
+                  <i class="fa fa-calendar-alt me-1"></i> Nov 15, 2026 &nbsp;·&nbsp; <i class="fa fa-clock me-1"></i> 8 min read
+                </div>
+                <a href="blog-details.html" style="font-size:0.8rem;font-weight:700;color:#0D9488;text-decoration:none;">Read <i class="fa fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Related Card 2 -->
+        <div class="col-lg-4 col-md-6">
+          <article class="related-card">
+            <img
+              src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&auto=format&fit=crop"
+              alt="Multilingual SEO Strategy"
+              class="related-card-img">
+            <div class="related-card-body">
+              <span class="related-card-cat"><i class="fa fa-tag me-1"></i>Multilingual SEO</span>
+              <a href="blog-details.html" class="related-card-title">Building a Winning Multilingual SEO Strategy: A Practitioner's Guide for 2026</a>
+              <div class="d-flex align-items-center justify-content-between">
+                <div class="related-card-meta">
+                  <i class="fa fa-calendar-alt me-1"></i> Nov 8, 2026 &nbsp;·&nbsp; <i class="fa fa-clock me-1"></i> 10 min read
+                </div>
+                <a href="blog-details.html" style="font-size:0.8rem;font-weight:700;color:#0D9488;text-decoration:none;">Read <i class="fa fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Related Card 3 -->
+        <div class="col-lg-4 col-md-6">
+          <article class="related-card">
+            <img
+              src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=600&auto=format&fit=crop"
+              alt="The Cultural Code: Transcreation"
+              class="related-card-img">
+            <div class="related-card-body">
+              <span class="related-card-cat"><i class="fa fa-tag me-1"></i>Cultural Insights</span>
+              <a href="blog-details.html" class="related-card-title">The Cultural Code: What Is Transcreation and When Does Your Brand Need It?</a>
+              <div class="d-flex align-items-center justify-content-between">
+                <div class="related-card-meta">
+                  <i class="fa fa-calendar-alt me-1"></i> Oct 29, 2026 &nbsp;·&nbsp; <i class="fa fa-clock me-1"></i> 7 min read
+                </div>
+                <a href="blog-details.html" style="font-size:0.8rem;font-weight:700;color:#0D9488;text-decoration:none;">Read <i class="fa fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div><!-- /row -->
+
+      <div class="text-center mt-5">
+        <a href="blog.html" class="btn-outline-custom" style="padding:12px 32px;font-size:0.95rem;">
+          <i class="fa fa-newspaper me-2"></i>Browse All Articles
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SECTION 4 — ARTICLE TOOLS
+  ═══════════════════════════════════════════════════════════════ -->
+  <section class="tools-section section-padding" aria-label="Article tools: share and tags">
+    <div class="container">
+
+      <div class="row g-4 align-items-start">
+
+        <!-- Share This Article -->
+        <div class="col-lg-4">
+          <div class="p-4" style="background:#fff;border-radius:16px;border:1px solid #e2e8f0;height:100%;">
+            <h5 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1rem;color:#0A1628;margin-bottom:0.5rem;">
+              <i class="fa fa-share-alt me-2" style="color:#0D9488;"></i>Share This Article
+            </h5>
+            <p style="font-size:0.8rem;color:#94a3b8;margin-bottom:1.25rem;">Found this guide helpful? Share it with your network.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="https://www.linkedin.com/shareArticle?url=&title=The+Complete+Guide+to+Website+Localization+in+2026" target="_blank" rel="noopener" class="tools-share-btn linkedin-btn" aria-label="Share on LinkedIn">
+                <i class="fab fa-linkedin-in"></i> LinkedIn
+              </a>
+              <a href="https://twitter.com/intent/tweet?text=The+Complete+Guide+to+Website+Localization+in+2026&url=" target="_blank" rel="noopener" class="tools-share-btn twitter-btn" aria-label="Share on Twitter/X">
+                <i class="fab fa-x-twitter"></i> Twitter
+              </a>
+              <a href="https://www.facebook.com/sharer/sharer.php?u=" target="_blank" rel="noopener" class="tools-share-btn facebook-btn" aria-label="Share on Facebook">
+                <i class="fab fa-facebook-f"></i> Facebook
+              </a>
+              <button class="tools-share-btn copy-btn" onclick="navigator.clipboard.writeText(window.location.href).then(()=>{this.innerHTML='<i class=\'fa fa-check\'></i> Copied!';setTimeout(()=>{this.innerHTML='<i class=\'fa fa-link\'></i> Copy Link'},2000)});" aria-label="Copy article link">
+                <i class="fa fa-link"></i> Copy Link
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Article Tags -->
+        <div class="col-lg-4">
+          <div class="p-4" style="background:#fff;border-radius:16px;border:1px solid #e2e8f0;height:100%;">
+            <h5 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1rem;color:#0A1628;margin-bottom:0.5rem;">
+              <i class="fa fa-tags me-2" style="color:#0D9488;"></i>Article Tags
+            </h5>
+            <p style="font-size:0.8rem;color:#94a3b8;margin-bottom:1.25rem;">Explore related topics using these tags.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="blog.html" class="tools-tag">Website Localization</a>
+              <a href="blog.html" class="tools-tag">hreflang</a>
+              <a href="blog.html" class="tools-tag">SEO</a>
+              <a href="blog.html" class="tools-tag">Cultural Adaptation</a>
+              <a href="blog.html" class="tools-tag">Global Marketing</a>
+              <a href="blog.html" class="tools-tag">Multilingual</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reading Progress Info -->
+        <div class="col-lg-4">
+          <div class="p-4" style="background:linear-gradient(135deg,#0A1628,#1E3A8A);border-radius:16px;height:100%;">
+            <h5 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1rem;color:#14B8A6;margin-bottom:0.5rem;">
+              <i class="fa fa-bookmark me-2"></i>Save &amp; Share
+            </h5>
+            <p style="font-size:0.85rem;color:rgba(255,255,255,0.7);margin-bottom:1.25rem;line-height:1.6;">
+              A sticky reading progress bar tracks your position as you scroll — a thin teal bar at the very top of your screen. Never lose your place in a long article.
+            </p>
+            <a href="contact.html" class="btn-teal-custom d-inline-flex align-items-center gap-2" style="font-size:0.875rem;padding:10px 24px;">
+              <i class="fa fa-comments"></i> Discuss with an Expert
+            </a>
+          </div>
+        </div>
+
+      </div><!-- /row -->
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SECTION 5 — COMMENTS
+  ═══════════════════════════════════════════════════════════════ -->
+  <section class="section-padding" aria-label="Comments section">
+    <div class="container" style="max-width:860px;">
+
+      <div class="mb-5">
+        <span class="section-label">Discussion</span>
+        <h2 class="section-title">Join the Conversation</h2>
+        <p style="color:#64748b;font-size:1rem;">3 comments on this article. Share your thoughts below.</p>
+      </div>
+
+      <!-- Comment 1 -->
+      <div class="comment-card">
+        <div class="d-flex gap-3 align-items-start">
+          <img
+            src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=100&auto=format&fit=crop"
+            alt="Marcus Reinhart"
+            class="comment-avatar">
+          <div class="flex-grow-1">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+              <div>
+                <span class="comment-author">Marcus Reinhart</span>
+                <span style="margin-left:0.5rem;font-size:0.75rem;background:linear-gradient(135deg,#0D9488,#14B8A6);color:#fff;padding:2px 10px;border-radius:12px;font-weight:700;">Verified Reader</span>
+              </div>
+              <span class="comment-date"><i class="fa fa-calendar-alt me-1"></i>November 21, 2026 at 09:14 AM</span>
+            </div>
+            <p class="comment-text">
+              Excellent guide, Elena! The section on hreflang implementation is particularly useful — we've been struggling with duplicate content issues for our German and Austrian locales. I'll be forwarding this to our dev team right away. One question: for a site with over 50,000 pages, would you recommend implementing hreflang via the sitemap or the HTTP header rather than the HTML head? The sheer volume of tags becomes unmanageable in the head element.
+            </p>
+            <a href="#leave-comment" class="comment-reply-link"><i class="fa fa-reply"></i> Reply</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comment 2 (threaded reply) -->
+      <div class="comment-card reply">
+        <div class="d-flex gap-3 align-items-start">
+          <span
+            role="img"
+            aria-label="Elena Voss"
+            class="comment-avatar"
+            style="width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#2563EB,#14B8A6);color:#fff;font-size:0.75rem;font-weight:800;">EV</span>
+          <div class="flex-grow-1">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+              <div>
+                <span class="comment-author">Elena Voss</span>
+                <span style="margin-left:0.5rem;font-size:0.75rem;background:#1E3A8A;color:#fff;padding:2px 10px;border-radius:12px;font-weight:700;">Author</span>
+              </div>
+              <span class="comment-date"><i class="fa fa-calendar-alt me-1"></i>November 21, 2026 at 11:30 AM</span>
+            </div>
+            <p class="comment-text">
+              Great question, Marcus! For large-scale sites with 50,000+ pages, the XML sitemap approach is by far the most practical and maintainable option. Google fully supports all three implementation methods, but the sitemap keeps your page source clean and allows you to manage hreflang annotations centrally without touching individual page templates. Just make sure your sitemap generation tool is capable of handling bi-directional hreflang references — every URL must reference all of its variants, including itself. Happy to do a detailed walkthrough if you need it!
+            </p>
+            <a href="#leave-comment" class="comment-reply-link"><i class="fa fa-reply"></i> Reply</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comment 3 -->
+      <div class="comment-card">
+        <div class="d-flex gap-3 align-items-start">
+          <img
+            src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=100&auto=format&fit=crop"
+            alt="Priya Nambiar"
+            class="comment-avatar">
+          <div class="flex-grow-1">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+              <div>
+                <span class="comment-author">Priya Nambiar</span>
+              </div>
+              <span class="comment-date"><i class="fa fa-calendar-alt me-1"></i>November 22, 2026 at 03:47 PM</span>
+            </div>
+            <p class="comment-text">
+              The point about RTL support using CSS logical properties is something I wish I'd read two years ago before we rebuilt our Arabic and Hebrew interfaces from scratch. We hardcoded all the directional margin and padding rules, and now every UI update requires a parallel RTL patch. We're in the process of migrating to logical properties now — it's painful but worth it. I'd also add that font selection is critically underrated for RTL locales: Arabic typography requires different line-height, letter-spacing, and sometimes entirely different typefaces that support the extended Unicode ranges correctly.
+            </p>
+            <a href="#leave-comment" class="comment-reply-link"><i class="fa fa-reply"></i> Reply</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leave a Comment Form -->
+      <div class="comment-form-wrapper" id="leave-comment">
+        <h4 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1.25rem;color:#0A1628;margin-bottom:0.25rem;">Leave a Comment</h4>
+        <p style="font-size:0.875rem;color:#94a3b8;margin-bottom:1.75rem;">Your email address will not be published. Required fields are marked *</p>
+
+        <form aria-label="Leave a comment form" data-validate="true" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="comment-name">Full Name <span style="color:#ef4444;">*</span></label>
+              <input type="text" id="comment-name" name="name" placeholder="e.g. Jane Smith" required aria-required="true">
+            </div>
+            <div class="col-md-6">
+              <label for="comment-email">Email Address <span style="color:#ef4444;">*</span></label>
+              <input type="email" id="comment-email" name="email" placeholder="e.g. jane@company.com" required aria-required="true">
+            </div>
+            <div class="col-12">
+              <label for="comment-website">Website <span style="font-weight:400;color:#94a3b8;">(optional)</span></label>
+              <input type="url" id="comment-website" name="website" placeholder="https://yourwebsite.com">
+            </div>
+            <div class="col-12">
+              <label for="comment-text">Your Comment <span style="color:#ef4444;">*</span></label>
+              <textarea id="comment-text" name="comment" placeholder="Share your thoughts, questions, or experiences related to this article..." required aria-required="true"></textarea>
+            </div>
+            <div class="col-12">
+              <div class="d-flex align-items-center gap-3 flex-wrap">
+                <button type="submit" class="btn-submit-comment" aria-label="Submit comment">
+                  <i class="fa fa-paper-plane"></i> Post Comment
+                </button>
+                <p style="font-size:0.8rem;color:#94a3b8;margin:0;">By submitting, you agree to our <a href="#" style="color:#0D9488;">Privacy Policy</a>.</p>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SECTION 6 — CTA BANNER
+  ═══════════════════════════════════════════════════════════════ -->
+  <section class="section-padding" style="background:var(--navy, #0A1628);position:relative;overflow:hidden;" aria-label="Call to action: get a localization quote">
+
+    <!-- Background decorative elements -->
+    <div style="position:absolute;top:-80px;right:-80px;width:360px;height:360px;background:radial-gradient(circle,rgba(13,148,136,0.15) 0%,transparent 70%);pointer-events:none;"></div>
+    <div style="position:absolute;bottom:-60px;left:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(37,99,235,0.15) 0%,transparent 70%);pointer-events:none;"></div>
+    <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 60\"><circle cx=\"30\" cy=\"30\" r=\"1\" fill=\"rgba(255,255,255,0.03)\"/></svg>') repeat;pointer-events:none;"></div>
+
+    <div class="container" style="position:relative;z-index:1;">
+      <div class="row justify-content-center">
+        <div class="col-lg-9 text-center">
+
+          <!-- Icon badge -->
+          <div style="display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;background:linear-gradient(135deg,rgba(13,148,136,0.2),rgba(20,184,166,0.1));border:1px solid rgba(13,148,136,0.3);border-radius:20px;margin:0 auto 1.5rem;">
+            <i class="fa fa-globe" style="font-size:1.75rem;color:#14B8A6;"></i>
+          </div>
+
+          <!-- Headline -->
+          <h2 style="font-family:'Manrope',sans-serif;font-size:clamp(1.75rem,4vw,2.75rem);font-weight:900;color:#fff;line-height:1.2;margin-bottom:1.25rem;">
+            Need Professional<br><span style="background:linear-gradient(135deg,#0D9488,#14B8A6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Website Localization?</span>
+          </h2>
+
+          <!-- Subtext -->
+          <p style="font-size:1.1rem;color:rgba(255,255,255,0.72);line-height:1.75;max-width:600px;margin:0 auto 2.5rem;">
+            Let our experts localize your website for global audiences. We deliver fast turnaround, SEO-optimized content, and culturally adapted experiences that convert — in 100+ languages across 50+ industries.
+          </p>
+
+          <!-- Trust badges row -->
+          <div class="d-flex justify-content-center align-items-center gap-4 mb-4 flex-wrap">
+            <div style="text-align:center;">
+              <div style="font-family:'Manrope',sans-serif;font-size:1.5rem;font-weight:900;color:#14B8A6;">100+</div>
+              <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.08em;">Languages</div>
+            </div>
+            <div style="width:1px;height:40px;background:rgba(255,255,255,0.15);"></div>
+            <div style="text-align:center;">
+              <div style="font-family:'Manrope',sans-serif;font-size:1.5rem;font-weight:900;color:#14B8A6;">48h</div>
+              <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.08em;">Avg. Turnaround</div>
+            </div>
+            <div style="width:1px;height:40px;background:rgba(255,255,255,0.15);"></div>
+            <div style="text-align:center;">
+              <div style="font-family:'Manrope',sans-serif;font-size:1.5rem;font-weight:900;color:#14B8A6;">99.4%</div>
+              <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.08em;">Client Satisfaction</div>
+            </div>
+            <div style="width:1px;height:40px;background:rgba(255,255,255,0.15);"></div>
+            <div style="text-align:center;">
+              <div style="font-family:'Manrope',sans-serif;font-size:1.5rem;font-weight:900;color:#14B8A6;">2,000+</div>
+              <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.08em;">Projects Delivered</div>
+            </div>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="contact.html" class="btn-teal-custom" style="font-size:1rem;padding:14px 36px;display:inline-flex;align-items:center;gap:0.5rem;" aria-label="Get a free localization quote">
+              <i class="fa fa-comments"></i> Get a Free Quote
+            </a>
+            <a href="services.html" class="btn-outline-custom" style="font-size:1rem;padding:13px 36px;display:inline-flex;align-items:center;gap:0.5rem;" aria-label="Browse all localization services">
+              <i class="fa fa-layer-group"></i> Browse All Services
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-content -->
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     GLOBAL FOOTER
+═══════════════════════════════════════════════════════════════ -->
+<footer class="footer-custom">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-brand-logo text-decoration-none mb-3 d-inline-flex">
+            <div class="brand-icon">L</div>
+            <span class="brand-name">Lingua<span>World</span></span>
+          </a>
+        </div>
+        <p class="footer-desc">Your trusted partner for professional translation, localization, and linguistic services in 100+ languages across 50+ industries worldwide.</p>
+        <div class="d-flex gap-2 mt-4">
+          <a href="tel:+12125550198" class="btn-teal-custom" style="font-size:13px;padding:10px 20px;"><i class="fa fa-phone me-1"></i> Call Us</a>
+          <a href="contact.html" class="btn-outline-custom" style="font-size:13px;padding:9px 20px;">Get Quote</a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <h6 class="footer-title">Services</h6>
+        <ul class="footer-links">
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Document Translation</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Website Localization</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Interpretation</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Content Adaptation</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Proofreading</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Certified Translation</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <h6 class="footer-title">Company</h6>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fa fa-angle-right"></i> Home</a></li>
+          <li><a href="home2.html"><i class="fa fa-angle-right"></i> Home 2</a></li>
+          <li><a href="about.html"><i class="fa fa-angle-right"></i> About</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Service</a></li>
+          <li><a href="blog.html"><i class="fa fa-angle-right"></i> Blog</a></li>
+          <li><a href="contact.html"><i class="fa fa-angle-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-md-4">
+        <h6 class="footer-title">Get in Touch</h6>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></div>
+          <div class="footer-contact-text"><strong>Head Office</strong>350 Fifth Avenue, Suite 4100, New York, NY 10118</div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-phone" aria-hidden="true"></i></div>
+          <div class="footer-contact-text"><strong>Phone</strong><a href="tel:+12125550198" style="color:rgba(255,255,255,0.6)">+1 (212) 555-0198</a></div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+          <div class="footer-contact-text"><strong>Email</strong><a href="mailto:hello@linguaworld.com" style="color:rgba(255,255,255,0.6)">hello@linguaworld.com</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <p style="color:rgba(255,255,255,0.4);font-size:14px;margin:0;">© 2026 LinguaWorld. All rights reserved. | <a href="#" style="color:var(--teal-light)">Privacy Policy</a> | <a href="#" style="color:var(--teal-light)">Terms</a></p>
+      <div class="footer-social d-flex">
+        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" title="Twitter"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<div class="back-to-top" title="Back to top"><i class="fa fa-arrow-up"></i></div>
+
+<!-- Scripts -->
+<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+
+<script>
+  /* ── Reading Progress Bar ── */
+  (function () {
+    var bar = document.getElementById('reading-progress');
+    function updateProgress() {
+      var scrollTop = window.scrollY || document.documentElement.scrollTop;
+      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      bar.style.width = Math.min(pct, 100) + '%';
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  })();
+
+  /* ── Smooth scroll for TOC links ── */
+  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+    anchor.addEventListener('click', function (e) {
+      var target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.history.pushState(null, '', this.getAttribute('href'));
+      }
+    });
+  });
+
+  /* ── Comment form validation ── */
+  (function () {
+    var form = document.querySelector('form[data-validate]');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var valid = true;
+      form.querySelectorAll('[required]').forEach(function (field) {
+        if (!field.value.trim()) {
+          field.style.borderColor = '#ef4444';
+          field.style.boxShadow = '0 0 0 3px rgba(239,68,68,0.1)';
+          valid = false;
+        } else {
+          field.style.borderColor = '#0D9488';
+          field.style.boxShadow = '0 0 0 3px rgba(13,148,136,0.1)';
+        }
+      });
+      if (valid) {
+        var btn = form.querySelector('.btn-submit-comment');
+        btn.innerHTML = '<i class="fa fa-check"></i> Comment Posted!';
+        btn.style.background = 'linear-gradient(135deg,#059669,#10b981)';
+        btn.disabled = true;
+        form.reset();
+        setTimeout(function () {
+          btn.innerHTML = '<i class="fa fa-paper-plane"></i> Post Comment';
+          btn.style.background = '';
+          btn.disabled = false;
+        }, 4000);
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LinguaWorld is launching a brand-new multilingual platform. Sign up to get early access and 15% off your first project.">
+  <title>Coming Soon | LinguaWorld – Translation & Localization Services</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>try{document.documentElement.setAttribute("dir",localStorage.getItem("lw-dir")==="rtl"?"rtl":"ltr")}catch(e){}</script>
+  <!-- Bootstrap 5 -->
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link href="assets/vendor/fontawesome/css/all.min.css" rel="stylesheet">
+  <!-- Swiper -->
+  <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/pages.css" rel="stylesheet">
+
+  <style>
+    /* ── Page-level resets ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0A1628 0%, #0f2044 40%, #0d1f3c 70%, #071020 100%);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Floating language characters ── */
+    .float-chars-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .float-char {
+      position: absolute;
+      font-size: clamp(1.4rem, 3vw, 2.6rem);
+      font-family: 'Manrope', serif;
+      font-weight: 800;
+      color: rgba(255,255,255,0.045);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) rotate(0deg);   opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { transform: translateY(-15vh) rotate(25deg);  opacity: 0; }
+    }
+
+    /* ── Section wrapper ── */
+    .cs-section {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    /* ── HERO ── */
+    .cs-hero {
+      background: linear-gradient(rgba(10,22,40,.78), rgba(7,16,32,.88)), url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1600&auto=format&fit=crop') center/cover no-repeat;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px 40px;
+    }
+
+    .cs-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      margin-bottom: 36px;
+    }
+    .cs-logo-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563EB, #0D9488);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 900;
+      font-size: 22px;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 20px rgba(37,99,235,0.4);
+    }
+    .cs-logo-name {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      color: #fff;
+      letter-spacing: -0.3px;
+    }
+    .cs-logo-name span { color: #14B8A6; }
+
+    .cs-maintenance-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 100px;
+      padding: 8px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #14B8A6;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      backdrop-filter: blur(10px);
+    }
+    .cs-maintenance-badge .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #14B8A6;
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    .cs-construction-icon {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      margin-bottom: 20px;
+      display: block;
+      filter: drop-shadow(0 4px 16px rgba(255,180,0,0.3));
+      animation: iconBounce 3s ease-in-out infinite;
+    }
+    @keyframes iconBounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    .cs-hero-title {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .cs-hero-title .highlight {
+      background: linear-gradient(90deg, #2563EB, #14B8A6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cs-hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: rgba(255,255,255,0.65);
+      max-width: 560px;
+      margin: 0 auto 48px;
+      line-height: 1.7;
+      font-weight: 400;
+    }
+
+    /* ── COUNTDOWN ── */
+    .cs-countdown {
+      padding: 10px 20px 80px;
+      text-align: center;
+    }
+    .countdown-label-top {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #14B8A6;
+      margin-bottom: 28px;
+    }
+    .countdown-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(10px, 2.5vw, 24px);
+      flex-wrap: wrap;
+    }
+    .countdown-box {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 20px;
+      padding: clamp(18px, 3vw, 32px) clamp(20px, 4vw, 48px);
+      min-width: clamp(80px, 15vw, 130px);
+      text-align: center;
+      backdrop-filter: blur(16px);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .countdown-box:hover {
+      transform: translateY(-4px);
+      border-color: rgba(20,184,166,0.4);
+    }
+    .countdown-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #2563EB, #14B8A6);
+      border-radius: 20px 20px 0 0;
+    }
+    .countdown-num {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      color: #fff;
+      line-height: 1;
+      display: block;
+      letter-spacing: -2px;
+    }
+    .countdown-unit {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.45);
+      margin-top: 8px;
+      display: block;
+    }
+    .countdown-sep {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900;
+      color: rgba(255,255,255,0.2);
+      animation: sepBlink 1s step-end infinite;
+      margin-top: -10px;
+      flex-shrink: 0;
+    }
+    @keyframes sepBlink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    /* ── NOTIFY ME ── */
+    .cs-notify {
+      padding: 80px 20px;
+      text-align: center;
+      position: relative;
+    }
+    .cs-notify-card {
+      max-width: 620px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 24px;
+      padding: clamp(32px, 5vw, 60px) clamp(24px, 5vw, 56px);
+      backdrop-filter: blur(20px);
+      position: relative;
+      overflow: hidden;
+    }
+    .cs-notify-card::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37,99,235,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cs-notify-card::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -40px;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(13,148,136,0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cs-section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: #14B8A6;
+      margin-bottom: 12px;
+    }
+    .cs-section-title {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: #fff;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+    .cs-section-sub {
+      font-size: 15px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+    .notify-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+    .notify-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    .notify-input::placeholder { color: rgba(255,255,255,0.4); }
+    .notify-input:focus {
+      border-color: #14B8A6;
+      background: rgba(255,255,255,0.12);
+    }
+    .notify-btn {
+      padding: 14px 28px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0D9488, #14B8A6);
+      border: none;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+      letter-spacing: 0.3px;
+    }
+    .notify-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(13,148,136,0.45);
+    }
+    .notify-privacy {
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.4);
+      margin-top: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .notify-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 100px;
+      padding: 7px 16px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+      margin-top: 20px;
+      font-weight: 500;
+      position: relative;
+      z-index: 1;
+    }
+    .notify-count i { color: #14B8A6; }
+
+    /* ── FEATURES PREVIEW ── */
+    .cs-features {
+      padding: 80px 20px;
+    }
+    .cs-features-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .feature-glass-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 36px 28px;
+      height: 100%;
+      backdrop-filter: blur(20px);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .feature-glass-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(20,184,166,0.35);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .feature-icon-wrap {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.3), rgba(13,148,136,0.3));
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+    .feature-card-title {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #fff;
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+    .feature-card-desc {
+      font-size: 14.5px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.65;
+    }
+    .feature-tag {
+      display: inline-block;
+      background: rgba(20,184,166,0.15);
+      border: 1px solid rgba(20,184,166,0.3);
+      border-radius: 100px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #14B8A6;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 16px;
+    }
+
+    /* ── PROGRESS BARS ── */
+    .cs-progress {
+      padding: 80px 20px;
+    }
+    .cs-progress-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+    .cs-progress-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .progress-item {
+      margin-bottom: 32px;
+    }
+    .progress-item:last-child { margin-bottom: 0; }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .progress-name {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .progress-name i { color: #14B8A6; font-size: 14px; }
+    .progress-pct {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      color: #14B8A6;
+    }
+    .progress-track {
+      height: 10px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 100px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, #2563EB, #0D9488, #14B8A6);
+      position: relative;
+      animation: progressGrow 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      transform-origin: left;
+    }
+    .progress-fill::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: 60px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25));
+      border-radius: 100px;
+      animation: shimmer 2.5s ease-in-out infinite;
+    }
+    @keyframes progressGrow {
+      from { width: 0; }
+    }
+    @keyframes shimmer {
+      0%, 100% { opacity: 0; transform: translateX(-10px); }
+      50%       { opacity: 1; transform: translateX(10px); }
+    }
+    .progress-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 7px;
+    }
+    .status-active  { color: #14B8A6; }
+    .status-soon    { color: rgba(255,180,0,0.85); }
+    .status-planned { color: rgba(255,255,255,0.4); }
+    .status-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* ── CONTACT STRIP ── */
+    .cs-contact-strip {
+      padding: 56px 20px 44px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+    }
+    .contact-strip-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .contact-strip-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: #14B8A6;
+      margin-bottom: 10px;
+    }
+    .contact-strip-title {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      color: #fff;
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+    .contact-strip-sub {
+      font-size: 14.5px;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 28px;
+    }
+    .contact-strip-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 100px;
+      padding: 11px 22px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.8);
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+      backdrop-filter: blur(10px);
+    }
+    .contact-chip i { color: #14B8A6; font-size: 15px; }
+    .contact-chip:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(20,184,166,0.4);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .contact-chip-primary {
+      background: linear-gradient(135deg, #2563EB, #1E3A8A);
+      border-color: rgba(37,99,235,0.5);
+      color: #fff;
+      font-weight: 700;
+    }
+    .contact-chip-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+      border-color: rgba(37,99,235,0.7);
+      color: #fff;
+    }
+
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+    .social-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.6);
+      font-size: 15px;
+      text-decoration: none;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    }
+    .social-icon:hover {
+      background: rgba(20,184,166,0.2);
+      color: #14B8A6;
+      transform: translateY(-3px);
+      border-color: rgba(20,184,166,0.3);
+    }
+    .contact-strip-copy {
+      font-size: 13px;
+      color: rgba(255,255,255,0.3);
+    }
+    .contact-strip-copy a {
+      color: #14B8A6;
+      text-decoration: none;
+    }
+    .contact-strip-copy a:hover { text-decoration: underline; }
+
+    /* ── Responsive tweaks ── */
+    @media (max-width: 576px) {
+      .countdown-sep { display: none; }
+      .notify-form { flex-direction: column; }
+      .notify-input, .notify-btn { width: 100%; }
+      .contact-strip-actions { flex-direction: column; align-items: stretch; text-align: center; }
+      .contact-chip { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════
+       FLOATING LANGUAGE CHARACTERS BACKGROUND
+  ══════════════════════════════════════════════ -->
+  <div class="float-chars-bg" aria-hidden="true">
+    <span class="float-char" style="left:4%;  animation-duration:18s; animation-delay:0s;">  日</span>
+    <span class="float-char" style="left:12%; animation-duration:22s; animation-delay:3s;">  中</span>
+    <span class="float-char" style="left:20%; animation-duration:16s; animation-delay:7s;">  Ω</span>
+    <span class="float-char" style="left:28%; animation-duration:24s; animation-delay:1s;">  ع</span>
+    <span class="float-char" style="left:36%; animation-duration:19s; animation-delay:5s;">  한</span>
+    <span class="float-char" style="left:44%; animation-duration:21s; animation-delay:9s;">  Ж</span>
+    <span class="float-char" style="left:52%; animation-duration:17s; animation-delay:2s;">  Ξ</span>
+    <span class="float-char" style="left:60%; animation-duration:23s; animation-delay:6s;">  हि</span>
+    <span class="float-char" style="left:68%; animation-duration:15s; animation-delay:4s;">  ก</span>
+    <span class="float-char" style="left:76%; animation-duration:20s; animation-delay:8s;">  Ä</span>
+    <span class="float-char" style="left:84%; animation-duration:25s; animation-delay:1s;">  文</span>
+    <span class="float-char" style="left:92%; animation-duration:18s; animation-delay:11s;"> أ</span>
+    <span class="float-char" style="left:8%;  animation-duration:28s; animation-delay:14s;">β</span>
+    <span class="float-char" style="left:50%; animation-duration:26s; animation-delay:16s;">Д</span>
+    <span class="float-char" style="left:72%; animation-duration:30s; animation-delay:19s;">ñ</span>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SECTION 1 — FULLSCREEN HERO
+  ══════════════════════════════════════════════ -->
+  <section class="cs-section cs-hero" aria-label="Coming soon hero">
+    <!-- Logo -->
+    <a href="index.html" class="cs-logo-wrap" aria-label="LinguaWorld – Go to homepage">
+      <div class="cs-logo-icon">L</div>
+      <span class="cs-logo-name">Lingua<span>World</span></span>
+    </a>
+    <button type="button" class="rtl-toggle cs-rtl-toggle" aria-label="Switch to RTL" title="Switch to RTL" style="position:fixed;top:24px;right:24px;z-index:1002;"><span class="rtl-label">RTL</span></button>
+
+    <!-- Status badge -->
+    <div class="cs-maintenance-badge" role="status" aria-live="polite">
+      <span class="badge-dot"></span>
+      Platform Upgrade In Progress
+    </div>
+
+    <!-- Construction icon -->
+    <span class="cs-construction-icon" role="img" aria-label="Under construction"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i></span>
+
+    <!-- Title -->
+    <h1 class="cs-hero-title">
+      Something <span class="highlight">Exciting</span><br>is Coming
+    </h1>
+
+    <!-- Subtitle -->
+    <p class="cs-hero-sub">
+      We're crafting a new experience for global communicators.
+      Our multilingual platform upgrade launches soon — smarter tools,
+      faster workflows, and seamless collaboration across 100+ languages.
+    </p>
+
+    <!-- Scroll cue -->
+    <div style="color:rgba(255,255,255,0.3);font-size:13px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;animation:sepBlink 2s ease-in-out infinite;">
+      ↓ &nbsp; See what's launching
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       SECTION 2 — COUNTDOWN TIMER
+  ══════════════════════════════════════════════ -->
+  <section class="cs-section cs-countdown" aria-label="Launch countdown timer"
+           id="countdown-target" data-date="2027-03-01T00:00:00">
+    <p class="countdown-label-top">Launch target — March 1, 2027</p>
+    <div class="countdown-row">
+      <div class="countdown-box" aria-label="Days remaining">
+        <span class="countdown-num" id="cd-days">000</span>
+        <span class="countdown-unit">Days</span>
+      </div>
+      <span class="countdown-sep" aria-hidden="true">:</span>
+      <div class="countdown-box" aria-label="Hours remaining">
+        <span class="countdown-num" id="cd-hours">00</span>
+        <span class="countdown-unit">Hours</span>
+      </div>
+      <span class="countdown-sep" aria-hidden="true">:</span>
+      <div class="countdown-box" aria-label="Minutes remaining">
+        <span class="countdown-num" id="cd-mins">00</span>
+        <span class="countdown-unit">Minutes</span>
+      </div>
+      <span class="countdown-sep" aria-hidden="true">:</span>
+      <div class="countdown-box" aria-label="Seconds remaining">
+        <span class="countdown-num" id="cd-secs">00</span>
+        <span class="countdown-unit">Seconds</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       SECTION 3 — NOTIFY ME FORM
+  ══════════════════════════════════════════════ -->
+  <section class="cs-section cs-notify" aria-label="Early access notification signup">
+    <div class="cs-notify-card">
+      <p class="cs-section-eyebrow"><i class="fas fa-bell" aria-hidden="true"></i> Early Access</p>
+      <h2 class="cs-section-title">Be the First to Know</h2>
+      <p class="cs-section-sub">
+        Sign up for early access and get <strong style="color:#14B8A6;">15% off</strong> your first
+        translation project when we launch. No commitments — just first-mover advantage.
+      </p>
+
+      <form class="notify-form" role="form" aria-label="Email notification signup"
+            onsubmit="handleNotifySubmit(event)">
+        <input
+          class="notify-input"
+          type="email"
+          id="notify-email"
+          name="email"
+          placeholder="Enter your work email address"
+          required
+          aria-label="Email address for early access notification"
+          autocomplete="email"
+        >
+        <button type="submit" class="notify-btn" aria-label="Subscribe for early access notification">
+          <i class="fa fa-bell me-1"></i> Notify Me
+        </button>
+      </form>
+
+      <p class="notify-privacy">
+        <i class="fas fa-lock" aria-hidden="true"></i> Privacy protected. No spam. Unsubscribe any time.
+      </p>
+
+      <div class="notify-count" aria-label="Number of people subscribed">
+        <i class="fa fa-users"></i>
+        <span><strong style="color:#fff;">12,847</strong> people are waiting with you</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       SECTION 4 — FEATURES PREVIEW
+  ══════════════════════════════════════════════ -->
+  <section class="cs-section cs-features" aria-label="Upcoming platform features preview">
+    <div class="container">
+      <div class="cs-features-header">
+        <p class="cs-section-eyebrow"><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i> What's Coming</p>
+        <h2 class="cs-section-title">Here's What We're Building</h2>
+        <p class="cs-section-sub" style="max-width:520px;margin:0 auto;">
+          Our new platform is designed from the ground up for professional translators,
+          project managers, and global businesses.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Feature 1 -->
+        <div class="col-lg-4 col-md-6">
+          <article class="feature-glass-card" aria-label="Unified Project Dashboard feature">
+            <div class="feature-icon-wrap" aria-hidden="true"><i class="fas fa-folder-open" aria-hidden="true"></i></div>
+            <h3 class="feature-card-title">Unified Project Dashboard</h3>
+            <p class="feature-card-desc">
+              Track all your translation projects, deadlines, and deliveries in real-time
+              from a single command center. Priority alerts, team assignments, and instant
+              progress visibility — all in one place.
+            </p>
+            <span class="feature-tag">In Development</span>
+          </article>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="col-lg-4 col-md-6">
+          <article class="feature-glass-card" aria-label="AI-Assisted Workflow feature">
+            <div class="feature-icon-wrap" aria-hidden="true"><i class="fas fa-robot" aria-hidden="true"></i></div>
+            <h3 class="feature-card-title">AI-Assisted Workflow</h3>
+            <p class="feature-card-desc">
+              Machine translation with expert post-editing, terminology management, and
+              translation memory integration. Cut turnaround times by up to 60% while
+              maintaining the highest quality standards.
+            </p>
+            <span class="feature-tag">In Development</span>
+          </article>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="col-lg-4 col-md-6 mx-auto">
+          <article class="feature-glass-card" aria-label="Smart Notifications feature">
+            <div class="feature-icon-wrap" aria-hidden="true"><i class="fas fa-bell" aria-hidden="true"></i></div>
+            <h3 class="feature-card-title">Smart Notifications</h3>
+            <p class="feature-card-desc">
+              Real-time alerts for project milestones, delivery confirmations, and
+              invoicing events. Customisable notification preferences via email, SMS,
+              or in-app — so you're always in the loop without the noise.
+            </p>
+            <span class="feature-tag">Coming Soon</span>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       SECTION 5 — PROGRESS BARS
+  ══════════════════════════════════════════════ -->
+  <section class="cs-section cs-progress" aria-label="Platform development progress">
+    <div class="cs-progress-header">
+      <p class="cs-section-eyebrow"><i class="fas fa-chart-bar" aria-hidden="true"></i> Build Status</p>
+      <h2 class="cs-section-title">Platform Development Progress</h2>
+      <p class="cs-section-sub" style="max-width:480px;margin:0 auto;">
+        Our engineering teams are sprinting hard. Here's a live snapshot of
+        where each core module stands today.
+      </p>
+    </div>
+
+    <div class="cs-progress-wrap">
+
+      <!-- Item 1: Translation Engine 92% -->
+      <div class="progress-item" role="group" aria-label="Translation Engine progress">
+        <div class="progress-meta">
+          <span class="progress-name">
+            <i class="fa fa-language" aria-hidden="true"></i>
+            Translation Engine
+          </span>
+          <span class="progress-pct" aria-label="92 percent complete">92%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" aria-label="Translation Engine 92% complete">
+          <div class="progress-fill" style="width:92%;"></div>
+        </div>
+        <div class="progress-status status-active">
+          <span class="status-dot"></span> Almost there — final QA &amp; benchmarking
+        </div>
+      </div>
+
+      <!-- Item 2: Project Dashboard 78% -->
+      <div class="progress-item" role="group" aria-label="Project Dashboard progress">
+        <div class="progress-meta">
+          <span class="progress-name">
+            <i class="fa fa-table-columns" aria-hidden="true"></i>
+            Project Dashboard
+          </span>
+          <span class="progress-pct" aria-label="78 percent complete">78%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" aria-label="Project Dashboard 78% complete">
+          <div class="progress-fill" style="width:78%;"></div>
+        </div>
+        <div class="progress-status status-active">
+          <span class="status-dot"></span> Active development — UI polish &amp; real-time sync
+        </div>
+      </div>
+
+      <!-- Item 3: Mobile App 65% -->
+      <div class="progress-item" role="group" aria-label="Mobile App progress">
+        <div class="progress-meta">
+          <span class="progress-name">
+            <i class="fa fa-mobile-screen-button" aria-hidden="true"></i>
+            Mobile App
+          </span>
+          <span class="progress-pct" aria-label="65 percent complete">65%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="Mobile App 65% complete">
+          <div class="progress-fill" style="width:65%;"></div>
+        </div>
+        <div class="progress-status status-soon">
+          <span class="status-dot"></span> iOS &amp; Android — beta testing commencing Q1 2027
+        </div>
+      </div>
+
+      <!-- Item 4: API Integration 55% -->
+      <div class="progress-item" role="group" aria-label="API Integration progress">
+        <div class="progress-meta">
+          <span class="progress-name">
+            <i class="fa fa-plug" aria-hidden="true"></i>
+            API Integration
+          </span>
+          <span class="progress-pct" aria-label="55 percent complete">55%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100" aria-label="API Integration 55% complete">
+          <div class="progress-fill" style="width:55%;"></div>
+        </div>
+        <div class="progress-status status-planned">
+          <span class="status-dot"></span> REST &amp; Webhook endpoints — documentation in progress
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       SECTION 6 — CONTACT + SOCIAL STRIP
+  ══════════════════════════════════════════════ -->
+  <section class="cs-section cs-contact-strip" aria-label="Contact information and social links">
+    <div class="contact-strip-inner">
+      <p class="contact-strip-eyebrow">We're Still Open</p>
+      <h2 class="contact-strip-title">Need Translation Services Now?<br>We're Still Operating!</h2>
+      <p class="contact-strip-sub">
+        While our new platform is being built, our full-service team continues to
+        deliver expert translation and localization. Reach out today.
+      </p>
+
+      <div class="contact-strip-actions">
+        <a href="mailto:hello@linguaworld.com" class="contact-chip" aria-label="Email LinguaWorld">
+          <i class="fa fa-envelope" aria-hidden="true"></i>
+          hello@linguaworld.com
+        </a>
+        <a href="tel:+12125550198" class="contact-chip" aria-label="Call LinguaWorld">
+          <i class="fa fa-phone" aria-hidden="true"></i>
+          +1 (212) 555-0198
+        </a>
+        <a href="contact.html" class="contact-chip contact-chip-primary" aria-label="Request a quote">
+          <i class="fa fa-file-alt" aria-hidden="true"></i>
+          Request a Quote
+        </a>
+      </div>
+
+      <!-- Social icons -->
+      <nav class="social-row" aria-label="LinguaWorld social media links">
+        <a href="#" class="social-icon" aria-label="Follow LinguaWorld on LinkedIn" title="LinkedIn">
+          <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+        </a>
+        <a href="#" class="social-icon" aria-label="Follow LinguaWorld on X (Twitter)" title="X / Twitter">
+          <i class="fab fa-x-twitter" aria-hidden="true"></i>
+        </a>
+        <a href="#" class="social-icon" aria-label="Follow LinguaWorld on Facebook" title="Facebook">
+          <i class="fab fa-facebook-f" aria-hidden="true"></i>
+        </a>
+        <a href="#" class="social-icon" aria-label="Follow LinguaWorld on Instagram" title="Instagram">
+          <i class="fab fa-instagram" aria-hidden="true"></i>
+        </a>
+      </nav>
+
+      <!-- Copyright -->
+      <p class="contact-strip-copy">
+        © 2026 LinguaWorld. All rights reserved. &nbsp;|&nbsp;
+        <a href="#">Privacy Policy</a> &nbsp;|&nbsp;
+        <a href="#">Terms of Service</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Back to top -->
+  <div class="back-to-top" title="Back to top" aria-label="Back to top" role="button" tabindex="0">
+    <i class="fa fa-arrow-up" aria-hidden="true"></i>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+
+  <script>
+    /* ── Inline countdown fallback (runs if main.js does not cover this page) ── */
+    (function () {
+      const target = new Date('2027-03-01T00:00:00').getTime();
+      const elDays  = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMins  = document.getElementById('cd-mins');
+      const elSecs  = document.getElementById('cd-secs');
+
+      if (!elDays || !elHours || !elMins || !elSecs) return; // main.js already initialised
+
+      function pad(n, len) { return String(Math.max(0, n)).padStart(len, '0'); }
+
+      function tick () {
+        const now  = Date.now();
+        const diff = target - now;
+        if (diff <= 0) {
+          elDays.textContent  = '000';
+          elHours.textContent = '00';
+          elMins.textContent  = '00';
+          elSecs.textContent  = '00';
+          return;
+        }
+        elDays.textContent  = pad(Math.floor(diff / 86400000), 3);
+        elHours.textContent = pad(Math.floor((diff % 86400000) / 3600000), 2);
+        elMins.textContent  = pad(Math.floor((diff % 3600000)  / 60000), 2);
+        elSecs.textContent  = pad(Math.floor((diff % 60000)    / 1000), 2);
+      }
+
+      /* Only run if main.js hasn't populated values yet */
+      setTimeout(function () {
+        if (elDays.textContent === '000' || elDays.textContent === '') {
+          tick();
+          setInterval(tick, 1000);
+        }
+      }, 300);
+    })();
+
+    /* ── Notify form success toast ── */
+    function handleNotifySubmit(e) {
+      e.preventDefault();
+      const btn   = e.target.querySelector('.notify-btn');
+      const input = e.target.querySelector('.notify-input');
+      btn.innerHTML  = '<i class="fa fa-check me-1"></i> You\'re on the list!';
+      btn.style.background = 'linear-gradient(135deg,#059669,#10b981)';
+      btn.disabled   = true;
+      input.disabled = true;
+    }
+  </script>
+</body>
+</html>

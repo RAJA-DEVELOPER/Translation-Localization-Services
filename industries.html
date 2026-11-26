@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LinguaWorld delivers specialized translation and localization services across 7+ industries including Legal, Medical, Technology, Finance, Education, E-Commerce, and Travel.">
+  <title>Industries We Serve | LinguaWorld – Translation & Localization Services</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>try{document.documentElement.setAttribute("dir",localStorage.getItem("lw-dir")==="rtl"?"rtl":"ltr")}catch(e){}</script>
+  <!-- Bootstrap 5 -->
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link href="assets/vendor/fontawesome/css/all.min.css" rel="stylesheet">
+  <!-- Swiper -->
+  <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/pages.css" rel="stylesheet">
+
+  <style>
+    /* ── Industry Card ── */
+    .industry-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      height: 320px;
+      box-shadow: 0 4px 24px rgba(10,22,40,.12);
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+    .industry-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(10,22,40,.22); }
+    .industry-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .industry-card:hover img { transform: scale(1.07); }
+    .industry-card .card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,22,40,.92) 40%, rgba(10,22,40,.35) 100%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 28px 24px;
+      transition: background .35s ease;
+    }
+    .industry-card:hover .card-overlay {
+      background: linear-gradient(to top, rgba(13,148,136,.92) 30%, rgba(10,22,40,.55) 100%);
+    }
+    .industry-card .card-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center;
+      font-size: 20px; color: #fff; margin-bottom: 12px;
+      transition: background .35s ease;
+    }
+    .industry-card:hover .card-icon { background: rgba(255,255,255,.25); }
+    .industry-card h4 { color: #fff; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 1.15rem; margin-bottom: 6px; }
+    .industry-card .card-services {
+      color: rgba(255,255,255,.75); font-size: .82rem; line-height: 1.5;
+      max-height: 0; overflow: hidden;
+      transition: max-height .4s ease, opacity .4s ease;
+      opacity: 0;
+    }
+    .industry-card:hover .card-services { max-height: 80px; opacity: 1; }
+    .industry-card .card-specialists {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(20,184,166,.25); border: 1px solid rgba(20,184,166,.5);
+      color: #5eead4; font-size: .78rem; font-weight: 600;
+      padding: 4px 10px; border-radius: 20px; margin-top: 10px;
+    }
+
+    /* ── Wide card (7th) ── */
+    .industry-card.wide-card { height: 260px; }
+
+    /* ── Sector Spotlight ── */
+    .spotlight-section { padding: 100px 0; }
+    .spotlight-img {
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(10,22,40,.18);
+      position: relative;
+    }
+    .spotlight-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; display: block; }
+    .spotlight-img .img-badge {
+      position: absolute; bottom: 24px; left: 24px;
+      background: var(--teal, #0D9488); color: #fff; border-radius: 12px;
+      padding: 10px 18px; font-size: .85rem; font-weight: 600;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .checklist { list-style: none; padding: 0; margin: 0; }
+    .checklist li {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 0; border-bottom: 1px solid rgba(10,22,40,.07);
+      font-size: .95rem; color: var(--text-secondary, #475569);
+      font-weight: 500;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .checklist li i { color: #0D9488; font-size: 1rem; flex-shrink: 0; }
+
+    /* ── Medical Specialization List ── */
+    .spec-list { list-style: none; padding: 0; margin: 0 0 32px; }
+    .spec-list li {
+      display: flex; align-items: center; gap: 14px;
+      padding: 12px 0; border-bottom: 1px solid rgba(10,22,40,.07);
+      font-size: .95rem; color: var(--text-secondary, #475569); font-weight: 500;
+    }
+    .spec-list li:last-child { border-bottom: none; }
+    .spec-list li .spec-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: #0D9488; flex-shrink: 0;
+    }
+    .stat-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1.5px solid rgba(13,148,136,.3); border-radius: 50px;
+      padding: 10px 20px; background: rgba(13,148,136,.07);
+      font-weight: 700; font-size: .9rem; color: #0D9488; margin: 6px 6px 6px 0;
+    }
+    .stat-badge i { font-size: 1rem; }
+
+    /* ── Industries Table ── */
+    .industries-table-section {
+      background: var(--navy, #0A1628); padding: 100px 0;
+    }
+    .industries-table-section .section-label { color: #14B8A6 !important; }
+    .industries-table-section .section-title { color: #fff !important; }
+    .table-industries {
+      width: 100%; border-collapse: separate; border-spacing: 0;
+      border-radius: 16px; overflow: hidden;
+    }
+    .table-industries thead tr { background: rgba(37,99,235,.25); }
+    .table-industries thead th {
+      color: #94a3b8; font-size: .78rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .08em; padding: 16px 20px; white-space: nowrap;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .table-industries tbody tr {
+      transition: background .2s ease;
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+    .table-industries tbody tr:last-child { border-bottom: none; }
+    .table-industries tbody tr:hover { background: rgba(37,99,235,.12); }
+    .table-industries tbody td {
+      padding: 18px 20px; font-size: .88rem; color: rgba(255,255,255,.75);
+      vertical-align: middle;
+    }
+    .table-industries tbody td:first-child { color: #fff; font-weight: 600; }
+    .table-industries tbody { background: rgba(255,255,255,.03); }
+    .table-wrap { border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,.08); }
+    .cert-badge {
+      display: inline-block; background: rgba(20,184,166,.15);
+      border: 1px solid rgba(20,184,166,.35); color: #5eead4;
+      border-radius: 20px; font-size: .72rem; font-weight: 600;
+      padding: 3px 10px; margin: 2px 2px 2px 0;
+    }
+    .price-range { color: #34d399; font-weight: 600; }
+
+    /* ── CTA Section ── */
+    .cta-industries-section { padding: 100px 0; }
+    .cta-form-wrap {
+      background: #fff; border-radius: 20px;
+      box-shadow: 0 8px 40px rgba(10,22,40,.1);
+      padding: 40px 36px;
+    }
+    .cta-form-wrap label { font-size: .85rem; font-weight: 600; color: var(--navy,#0A1628); margin-bottom: 6px; display: block; }
+    .cta-form-wrap .form-control, .cta-form-wrap .form-select {
+      border: 1.5px solid #e2e8f0; border-radius: 10px;
+      font-size: .9rem; padding: 11px 16px; color: var(--navy,#0A1628);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .cta-form-wrap .form-control:focus, .cta-form-wrap .form-select:focus {
+      border-color: #0D9488; box-shadow: 0 0 0 3px rgba(13,148,136,.12); outline: none;
+    }
+    .case-study-card {
+      background: #fff; border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(10,22,40,.08);
+      padding: 24px 24px 20px; border: 1px solid #e2e8f0;
+      transition: transform .3s ease, box-shadow .3s ease;
+      margin-bottom: 20px;
+    }
+    .case-study-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(10,22,40,.14); }
+    .case-study-card:last-child { margin-bottom: 0; }
+    .case-icon {
+      width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .case-icon.teal { background: rgba(13,148,136,.12); color: #0D9488; }
+    .case-icon.blue { background: rgba(37,99,235,.12); color: #2563EB; }
+    .case-icon.navy { background: rgba(10,22,40,.08); color: #0A1628; }
+    .case-study-card h6 { font-family: 'Manrope',sans-serif; font-weight: 700; font-size: .95rem; color: var(--navy,#0A1628); margin-bottom: 4px; }
+    .case-study-card .client-tag { font-size: .75rem; font-weight: 600; color: #0D9488; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; display: block; }
+    .case-study-card p { font-size: .85rem; color: #64748b; margin: 0 0 12px; line-height: 1.6; }
+    .case-result { font-size: .78rem; font-weight: 700; color: #0D9488; display: flex; align-items: center; gap: 6px; }
+
+    /* ── Page Hero ── */
+    .page-hero { padding: 160px 0 80px; background: linear-gradient(135deg, rgba(10,22,40,.94) 0%, rgba(15,45,107,.9) 60%, rgba(13,148,136,.88) 100%), url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&auto=format&fit=crop') center/cover no-repeat; position: relative; overflow: hidden; }
+    .page-hero::before { content:''; position:absolute; inset:0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+    .page-hero .breadcrumb-item a { color: rgba(255,255,255,.65); text-decoration:none; font-size:.88rem; }
+    .page-hero .breadcrumb-item a:hover { color: #14B8A6; }
+    .page-hero .breadcrumb-item.active { color: #14B8A6; font-size:.88rem; }
+    .page-hero .breadcrumb-item + .breadcrumb-item::before { color: rgba(255,255,255,.4); }
+    .page-hero h1 { font-family:'Manrope',sans-serif; font-weight:800; font-size:clamp(2.2rem,5vw,3.4rem); color:#fff; }
+    .page-hero .hero-sub { color: rgba(255,255,255,.7); font-size:1.1rem; max-width:560px; }
+    .page-hero .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+      border-radius: 50px; padding: 8px 18px; font-size: .82rem; color: #fff;
+      margin-bottom: 24px; backdrop-filter: blur(6px);
+    }
+    .page-hero .hero-pill span { background: #14B8A6; border-radius: 50px; padding: 2px 10px; font-weight: 700; }
+
+    /* Section styles */
+    .industries-overview { padding: 100px 0; }
+    .section-label { font-family:'Manrope',sans-serif; font-weight:700; font-size:.78rem; text-transform:uppercase; letter-spacing:.12em; color:#0D9488; margin-bottom:12px; display:block; }
+    .section-title { font-family:'Manrope',sans-serif; font-weight:800; font-size:clamp(1.7rem,3.5vw,2.6rem); color: var(--navy,#0A1628); line-height:1.2; }
+    .section-desc { color: var(--text-secondary,#475569); font-size:1.02rem; max-width:600px; }
+
+    .medical-spotlight { background: #F8FAFC; padding: 100px 0; }
+    .med-img-wrap { border-radius: 20px; overflow: hidden; box-shadow: 0 20px 60px rgba(10,22,40,.15); }
+    .med-img-wrap img { width:100%; height:100%; object-fit:cover; border-radius:20px; display:block; }
+
+    /* Responsive table scroll */
+    .table-responsive-industries { overflow-x: auto; }
+
+    @media (max-width: 768px) {
+      .industry-card { height: 260px; }
+      .industry-card.wide-card { height: 220px; }
+      .spotlight-section { padding: 60px 0; }
+      .industries-overview { padding: 60px 0; }
+      .industries-table-section { padding: 60px 0; }
+      .cta-industries-section { padding: 60px 0; }
+      .medical-spotlight { padding: 60px 0; }
+      .cta-form-wrap { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     GLOBAL NAVBAR
+============================================================ -->
+<nav class="navbar-custom d-flex align-items-center px-3">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a href="index.html" class="navbar-brand-logo text-decoration-none">
+      <div class="brand-icon">L</div>
+      <span class="brand-name">Lingua<span>World</span></span>
+    </a>
+    <div class="d-none d-lg-flex align-items-center gap-1">
+      <a class="nav-link-custom" href="index.html">Home</a>
+      <a class="nav-link-custom" href="home2.html">Home 2</a>
+      <a class="nav-link-custom" href="about.html">About</a>
+      <a class="nav-link-custom" href="services.html">Service</a>
+      <a class="nav-link-custom" href="blog.html">Blog</a>
+      <a class="nav-link-custom" href="contact.html">Contact</a>
+    </div>
+    <div class="d-none d-lg-flex align-items-center gap-3">
+      <div class="theme-toggle" role="button" title="Toggle Dark Mode"></div>
+      <button type="button" class="rtl-toggle" aria-label="Switch to RTL" title="Switch to RTL"><span class="rtl-label">RTL</span></button>
+      <a href="contact.html" class="btn-teal-custom" style="font-size:13px;padding:10px 24px;">Get a Quote</a>
+    </div>
+    <button class="navbar-toggler-custom d-lg-none" data-bs-toggle="collapse" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-expanded="false" aria-label="Toggle navigation">
+      <i class="fa fa-bars"></i>
+    </button>
+  </div>
+</nav>
+<div class="collapse d-lg-none" id="mobileNav" style="background:var(--navy);padding:16px 24px 24px;position:fixed;top:80px;left:0;right:0;z-index:999;">
+  <a class="nav-link-custom d-block py-2" href="index.html">Home</a>
+  <a class="nav-link-custom d-block py-2" href="home2.html">Home 2</a>
+  <a class="nav-link-custom d-block py-2" href="about.html">About</a>
+  <a class="nav-link-custom d-block py-2" href="services.html">Service</a>
+  <a class="nav-link-custom d-block py-2" href="blog.html">Blog</a>
+  <a class="nav-link-custom d-block py-2" href="contact.html">Contact</a>
+  <button type="button" class="rtl-toggle me-2" aria-label="Switch to RTL" title="Switch to RTL"><span class="rtl-label">RTL</span></button>
+  <a href="contact.html" class="btn-teal-custom mt-3 d-inline-block">Get a Quote</a>
+</div>
+
+<div class="page-content">
+
+  <!-- ══════════════════════════════════════════════════════
+       SECTION 1 — PAGE HERO
+  ══════════════════════════════════════════════════════ -->
+  <section class="page-hero" aria-label="Industries Page Hero">
+    <div class="container position-relative">
+      <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html"><i class="fa fa-home me-1"></i>Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Industries</li>
+        </ol>
+      </nav>
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <div class="hero-pill mb-3">
+            <i class="fa fa-briefcase"></i>
+            <span>7 Industries</span>
+            Covered by Expert Linguists
+          </div>
+          <h1 class="mb-4">Industries<br>We <span style="color:#14B8A6;">Serve</span></h1>
+          <p class="hero-sub mb-5">Specialized translation expertise tailored for every professional sector. From courtrooms to clinical trials, we bring domain-specific knowledge and linguistic excellence to every project.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#industry-overview" class="btn-teal-custom" style="padding:14px 32px;font-size:.95rem;" aria-label="Explore all industries">
+              <i class="fa fa-layer-group me-2"></i>Explore Industries
+            </a>
+            <a href="contact.html" class="btn-outline-custom" style="padding:13px 28px;font-size:.95rem;" aria-label="Request specialist consultation">
+              <i class="fa fa-comments me-2"></i>Talk to a Specialist
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="row g-3">
+            <div class="col-6">
+              <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:24px 20px;text-align:center;backdrop-filter:blur(8px);">
+                <div style="font-family:'Manrope',sans-serif;font-size:2.4rem;font-weight:800;color:#14B8A6;">315+</div>
+                <div style="color:rgba(255,255,255,.65);font-size:.85rem;margin-top:4px;">Domain Specialists</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:24px 20px;text-align:center;backdrop-filter:blur(8px);">
+                <div style="font-family:'Manrope',sans-serif;font-size:2.4rem;font-weight:800;color:#14B8A6;">100+</div>
+                <div style="color:rgba(255,255,255,.65);font-size:.85rem;margin-top:4px;">Languages Covered</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:24px 20px;text-align:center;backdrop-filter:blur(8px);">
+                <div style="font-family:'Manrope',sans-serif;font-size:2.4rem;font-weight:800;color:#14B8A6;">50K+</div>
+                <div style="color:rgba(255,255,255,.65);font-size:.85rem;margin-top:4px;">Projects Delivered</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:24px 20px;text-align:center;backdrop-filter:blur(8px);">
+                <div style="font-family:'Manrope',sans-serif;font-size:2.4rem;font-weight:800;color:#14B8A6;">99.4%</div>
+                <div style="color:rgba(255,255,255,.65);font-size:.85rem;margin-top:4px;">Client Satisfaction</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       SECTION 2 — INDUSTRY OVERVIEW GRID
+  ══════════════════════════════════════════════════════ -->
+  <section class="industries-overview" id="industry-overview" aria-labelledby="overview-heading">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-label">Our Expertise</span>
+        <h2 class="section-title" id="overview-heading">Domain Knowledge That Makes<br class="d-none d-md-block"> the Difference</h2>
+        <p class="section-desc mx-auto mt-3">Our translators aren't just bilingual — they're industry-trained professionals who understand the terminology, regulations, and nuances of your field.</p>
+      </div>
+
+      <!-- First 6 cards: 2 rows of 3 -->
+      <div class="row g-4 mb-4">
+
+        <!-- 1. Legal & Law -->
+        <div class="col-lg-4 col-md-6">
+          <article class="industry-card" aria-label="Legal & Law translation services">
+            <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&auto=format&fit=crop" alt="Legal gavel and documents representing legal translation services" loading="lazy">
+            <div class="card-overlay">
+              <div class="card-icon"><i class="fa fa-scale-balanced"></i></div>
+              <h4>Legal &amp; Law</h4>
+              <div class="card-services">Court documents, contracts, patents, NDAs, depositions &amp; sworn legal filings handled with absolute precision.</div>
+              <div class="card-specialists"><i class="fa fa-user-tie"></i> 45 Specialist Linguists</div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 2. Medical & Healthcare -->
+        <div class="col-lg-4 col-md-6">
+          <article class="industry-card" aria-label="Medical & Healthcare translation services">
+            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&auto=format&fit=crop" alt="Medical professional reviewing healthcare documents" loading="lazy">
+            <div class="card-overlay">
+              <div class="card-icon"><i class="fa fa-stethoscope"></i></div>
+              <h4>Medical &amp; Healthcare</h4>
+              <div class="card-services">Clinical trials, patient records, medical device manuals, pharmaceutical labels &amp; regulatory submissions.</div>
+              <div class="card-specialists"><i class="fa fa-user-doctor"></i> 60 Specialist Linguists</div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 3. Technology & IT -->
+        <div class="col-lg-4 col-md-6">
+          <article class="industry-card" aria-label="Technology & IT translation services">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&auto=format&fit=crop" alt="Circuit board representing technology and IT translation" loading="lazy">
+            <div class="card-overlay">
+              <div class="card-icon"><i class="fa fa-microchip"></i></div>
+              <h4>Technology &amp; IT</h4>
+              <div class="card-services">Software UI localization, technical documentation, API guides, hardware manuals &amp; patent filings.</div>
+              <div class="card-specialists"><i class="fa fa-laptop-code"></i> 55 Specialist Linguists</div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 4. Finance & Banking -->
+        <div class="col-lg-4 col-md-6">
+          <article class="industry-card" aria-label="Finance & Banking translation services">
+            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&auto=format&fit=crop" alt="Financial charts and trading screen for finance translation" loading="lazy">
+            <div class="card-overlay">
+              <div class="card-icon"><i class="fa fa-chart-line"></i></div>
+              <h4>Finance &amp; Banking</h4>
+              <div class="card-services">Annual reports, compliance documentation, SEC filings, investment prospectuses &amp; audit reports.</div>
+              <div class="card-specialists"><i class="fa fa-coins"></i> 40 Specialist Linguists</div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 5. Education & eLearning -->
+        <div class="col-lg-4 col-md-6">
+          <article class="industry-card" aria-label="Education & eLearning translation services">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&auto=format&fit=crop" alt="Student studying representing education translation services" loading="lazy">
+            <div class="card-overlay">
+              <div class="card-icon"><i class="fa fa-graduation-cap"></i></div>
+              <h4>Education &amp; eLearning</h4>
+              <div class="card-services">Curriculum materials, eLearning modules, academic certificates, textbooks &amp; assessment tools.</div>
+              <div class="card-specialists"><i class="fa fa-book-open"></i> 35 Specialist Linguists</div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 6. E-Commerce & Retail -->
+        <div class="col-lg-4 col-md-6">
+          <article class="industry-card" aria-label="E-Commerce & Retail translation services">
+            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&auto=format&fit=crop" alt="Online shopping and retail environment for e-commerce translation" loading="lazy">
+            <div class="card-overlay">
+              <div class="card-icon"><i class="fa fa-cart-shopping"></i></div>
+              <h4>E-Commerce &amp; Retail</h4>
+              <div class="card-services">Product listings, customer reviews, marketing campaigns, checkout flows &amp; returns policies.</div>
+              <div class="card-specialists"><i class="fa fa-store"></i> 48 Specialist Linguists</div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 7th card: wide layout col-lg-8 + info col-lg-4 -->
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-8">
+          <article class="industry-card wide-card w-100 h-100" aria-label="Travel & Hospitality translation services">
+            <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=600&auto=format&fit=crop" alt="Luxury hotel and travel destination representing hospitality translation" loading="lazy">
+            <div class="card-overlay">
+              <div class="card-icon"><i class="fa fa-plane-departure"></i></div>
+              <h4>Travel &amp; Hospitality</h4>
+              <div class="card-services">Hotel &amp; resort content, guided tour scripts, online booking platforms, restaurant menus, travel brochures &amp; visa documentation — all localized for global guest experiences.</div>
+              <div class="card-specialists"><i class="fa fa-hotel"></i> 32 Specialist Linguists</div>
+            </div>
+          </article>
+        </div>
+        <div class="col-lg-4">
+          <div style="background:linear-gradient(135deg,#0A1628,#1E3A8A);border-radius:16px;padding:36px 28px;height:100%;display:flex;flex-direction:column;justify-content:center;">
+            <span style="font-family:'Manrope',sans-serif;font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:#14B8A6;margin-bottom:14px;display:block;">Why Domain Experts?</span>
+            <h3 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1.3rem;color:#fff;margin-bottom:18px;">Specialized knowledge you can trust</h3>
+            <p style="color:rgba(255,255,255,.65);font-size:.88rem;line-height:1.7;margin-bottom:24px;">Generic translation leads to critical errors in specialized fields. Our sector-trained linguists ensure terminology accuracy, compliance readiness, and contextually appropriate language — every time.</p>
+            <ul style="list-style:none;padding:0;margin:0 0 28px;">
+              <li style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.75);font-size:.88rem;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);">
+                <i class="fa fa-circle-check" style="color:#14B8A6;"></i> Industry-certified linguists
+              </li>
+              <li style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.75);font-size:.88rem;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);">
+                <i class="fa fa-circle-check" style="color:#14B8A6;"></i> Subject-matter glossaries
+              </li>
+              <li style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.75);font-size:.88rem;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);">
+                <i class="fa fa-circle-check" style="color:#14B8A6;"></i> Regulatory compliance review
+              </li>
+              <li style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.75);font-size:.88rem;padding:8px 0;">
+                <i class="fa fa-circle-check" style="color:#14B8A6;"></i> Sector-specific QA process
+              </li>
+            </ul>
+            <a href="contact.html" class="btn-teal-custom" style="font-size:.88rem;padding:12px 24px;text-align:center;" aria-label="Get a free consultation">
+              <i class="fa fa-arrow-right me-2"></i>Get a Free Consultation
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       SECTION 3 — LEGAL SECTOR SPOTLIGHT
+  ══════════════════════════════════════════════════════ -->
+  <section class="spotlight-section" style="background:#F8FAFC;" aria-labelledby="legal-heading">
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <!-- Left: Image -->
+        <div class="col-lg-6">
+          <div class="spotlight-img" style="height:520px;">
+            <img src="https://images.unsplash.com/photo-1575505586569-646b2ca898fc?w=800&auto=format&fit=crop" alt="Lawyer reviewing legal documents for translation" loading="lazy" style="height:520px;">
+            <div class="img-badge">
+              <i class="fa fa-shield-halved"></i> ISO 17100 Certified Legal Translation
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Content -->
+        <div class="col-lg-6">
+          <span class="section-label">Sector Deep Dive</span>
+          <h2 class="section-title mb-4" id="legal-heading">Legal Translation:<br>Precision Is Not Optional</h2>
+
+          <p style="color:#475569;font-size:.97rem;line-height:1.8;margin-bottom:18px;">
+            In the legal world, a single mistranslated clause can invalidate a contract, misrepresent testimony, or jeopardize an entire case. LinguaWorld's legal translation team consists exclusively of linguists with formal legal education or substantial law firm experience — professionals who understand the difference between a warranty and an indemnity, or how <em>force majeure</em> clauses operate across jurisdictions.
+          </p>
+          <p style="color:#475569;font-size:.97rem;line-height:1.8;margin-bottom:18px;">
+            Our process begins with client intake to establish jurisdiction context, proceeds through translation by a primary specialist, and culminates in a full legal review by a qualified secondary linguist. All documents are handled under strict confidentiality agreements, with chain-of-custody tracking for sensitive materials.
+          </p>
+          <p style="color:#475569;font-size:.97rem;line-height:1.8;margin-bottom:32px;">
+            Whether you require notarized translations for immigration purposes, certified court transcripts for international litigation, or precise multilingual patent filings — our team delivers with the authority and accuracy that legal proceedings demand.
+          </p>
+
+          <ul class="checklist" aria-label="Legal translation capabilities">
+            <li><i class="fa fa-circle-check"></i> Sworn &amp; notarized translations accepted in 40+ countries</li>
+            <li><i class="fa fa-circle-check"></i> Court-certified linguists with active bar association affiliations</li>
+            <li><i class="fa fa-circle-check"></i> Attorney-client privilege preserved — full NDA on every project</li>
+            <li><i class="fa fa-circle-check"></i> Jurisdiction-specific terminology databases for 85 legal systems</li>
+            <li><i class="fa fa-circle-check"></i> 24/7 urgent response for time-sensitive litigation needs</li>
+            <li><i class="fa fa-circle-check"></i> Multi-jurisdiction M&amp;A, arbitration &amp; cross-border deal support</li>
+          </ul>
+
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="service-details.html" class="btn-teal-custom" style="font-size:.88rem;padding:12px 24px;" aria-label="Learn more about legal translation">
+              <i class="fa fa-info-circle me-2"></i>Legal Services Detail
+            </a>
+            <a href="contact.html" class="btn-outline-custom" style="font-size:.88rem;padding:11px 22px;" aria-label="Request legal translation quote">
+              <i class="fa fa-file-contract me-2"></i>Request a Quote
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       SECTION 4 — MEDICAL SECTOR SPOTLIGHT
+  ══════════════════════════════════════════════════════ -->
+  <section class="medical-spotlight" aria-labelledby="medical-heading">
+    <div class="container">
+      <div class="row align-items-center g-5 flex-lg-row-reverse">
+
+        <!-- Right: Image (visually on the right, flex-reversed) -->
+        <div class="col-lg-6">
+          <div class="med-img-wrap" style="height:540px;position:relative;">
+            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&auto=format&fit=crop" alt="Medical team collaborating with documents for healthcare translation" loading="lazy" style="height:540px;width:100%;object-fit:cover;border-radius:20px;">
+            <!-- floating accent card -->
+            <div style="position:absolute;top:28px;right:28px;background:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 8px 32px rgba(10,22,40,.15);max-width:200px;">
+              <div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1.8rem;color:#0D9488;">60+</div>
+              <div style="font-size:.82rem;color:#475569;font-weight:600;">Medical Linguists<br>Worldwide</div>
+            </div>
+            <div style="position:absolute;bottom:28px;left:28px;background:#0A1628;border-radius:14px;padding:16px 20px;box-shadow:0 8px 32px rgba(10,22,40,.25);">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <i class="fa fa-shield-virus" style="color:#14B8A6;font-size:1.3rem;"></i>
+                <div>
+                  <div style="font-size:.78rem;font-weight:700;color:#fff;">HIPAA Aware</div>
+                  <div style="font-size:.72rem;color:rgba(255,255,255,.55);">Patient Data Protected</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Left: Content -->
+        <div class="col-lg-6">
+          <span class="section-label">Healthcare</span>
+          <h2 class="section-title mb-4" id="medical-heading">Medical Accuracy.<br>Every Word Counts.</h2>
+          <p style="color:#475569;font-size:.97rem;line-height:1.8;margin-bottom:28px;">In healthcare, translation errors aren't just costly — they can be life-threatening. Our medical linguists hold advanced degrees in life sciences, pharmacology, or clinical medicine, and are trained on the latest WHO terminology standards and regulatory submission requirements across the FDA, EMA, and PMDA.</p>
+
+          <!-- Specializations -->
+          <ul class="spec-list" aria-label="Medical translation specializations">
+            <li><div class="spec-dot"></div><strong>Pharmacology &amp; Drug Labels</strong> — Formulary documents, prescribing information &amp; package inserts</li>
+            <li><div class="spec-dot"></div><strong>Clinical Research &amp; Trials</strong> — ICFs, protocols, CRFs, investigator brochures &amp; IRB submissions</li>
+            <li><div class="spec-dot"></div><strong>Medical Devices</strong> — IFUs, CE marking documents, 510(k) submissions &amp; service manuals</li>
+            <li><div class="spec-dot"></div><strong>Patient Communication</strong> — Discharge summaries, consent forms &amp; multilingual patient portals</li>
+            <li><div class="spec-dot"></div><strong>Regulatory Submissions</strong> — EMA, FDA &amp; PMDA dossiers, CTD modules &amp; MAA documents</li>
+          </ul>
+
+          <!-- Stat Badges -->
+          <div class="mb-4">
+            <div class="stat-badge" role="note" aria-label="60 or more medical linguists available">
+              <i class="fa fa-user-doctor"></i> 60+ Medical Linguists
+            </div>
+            <div class="stat-badge" role="note" aria-label="HIPAA Aware processes">
+              <i class="fa fa-lock"></i> HIPAA Aware
+            </div>
+            <div class="stat-badge" role="note" aria-label="24-hour turnaround available">
+              <i class="fa fa-clock"></i> 24-hr Turnaround
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-3 mt-2">
+            <a href="service-details.html" class="btn-teal-custom" style="font-size:.88rem;padding:12px 24px;" aria-label="Explore medical translation services">
+              <i class="fa fa-stethoscope me-2"></i>Medical Services
+            </a>
+            <a href="contact.html" class="btn-outline-custom" style="font-size:.88rem;padding:11px 22px;" aria-label="Request medical translation consultation">
+              <i class="fa fa-phone me-2"></i>Speak to an Expert
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       SECTION 5 — INDUSTRIES COMPARISON TABLE
+  ══════════════════════════════════════════════════════ -->
+  <section class="industries-table-section" aria-labelledby="table-heading">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-label">By The Numbers</span>
+        <h2 class="section-title" id="table-heading" style="color:#fff;">Industry Coverage at a Glance</h2>
+        <p style="color:rgba(255,255,255,.55);font-size:1rem;max-width:580px;margin:16px auto 0;">A side-by-side breakdown of our coverage, specialist capacity, turnaround capabilities, and certifications across every sector we serve.</p>
+      </div>
+
+      <div class="table-responsive-industries">
+        <div class="table-wrap">
+          <table class="table-industries" role="table" aria-label="Industry coverage comparison table">
+            <thead>
+              <tr role="row">
+                <th scope="col"><i class="fa fa-industry me-2 opacity-50"></i>Industry</th>
+                <th scope="col"><i class="fa fa-language me-2 opacity-50"></i>Languages Covered</th>
+                <th scope="col"><i class="fa fa-users me-2 opacity-50"></i>Specialist Linguists</th>
+                <th scope="col"><i class="fa fa-clock me-2 opacity-50"></i>Avg. Turnaround</th>
+                <th scope="col"><i class="fa fa-certificate me-2 opacity-50"></i>Certifications</th>
+                <th scope="col"><i class="fa fa-dollar-sign me-2 opacity-50"></i>Price Range</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr role="row">
+                <td><i class="fa fa-scale-balanced me-2" style="color:#14B8A6;"></i>Legal &amp; Law</td>
+                <td>85 languages</td>
+                <td>45 linguists</td>
+                <td>24–48 hours</td>
+                <td>
+                  <span class="cert-badge">ISO 17100</span>
+                  <span class="cert-badge">ATA</span>
+                  <span class="cert-badge">Sworn</span>
+                </td>
+                <td class="price-range">$0.18–$0.28/word</td>
+              </tr>
+              <tr role="row">
+                <td><i class="fa fa-stethoscope me-2" style="color:#14B8A6;"></i>Medical &amp; Healthcare</td>
+                <td>72 languages</td>
+                <td>60 linguists</td>
+                <td>12–36 hours</td>
+                <td>
+                  <span class="cert-badge">ISO 13485</span>
+                  <span class="cert-badge">HIPAA</span>
+                  <span class="cert-badge">GCP</span>
+                </td>
+                <td class="price-range">$0.20–$0.32/word</td>
+              </tr>
+              <tr role="row">
+                <td><i class="fa fa-microchip me-2" style="color:#14B8A6;"></i>Technology &amp; IT</td>
+                <td>95 languages</td>
+                <td>55 linguists</td>
+                <td>24–72 hours</td>
+                <td>
+                  <span class="cert-badge">ISO 9001</span>
+                  <span class="cert-badge">SDL</span>
+                  <span class="cert-badge">Trados</span>
+                </td>
+                <td class="price-range">$0.14–$0.22/word</td>
+              </tr>
+              <tr role="row">
+                <td><i class="fa fa-chart-line me-2" style="color:#14B8A6;"></i>Finance &amp; Banking</td>
+                <td>68 languages</td>
+                <td>40 linguists</td>
+                <td>24–48 hours</td>
+                <td>
+                  <span class="cert-badge">ISO 17100</span>
+                  <span class="cert-badge">SEC</span>
+                  <span class="cert-badge">CFA</span>
+                </td>
+                <td class="price-range">$0.19–$0.30/word</td>
+              </tr>
+              <tr role="row">
+                <td><i class="fa fa-graduation-cap me-2" style="color:#14B8A6;"></i>Education &amp; eLearning</td>
+                <td>80 languages</td>
+                <td>35 linguists</td>
+                <td>48–96 hours</td>
+                <td>
+                  <span class="cert-badge">ISO 9001</span>
+                  <span class="cert-badge">SCORM</span>
+                </td>
+                <td class="price-range">$0.12–$0.19/word</td>
+              </tr>
+              <tr role="row">
+                <td><i class="fa fa-cart-shopping me-2" style="color:#14B8A6;"></i>E-Commerce &amp; Retail</td>
+                <td>100 languages</td>
+                <td>48 linguists</td>
+                <td>12–48 hours</td>
+                <td>
+                  <span class="cert-badge">ISO 9001</span>
+                  <span class="cert-badge">GDPR</span>
+                </td>
+                <td class="price-range">$0.11–$0.18/word</td>
+              </tr>
+              <tr role="row">
+                <td><i class="fa fa-plane-departure me-2" style="color:#14B8A6;"></i>Travel &amp; Hospitality</td>
+                <td>90 languages</td>
+                <td>32 linguists</td>
+                <td>24–72 hours</td>
+                <td>
+                  <span class="cert-badge">ISO 17100</span>
+                  <span class="cert-badge">IATA</span>
+                </td>
+                <td class="price-range">$0.12–$0.20/word</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p style="color:rgba(255,255,255,.35);font-size:.78rem;text-align:center;margin-top:20px;">
+        <i class="fa fa-info-circle me-1"></i> Pricing is indicative and varies by language pair, complexity, and urgency. <a href="contact.html" style="color:#14B8A6;text-decoration:none;">Contact us</a> for a precise project quote.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       SECTION 6 — CTA + INDUSTRY REQUEST
+  ══════════════════════════════════════════════════════ -->
+  <section class="cta-industries-section" aria-labelledby="cta-heading">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-label">Get Started</span>
+        <h2 class="section-title" id="cta-heading">Ready to Translate for Your Industry?</h2>
+        <p class="section-desc mx-auto mt-3">Connect with the right specialist and get a tailored translation strategy for your sector — no generic solutions, only expert-led localization.</p>
+      </div>
+
+      <div class="row g-5 align-items-start">
+
+        <!-- Left: Form -->
+        <div class="col-lg-6">
+          <div class="cta-form-wrap">
+            <h3 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1.35rem;color:#0A1628;margin-bottom:6px;">Is Your Industry Listed?</h3>
+            <p style="color:#64748b;font-size:.9rem;margin-bottom:28px;">Tell us your industry and we'll connect you with the right specialist translator. We cover dozens of niche sectors beyond our primary seven — from aerospace to veterinary medicine.</p>
+
+            <form action="contact.html" method="get" novalidate aria-label="Industry specialist request form">
+              <div class="mb-4">
+                <label for="companyName">Company / Organization Name</label>
+                <input type="text" class="form-control" id="companyName" name="company" placeholder="e.g. Acme Corporation" autocomplete="organization" required aria-required="true">
+              </div>
+              <div class="mb-4">
+                <label for="industrySector">Industry / Sector</label>
+                <select class="form-select" id="industrySector" name="industry" required aria-required="true">
+                  <option value="" disabled selected>Select your industry…</option>
+                  <option value="legal">Legal &amp; Law</option>
+                  <option value="medical">Medical &amp; Healthcare</option>
+                  <option value="technology">Technology &amp; IT</option>
+                  <option value="finance">Finance &amp; Banking</option>
+                  <option value="education">Education &amp; eLearning</option>
+                  <option value="ecommerce">E-Commerce &amp; Retail</option>
+                  <option value="travel">Travel &amp; Hospitality</option>
+                  <option value="government">Government &amp; Public Sector</option>
+                  <option value="aerospace">Aerospace &amp; Defense</option>
+                  <option value="energy">Energy &amp; Environment</option>
+                  <option value="automotive">Automotive &amp; Engineering</option>
+                  <option value="other">Other / Not Listed</option>
+                </select>
+              </div>
+              <div class="row g-3 mb-4">
+                <div class="col-6">
+                  <label for="sourceLang">Source Language</label>
+                  <select class="form-select" id="sourceLang" name="source_language" required aria-required="true">
+                    <option value="" disabled selected>Source…</option>
+                    <option value="en">English</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                    <option value="es">Spanish</option>
+                    <option value="zh">Chinese (Mandarin)</option>
+                    <option value="ar">Arabic</option>
+                    <option value="ja">Japanese</option>
+                    <option value="pt">Portuguese</option>
+                    <option value="ru">Russian</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label for="targetLang">Target Language</label>
+                  <select class="form-select" id="targetLang" name="target_language" required aria-required="true">
+                    <option value="" disabled selected>Target…</option>
+                    <option value="en">English</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                    <option value="es">Spanish</option>
+                    <option value="zh">Chinese (Mandarin)</option>
+                    <option value="ar">Arabic</option>
+                    <option value="ja">Japanese</option>
+                    <option value="pt">Portuguese</option>
+                    <option value="ru">Russian</option>
+                    <option value="multiple">Multiple Languages</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-4">
+                <label for="projectDetails">Brief Project Description <span style="font-weight:400;color:#94a3b8;">(optional)</span></label>
+                <textarea class="form-control" id="projectDetails" name="project_details" rows="3" placeholder="e.g. 200-page clinical trial protocol, needs certification for EMA submission…" style="border:1.5px solid #e2e8f0;border-radius:10px;font-size:.9rem;padding:12px 16px;resize:vertical;" aria-label="Optional project description"></textarea>
+              </div>
+              <button type="submit" class="btn-teal-custom w-100" style="font-size:.95rem;padding:14px 24px;text-align:center;border:none;cursor:pointer;" aria-label="Submit industry specialist request">
+                <i class="fa fa-comments me-2"></i>Talk to a Specialist
+              </button>
+              <p style="font-size:.77rem;color:#94a3b8;text-align:center;margin-top:12px;"><i class="fa fa-lock me-1"></i>Your information is confidential and never shared with third parties.</p>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right: Case Studies -->
+        <div class="col-lg-6">
+          <span class="section-label d-block mb-3" style="padding-left:4px;">Client Success Stories</span>
+          <h3 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1.3rem;color:#0A1628;margin-bottom:24px;padding-left:4px;">Real Projects. Real Results.</h3>
+
+          <!-- Case Study 1 -->
+          <article class="case-study-card" aria-label="GlobalTech Inc case study">
+            <div class="d-flex align-items-start gap-3 mb-3">
+              <div class="case-icon teal"><i class="fa fa-microchip"></i></div>
+              <div>
+                <h6>GlobalTech Inc.</h6>
+                <span class="client-tag"><i class="fa fa-tag me-1"></i>Technology &amp; IT</span>
+              </div>
+            </div>
+            <p>GlobalTech engaged LinguaWorld to localize their enterprise SaaS platform — including UI strings, help documentation, onboarding flows, and API guides — into 8 target languages simultaneously. The project involved 240,000 words, delivered across four sprint releases over six weeks, using our proprietary TM integration with the client's CI/CD pipeline.</p>
+            <div class="d-flex flex-wrap gap-4">
+              <div class="case-result"><i class="fa fa-chart-line"></i> 20% increase in international user adoption post-launch</div>
+            </div>
+            <div class="d-flex gap-2 mt-3 flex-wrap">
+              <span style="background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;border-radius:20px;font-size:.72rem;font-weight:700;padding:3px 10px;">8 Languages</span>
+              <span style="background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:20px;font-size:.72rem;font-weight:700;padding:3px 10px;">240K Words</span>
+              <span style="background:#fdf4ff;color:#7e22ce;border:1px solid #e9d5ff;border-radius:20px;font-size:.72rem;font-weight:700;padding:3px 10px;">6 Weeks</span>
+            </div>
+          </article>
+
+          <!-- Case Study 2 -->
+          <article class="case-study-card" aria-label="MedCure Pharma case study">
+            <div class="d-flex align-items-start gap-3 mb-3">
+              <div class="case-icon blue"><i class="fa fa-flask"></i></div>
+              <div>
+                <h6>MedCure Pharma</h6>
+                <span class="client-tag"><i class="fa fa-tag me-1"></i>Medical &amp; Healthcare</span>
+              </div>
+            </div>
+            <p>MedCure required certified translations of a Phase III clinical trial protocol, Investigator's Brochure, and 14 patient-facing Informed Consent Forms into 11 EU languages for simultaneous EMA regulatory submission. Our medical linguists — all with active clinical research backgrounds — delivered fully EU-CTR compliant documentation with zero revision requests from the regulatory body.</p>
+            <div class="d-flex flex-wrap gap-4">
+              <div class="case-result"><i class="fa fa-clipboard-check"></i> EMA submission approved first attempt</div>
+            </div>
+            <div class="d-flex gap-2 mt-3 flex-wrap">
+              <span style="background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;border-radius:20px;font-size:.72rem;font-weight:700;padding:3px 10px;">11 EU Languages</span>
+              <span style="background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;border-radius:20px;font-size:.72rem;font-weight:700;padding:3px 10px;">ISO 13485 Certified</span>
+              <span style="background:#f0f9ff;color:#0369a1;border:1px solid #bae6fd;border-radius:20px;font-size:.72rem;font-weight:700;padding:3px 10px;">HIPAA Aware</span>
+            </div>
+          </article>
+
+          <!-- Case Study 3 -->
+          <article class="case-study-card" aria-label="LexPartners LLP case study">
+            <div class="d-flex align-items-start gap-3 mb-3">
+              <div class="case-icon navy"><i class="fa fa-scale-balanced"></i></div>
+              <div>
+                <h6>LexPartners LLP</h6>
+                <span class="client-tag"><i class="fa fa-tag me-1"></i>Legal &amp; Law</span>
+              </div>
+            </div>
+            <p>LexPartners, a leading international law firm, required sworn translations of 500+ commercial contracts, shareholder agreements, and due diligence reports from English into German, French, and Mandarin Chinese to support a cross-border M&amp;A transaction with a combined deal value exceeding $2.1 billion. All documents were delivered within a 10-day accelerated timeline, with live partner review sessions available throughout.</p>
+            <div class="d-flex flex-wrap gap-4">
+              <div class="case-result"><i class="fa fa-handshake"></i> Deal closed on schedule with zero translation disputes</div>
+            </div>
+            <div class="d-flex gap-2 mt-3 flex-wrap">
+              <span style="background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;border-radius:20px;font-size:.72rem;font-weight:700;padding:3px 10px;">500+ Contracts</span>
+              <span style="background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:20px;font-size:.72rem;font-weight:700;padding:3px 10px;">3 Languages</span>
+              <span style="background:#fdf4ff;color:#7e22ce;border:1px solid #e9d5ff;border-radius:20px;font-size:.72rem;font-weight:700;padding:3px 10px;">10-Day Rush</span>
+            </div>
+          </article>
+
+          <!-- CTA nudge -->
+          <div style="background:linear-gradient(135deg,#0A1628,#1E3A8A);border-radius:16px;padding:28px 24px;margin-top:4px;display:flex;align-items:center;gap:20px;" role="complementary" aria-label="Contact prompt">
+            <div style="flex-shrink:0;width:52px;height:52px;background:rgba(20,184,166,.2);border-radius:14px;display:flex;align-items:center;justify-content:center;">
+              <i class="fa fa-phone" style="color:#14B8A6;font-size:1.3rem;"></i>
+            </div>
+            <div>
+              <div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:.95rem;color:#fff;margin-bottom:4px;">Want results like these?</div>
+              <div style="font-size:.82rem;color:rgba(255,255,255,.6);">Call our team now: <a href="tel:+12125550198" style="color:#14B8A6;font-weight:600;text-decoration:none;">+1 (212) 555-0198</a> or <a href="contact.html" style="color:#14B8A6;font-weight:600;text-decoration:none;">submit a project brief →</a></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div><!-- end .page-content -->
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="footer-custom">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-brand-logo text-decoration-none mb-3 d-inline-flex">
+            <div class="brand-icon">L</div>
+            <span class="brand-name">Lingua<span>World</span></span>
+          </a>
+        </div>
+        <p class="footer-desc">Your trusted partner for professional translation, localization, and linguistic services in 100+ languages across 50+ industries worldwide.</p>
+        <div class="d-flex gap-2 mt-4">
+          <a href="tel:+12125550198" class="btn-teal-custom" style="font-size:13px;padding:10px 20px;"><i class="fa fa-phone me-1"></i> Call Us</a>
+          <a href="contact.html" class="btn-outline-custom" style="font-size:13px;padding:9px 20px;">Get Quote</a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <h6 class="footer-title">Services</h6>
+        <ul class="footer-links">
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Document Translation</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Website Localization</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Interpretation</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Content Adaptation</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Proofreading</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Certified Translation</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <h6 class="footer-title">Company</h6>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fa fa-angle-right"></i> Home</a></li>
+          <li><a href="home2.html"><i class="fa fa-angle-right"></i> Home 2</a></li>
+          <li><a href="about.html"><i class="fa fa-angle-right"></i> About</a></li>
+          <li><a href="services.html"><i class="fa fa-angle-right"></i> Service</a></li>
+          <li><a href="blog.html"><i class="fa fa-angle-right"></i> Blog</a></li>
+          <li><a href="contact.html"><i class="fa fa-angle-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-md-4">
+        <h6 class="footer-title">Get in Touch</h6>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></div>
+          <div class="footer-contact-text"><strong>Head Office</strong>350 Fifth Avenue, Suite 4100, New York, NY 10118</div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-phone" aria-hidden="true"></i></div>
+          <div class="footer-contact-text"><strong>Phone</strong><a href="tel:+12125550198" style="color:rgba(255,255,255,0.6)">+1 (212) 555-0198</a></div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+          <div class="footer-contact-text"><strong>Email</strong><a href="mailto:hello@linguaworld.com" style="color:rgba(255,255,255,0.6)">hello@linguaworld.com</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <p style="color:rgba(255,255,255,0.4);font-size:14px;margin:0;">© 2026 LinguaWorld. All rights reserved. | <a href="#" style="color:var(--teal-light)">Privacy Policy</a> | <a href="#" style="color:var(--teal-light)">Terms</a></p>
+      <div class="footer-social d-flex">
+        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" title="Twitter"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<div class="back-to-top" title="Back to top" role="button" aria-label="Scroll back to top"><i class="fa fa-arrow-up"></i></div>
+
+<!-- Scripts -->
+<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
