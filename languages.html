@@ -100,8 +100,8 @@
       font-family: 'Inter', sans-serif;
       transition: background 0.2s, color 0.2s, transform 0.15s;
     }
-    .filter-btn:hover { background: rgba(20,184,166,0.15); color: #0D9488; transform: translateY(-1px); }
-    .filter-btn.active { background: linear-gradient(135deg, #0D9488, #2563EB); color: #fff; box-shadow: 0 4px 14px rgba(13,148,136,0.3); }
+    .filter-btn:hover { background: rgba(20,184,166,0.15); color: #0F766E; transform: translateY(-1px); }
+    .filter-btn.active { background: #0F766E; color: #fff; box-shadow: 0 4px 14px rgba(13,148,136,0.3); }
     .result-count { margin-left: auto; font-size: 13px; color: #64748b; font-weight: 600; white-space: nowrap; }
 
     /* ── Language Grid ── */
@@ -826,7 +826,7 @@
       <div id="noLangResults">
         <i class="fas fa-search-minus d-block" aria-hidden="true"></i>
         <h5 style="font-family:'Manrope',sans-serif;color:#475569;margin-bottom:8px;">No languages found</h5>
-        <p style="font-size:14px;">Try a different search term or clear your filters. You can also <a href="#lang-request" style="color:#0D9488;">request a new language pair</a>.</p>
+        <p style="font-size:14px;">Try a different search term or clear your filters. You can also <a href="#lang-request" style="color:var(--accent-text);">request a new language pair</a>.</p>
       </div>
     </div>
   </section>
@@ -1033,10 +1033,11 @@
 
       <!-- Note strip -->
       <div class="mt-5 p-4 rounded-4" style="background:linear-gradient(135deg,rgba(13,148,136,0.08),rgba(37,99,235,0.06));border:1px solid rgba(13,148,136,0.15);display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;">
-        <div style="color:#0D9488;font-size:1.5rem;flex-shrink:0;margin-top:2px;"><i class="fas fa-lightbulb" aria-hidden="true"></i></div>
+        <div style="color:var(--accent-text);font-size:1.5rem;flex-shrink:0;margin-top:2px;"><i class="fas fa-lightbulb" aria-hidden="true"></i></div>
         <div>
           <strong style="font-family:'Manrope',sans-serif;font-size:15px;color:#0A1628;display:block;margin-bottom:4px;">Not sure which variant you need?</strong>
-          <span style="font-size:14px;color:#64748b;">Our in-house language consultants will analyse your target audience and recommend the right dialect. <a href="contact.html" style="color:#0D9488;font-weight:600;">Talk to a linguist →</a></span>
+          <span style="font-size:14px;color:#64748b;">Our in-house language consultants will analyse your target audience and recommend the right dialect. <a href="contact.html" style="color:var(--accent-text);font-weight:600;"
+>Talk to a linguist →</a></span>
         </div>
       </div>
     </div>
