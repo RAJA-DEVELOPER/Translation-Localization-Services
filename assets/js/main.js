@@ -23,15 +23,15 @@
   };
   initTheme();
 
-  const themeBtn = document.querySelector('.theme-toggle');
-  if (themeBtn) {
+  const themeBtns = document.querySelectorAll('.theme-toggle');
+  themeBtns.forEach((themeBtn) => {
     themeBtn.addEventListener('click', () => {
       const current = document.documentElement.getAttribute('data-theme');
       const next = current === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem('lw-theme', next);
     });
-  }
+  });
 
   /* ── RTL Toggle ── */
   const applyDirection = (dir) => {

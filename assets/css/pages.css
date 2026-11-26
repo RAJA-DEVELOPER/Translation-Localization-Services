@@ -178,7 +178,7 @@
 [data-theme="light"] .webloc-section .section-label.light { color: var(--accent-text) !important; }
 .tech-section .section-label, .pairs-section .section-label, .languages-section .section-label, .sidebar-widget .sidebar-widget-title[style*="#14B8A6"] { color: #5EEAD4 !important; }
 .languages-section .more-langs-link { color: #5EEAD4 !important; }
-[data-theme="dark"] .offices-section .section-label { color: #5EEAD4 !important; }
+.offices-section.dark-section .section-label { color: #5EEAD4 !important; }
 .section-badge, .article-body code, .auth-switch-prompt a, .forgot-back-link, .case-icon.blue, .faq-item .accordion-button:not(.collapsed) { color: var(--link-accent) !important; }
 .cat-count { color: var(--text-secondary) !important; }
 .since-badge, .img-badge, .cat-localization, .pricing-badge, .lang-pairs { background: var(--accent-solid) !important; color: var(--on-accent) !important; }
@@ -230,6 +230,7 @@
 .pricing-price sub { color: var(--text-muted) !important; }
 .big-stat-lbl { color: rgba(255,255,255,.82) !important; }
 .lang-pill-float { color: #fff !important; }
+.file-upload-area p, .trust-badge-card p, .testimonial-author-mini .role { color: var(--text-muted) !important; }
 #noLangResults { color: var(--text-muted) !important; }
 [data-theme="light"] .auth-tab-btn:not(.active) { color: var(--text-muted) !important; }
 [data-theme="light"] .auth-divider { color: var(--text-muted) !important; }
